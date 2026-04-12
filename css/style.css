@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow&family=Bebas+Neue&display=swap');
+
+:root {
+    /*FONT FAMILIES*/
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body:    'Barlow', sans-serif;
+
+    /*COLOUR PALLET*/
+    --color-primary: #FFD600;
+    --color-bg: #111111;
+    --color-bg-card: #1A1A1A;
+    --color-bg-alt: #161616;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #AAAAAA;
+    --color-text-muted: #666666;
+    --color-border: #222222;
+    --color-border-input: #2E2E2E;
+
+    /*DIFFICULTY LEVELS*/
+    --color-begginer: #4ADE80;
+    --color-intermediate: #FFD600;
+    --color-advanced: #F87171;
+    --color-bg-begginer: #0f3d1f;
+    --color-bg-intermediate: #3d2e0f;
+    --color-bg-advanced: #3d0f0f;
+
+
+    /*CLASS THUMBNAILS*/
+    --color-thumb-1: #2e2e1a;
+    
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+p {
+    color: var(--color-text-secondary);
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style-type: none;
+    color: var(--color-text-secondary);
+    padding: 0;
+}
+
+#page-header {
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.2em;
+}
+
+#page-header a {
+    color: var(--color-text-secondary);
+}
+
+a#logo {
+    font-size: 1.5em;
+    color: var(--color-primary);
+}
+
+.btn-primary, .btn-secondary, .filter-btn {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border-input);
+    padding: 0.4em 0.9em;
+    border-radius: 0.4em;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: var(--color-bg-card);
+}
+
+.btn-primary:hover, .btn-secondary:hover, .filter-btn:hover {
+    background-color: var(--color-bg-alt);
+}
+
+#nav-list .nav-active {
+    color: var(--color-primary);
+}
+
+/*Class Grid*/
+
+.class-card {
+    width: 24em;
+    margin: 1em 1em;
+    border-radius: 1em;
+    border: 1px solid transparent;
+}
+
+.class-card:hover {
+    border-color: var(--color-primary);
+
+}
+.card-thumbnail {
+    background-color: #2E2E1A;
+    background: linear-gradient(90deg,rgba(46, 46, 26, 1) 0%, rgb(50, 50, 28) 100%);
+    border-radius: 1em 1em 0 0;
+    height: 12em;
+    padding: 1.2em;
+}
+
+.card-body {
+    background-color: var(--color-bg-card);
+    border-radius: 0 0 1em 1em;
+    height: 14em;
+    padding: 1.2em;
+}
+
+/*Dificulty Level (badge)*/
+
+.badge {
+    font-size: 0.8em;
+    padding: 0.4em 0.6em;
+    border-radius: 1em;
+}
+.badge-beg {
+    color: var(--color-begginer);
+    background-color: var(--color-bg-begginer);
+}
+.badge-int {
+    color: var(--color-intermediate);
+    background-color: var(--color-bg-intermediate);
+}
+.badge-adv {
+    color: var(--color-advanced);
+    background-color: var(--color-bg-advanced);
+}
+
+
+/*Layout*/
+
+#page-header nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.classes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
