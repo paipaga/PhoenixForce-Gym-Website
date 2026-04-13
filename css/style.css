@@ -51,6 +51,7 @@ h1, h2, h3 {
 
 p {
     color: var(--color-text-secondary);
+    margin: 0;
 }
 
 a {
@@ -65,7 +66,7 @@ ul {
 
 #page-header {
     border-bottom: 1px solid var(--color-border);
-    font-size: 1.2em;
+    font-size: 1.4em;
 }
 
 #page-header a {
@@ -73,7 +74,8 @@ ul {
 }
 
 a#logo {
-    font-size: 1.5em;
+    font-size: 1.7em;
+    font-family: var(--font-heading);
     color: var(--color-primary);
 }
 
@@ -84,6 +86,10 @@ a#logo {
     padding: 0.4em 0.9em;
     border-radius: 0.4em;
     cursor: pointer;
+}
+
+.filter-btn {
+    font-size: 1em;
 }
 
 .btn-secondary {
@@ -98,10 +104,44 @@ a#logo {
     color: var(--color-primary);
 }
 
+#page-title {
+    margin: 1em;
+    text-align: center;
+    padding: 1em;
+    font-size: 1.2em;
+}
+
+/*Filters*/
+
+.filters label {
+    color: var(--color-text-muted);
+}
+
+.filters select {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 0.4em;
+    color: var(--color-text-primary);
+    padding: 0.4em 0.9em;
+    font-size: 1em;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.filters select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.filters select:hover {
+    background-color: var(--color-bg-alt);
+}
+
+
 /*Class Grid*/
 
 .class-card {
-    width: 24em;
+    width: 20em;
     margin: 1em 1em;
     border-radius: 1em;
     border: 1px solid transparent;
@@ -109,8 +149,12 @@ a#logo {
 
 .class-card:hover {
     border-color: var(--color-primary);
-
 }
+
+.card-icon {
+    font-size: 5rem;
+}
+
 .card-thumbnail {
     background-color: #2E2E1A;
     background: linear-gradient(90deg,rgba(46, 46, 26, 1) 0%, rgb(50, 50, 28) 100%);
@@ -122,8 +166,34 @@ a#logo {
 .card-body {
     background-color: var(--color-bg-card);
     border-radius: 0 0 1em 1em;
-    height: 14em;
+    height: 13em;
     padding: 1.2em;
+}
+
+.card-meta li:first-child::before {
+  content: '⏱';
+  margin-right: 5px;
+}
+
+.card-meta li:last-child::before {
+  content: '👤';
+  margin-right: 5px;
+}
+
+.card-footer {
+    margin-top: 3em;
+}
+
+.card-footer .spots::before {
+    color: var(--color-text-muted);
+    content: "Spots: ";
+}
+.card-footer .spots {
+    color: var(--color-primary);
+}
+
+.card-footer .spots::after {
+    content: " left";
 }
 
 /*Dificulty Level (badge)*/
@@ -165,4 +235,36 @@ a#logo {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8em;
+}
+
+.card-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.card-meta {
+    display: flex;
+    gap: 1em;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.badge {
+    position: absolute;
+    left: auto;
+    bottom: 1.2em;
+    left: 1.2em;
 }
