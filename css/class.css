@@ -65,6 +65,14 @@
     color: var(--color-primary);
 }
 
+/* Class Details Layout*/
+
+.class-details {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
 /* Class info */
 
 .class-box {
@@ -72,18 +80,77 @@
     border-radius: 1em;
     margin: 1em 0;
     padding: 0.1rem;
+    justify-content: center;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
 }
 
 .class-box h2 {
     margin: 1em;
+    color: var(--color-intermediate);
+}
+
+.class-price::after {
+    content: " €";
+}
+
+.class-details .class-box .btn-secondary {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    align-self: center;
+    text-decoration: none;
+    margin-right: 1.2rem;
+}
+
+#duration h2::before {
+    content: "Duration: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
 }
 
 #duration h2::after {
     content: " minutes";
+    color: var(--color-text-primary);
     font-weight: lighter;
     font-family: var(--font-body);
     text-transform: lowercase;
 }
+
+#capacity h2::before {
+    content: "Max capacity: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
+}
+
+#capacity h2::after {
+    content: " people";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: lowercase;
+}
+
+#calories h2::before {
+    content: "Avg calories: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
+}
+
+#calories h2::after {
+    content: " kcal";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: lowercase;
+}
+
 
 /* Description */
 
@@ -133,25 +200,6 @@
     color: var(--color-text-secondary);
 }
 
-/* Enrollment */
-
-.class-enroll {
-    margin: 1em 0;
-    padding: 2em;
-    background-color: var(--color-bg-card);
-    border-radius: 1em;
-    display: flex;
-    gap: 1em;
-}
-
-.class-price {
-    font-weight: lighter;
-    align-self: center;
-}
-
-.class-price::after {
-    content: '€';
-}
 
 /* Weekly Schedule */
 
