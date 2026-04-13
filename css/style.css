@@ -24,7 +24,6 @@
     --color-bg-intermediate: #3d2e0f;
     --color-bg-advanced: #3d0f0f;
 
-
     /*CLASS THUMBNAILS*/
     --color-thumb-1: #2e2e1a;
     
@@ -110,6 +109,10 @@ a#logo {
 
 #nav-list .nav-active {
     color: var(--color-primary);
+}
+
+#nav-list li a:hover {
+    color: var(--color-text-primary);
 }
 
 #page-title {
