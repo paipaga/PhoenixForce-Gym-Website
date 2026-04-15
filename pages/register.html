@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header id="page-header" class="container">
+  <header id="page-header" class="container">
     <nav>
       <a href="#" id="logo">PHOENIXFORCE</a>
       
@@ -23,5 +23,48 @@
       <a href="register.html" class="btn-primary register-desktop">Register</a>
     </nav>
   </header>
+
+  <main class="container">
+    <section id="page-title">
+      <h1>Create Account</h1>
+      <p>Join PhoenixForce and start your fitness journey.</p>
+    </section>
+
+    <form id="register-form">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="">
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="johndoe">
+      </div>
+
+      <div class="form-group">
+        <label for="birthday">Date of Birth</label>
+        <input type="date" id="birthday" name="birthday">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="john@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+351 912 345 678">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••">
+      </div>
+
+      <button type="submit" class="btn-primary" formmethod="post">Create Account</button>
+
+    </form>
+</main>
 </body>
 </html>
