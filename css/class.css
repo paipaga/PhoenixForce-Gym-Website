@@ -156,7 +156,7 @@
 }
 
 #capacity h2::before {
-    content: "Max capacity: ";
+    content: "Capacity: ";
     color: var(--color-text-primary);
     font-weight: lighter;
     font-family: var(--font-body);
