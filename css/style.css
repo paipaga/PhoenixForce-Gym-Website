@@ -24,10 +24,13 @@
     --color-bg-intermediate: #3d2e0f;
     --color-bg-advanced: #3d0f0f;
 
-
     /*CLASS THUMBNAILS*/
     --color-thumb-1: #2e2e1a;
     
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -73,6 +76,10 @@ ul {
     color: var(--color-text-secondary);
 }
 
+#hamburger, .hamburger, #register-mobile {
+    display: none;
+}
+
 a#logo {
     font-size: 1.7em;
     font-family: var(--font-heading);
@@ -104,6 +111,10 @@ a#logo {
     color: var(--color-primary);
 }
 
+#nav-list li a:hover {
+    color: var(--color-text-primary);
+}
+
 #page-title {
     margin: 1em;
     text-align: center;
@@ -112,6 +123,9 @@ a#logo {
 }
 
 /*Filters*/
+#filters-toggle , .filters-header {
+    display: none;
+}
 
 .filters label {
     color: var(--color-text-muted);
@@ -141,13 +155,16 @@ a#logo {
 /*Class Grid*/
 
 .class-card {
-    width: 20em;
-    margin: 1em 1em;
+    width: 100%;
+    margin: 0;
+    max-width: 20em;
     border-radius: 1em;
     border: 1px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .class-card:hover {
+    transform: translateY(-5px); /* Adds a nice lift effect */
     border-color: var(--color-primary);
 }
 
@@ -166,7 +183,7 @@ a#logo {
 .card-body {
     background-color: var(--color-bg-card);
     border-radius: 0 0 1em 1em;
-    height: 13em;
+    min-height: 14em; /* Use min-height instead of height */
     padding: 1.2em;
 }
 
@@ -181,7 +198,8 @@ a#logo {
 }
 
 .card-footer {
-    margin-top: 3em;
+    margin-top: auto; /* Pushes the footer to the bottom of the card automatically */
+    padding-top: 1em;
 }
 
 .card-footer .spots::before {
@@ -229,19 +247,34 @@ a#logo {
     display: flex;
     align-items: center;
     gap: 2rem;
+    margin-left: 2rem;
 }
 
-.classes-grid {
+.filters-body {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-}
-
-.filters {
-    display: flex;
-    justify-content: center;
     align-items: center;
     gap: 0.8em;
+}
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+    gap: 2em;
+    justify-items: center;
+    margin-top: 1.5rem;
+}
+
+.class-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .card-thumbnail {
@@ -267,4 +300,128 @@ a#logo {
     left: auto;
     bottom: 1.2em;
     left: 1.2em;
+}
+
+@media (max-width: 45em) {
+    #page-header nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 0.5em 0;
+    }
+
+    #logo {
+        grid-column: 2;
+        text-align: center;
+        justify-self: center;
+    }
+    
+    .hamburger {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        cursor: pointer;
+        color: var(--color-text-primary);
+        font-size: 1.5em;
+    }
+
+    .register-desktop {
+        display: none;
+    }
+
+    #register-mobile {
+        display: block;
+    }
+
+    .hamburger::before {
+        content: "\2630"; /* ☰ Hamburger */
+    }
+
+    #hamburger:checked + .hamburger::before {
+        content: "\2715"; /* ✕ Close */
+    }
+
+    #nav-list {
+        grid-column: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+        
+        background-color: var(--color-bg);
+        margin: 0;
+        padding: 0;
+        row-gap: 0;
+    }
+    
+    #hamburger:checked ~ #nav-list {
+        max-height: 10em;
+        margin: 0;
+    }
+
+    #nav-list li {
+        text-align: center;
+        padding: 0.3em;
+        width: 100%;
+        border-bottom: 1px solid var(--color-primary);
+    }
+
+    #nav-list li:last-child {
+        width: 100%;
+        border: none;
+    }
+
+    #nav-list li a {
+        display: block;
+        color: var(--color-text-secondary);
+        width: 100%;
+    }
+
+    #nav-list li:hover a {
+        color: var(--color-text-primary);
+    }
+
+    .filters-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0.8em 1em;
+        background-color: var(--color-bg-card);
+        border: 1px solid var(--color-border-input);
+        border-radius: 0.4em;
+        cursor: pointer;
+        color: var(--color-text-primary);
+        margin-bottom: 0.8em;
+    }
+
+    .filters-arrow {
+        transition: transform 0.3s ease;
+    }
+
+    #filters-toggle:checked + .filters-header .filters-arrow {
+        transform: rotate(180deg);
+    }
+
+    .filters-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8em;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+        padding: 0;
+    }
+
+
+    #filters-toggle:checked ~ .filters-body {
+        max-height: 500px;
+    }
+
+    .filters select {
+        width: 100%;
+    }
 }
