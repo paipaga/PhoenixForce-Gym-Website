@@ -30,9 +30,20 @@
 
 }
 
+/* Global Styles */
+
+.class-article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "thumb thumb"
+        "details trainer"
+        "desc schedule";
+}
+
 /* Thumbnail */
 
 .class-thumbnail {
+    grid-area: thumb;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -63,14 +74,22 @@
 
 .class-article div h1 {
     color: var(--color-primary);
+    margin-bottom: 1rem;
 }
 
 /* Class Details Layout*/
 
 .class-details {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+    grid-area: details;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "h1 h1"
+        "duration price"
+        "capacity calories";
+    gap: 1rem;
+    row-gap: 0;
+    margin: 1em 0;
+    margin-right: 2rem;
 }
 
 /* Class info */
@@ -78,7 +97,7 @@
 .class-box {
     background-color: var(--color-bg-card);
     border-radius: 1em;
-    margin: 1em 0;
+    margin: 0 0 1em 0;
     padding: 0.1rem;
     justify-content: center;
     align-self: center;
@@ -86,9 +105,18 @@
     flex-direction: row;
 }
 
+.class-details h1 {
+    grid-area: h1;
+    margin-left: 1rem;
+}
+
 .class-box h2 {
     margin: 1em;
     color: var(--color-intermediate);
+}
+
+.class-price {
+    grid-area: price;
 }
 
 .class-price::after {
@@ -101,6 +129,10 @@
     align-self: center;
     text-decoration: none;
     margin-right: 1.2rem;
+}
+
+#duration {
+    grid-area: duration;
 }
 
 #duration h2::before {
@@ -119,6 +151,10 @@
     text-transform: lowercase;
 }
 
+#capacity {
+    grid-area: capacity;
+}
+
 #capacity h2::before {
     content: "Max capacity: ";
     color: var(--color-text-primary);
@@ -133,6 +169,10 @@
     font-weight: lighter;
     font-family: var(--font-body);
     text-transform: lowercase;
+}
+
+#calories {
+    grid-area: calories;
 }
 
 #calories h2::before {
@@ -155,19 +195,31 @@
 /* Description */
 
 .class-desc {
+    grid-area: desc;
     margin: 1em 0;
+    margin-right: 2rem;
+}
+
+.class-desc h1 {
+    margin-left: 1rem;
 }
 
 .class-desc .card-desc {
     background-color: var(--color-bg-card);
     padding: 2em;
     border-radius: 1em;
+    font-size: 1.4em;
 }
 
 /* Trainer */
 
 .class-trainer {
-    margin: 1em 0;
+    grid-area: trainer;
+    margin: 1em 0 1em 1em;
+}
+
+.class-trainer h1 {
+    margin-left: 1rem;
 }
 
 .trainer-card {
@@ -176,8 +228,11 @@
     border-radius: 1rem;
     display: grid;
     grid-template-columns: 1fr 10fr;
+    grid-template-rows: 1fr 1fr;
     grid-template-areas: "img h2"
         "img desc";
+    gap: 1em;
+    height: 10em;
 }
 
 .trainer-card img {
@@ -186,17 +241,18 @@
     height: 64px;
     border-radius: 50%;
     object-fit: cover;
+    align-self: center;
 }
 
 .trainer-card h2 {
     grid-area: h2;
-    font-size: 1.5rem;
-    margin-bottom: 0.2rem;
+    font-size: 2rem;
+    align-self: self-end;
 }
 
 .trainer-card .trainer-desc {
     grid-area: desc;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--color-text-secondary);
 }
 
@@ -204,24 +260,32 @@
 /* Weekly Schedule */
 
 .class-schedule {
+    grid-area: schedule;
     display: flex;
     flex-direction: column;
-    background-color: var(--color-bg-card);
-    border-radius: 1em;
+    margin: 0 0 1em 1em;
 }
 
 .class-schedule h1 {
     margin: 1rem;
 }
 
-.class-schedule .class-info {
+.class-schedule #week-box {
+    background-color: var(--color-bg-card);
+    border-radius: 1em;
+}
+
+.class-schedule #week-box .class-info {
     display: flex;
     justify-content: space-between;
-    /* Dia/Hora à esquerda, Badge à direita */
     align-items: center;
-    /* Alinha verticalmente ao centro */
-    margin: 1rem;
-    padding: 0.5rem 0;
+    margin: 0 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.class-schedule #week-box .class-info:last-child {
+    border-bottom: 0;
 }
 
 .schedule-text {
