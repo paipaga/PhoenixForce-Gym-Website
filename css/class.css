@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow&family=Bebas+Neue&display=swap');
+
+:root {
+    /*FONT FAMILIES*/
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+
+    /*COLOUR PALLET*/
+    --color-primary: #FFD600;
+    --color-bg: #111111;
+    --color-bg-card: #1A1A1A;
+    --color-bg-alt: #161616;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #AAAAAA;
+    --color-text-muted: #666666;
+    --color-border: #222222;
+    --color-border-input: #2E2E2E;
+
+    /*DIFFICULTY LEVELS*/
+    --color-begginer: #4ADE80;
+    --color-intermediate: #FFD600;
+    --color-advanced: #F87171;
+    --color-bg-begginer: #0f3d1f;
+    --color-bg-intermediate: #3d2e0f;
+    --color-bg-advanced: #3d0f0f;
+
+
+    /*CLASS THUMBNAILS*/
+    --color-thumb-1: #2e2e1a;
+
+}
+
+/* Thumbnail */
+
+.class-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--color-bg-card);
+    background: linear-gradient(90deg, rgba(46, 46, 26, 1) 0%, rgb(50, 50, 28) 100%);
+    border-radius: 1em;
+    height: 12em;
+    padding: 1.2em;
+    margin: 1em 0;
+}
+
+.class-thumbnail .badge {
+    position: absolute;
+    left: auto;
+    bottom: 4em;
+    left: 1.2em;
+}
+
+.class-thumbnail .class-title {
+    position: absolute;
+    left: auto;
+    bottom: 1rem;
+    left: 1.2rem;
+}
+
+
+
+.class-article div h1 {
+    color: var(--color-primary);
+}
+
+/* Class Details Layout*/
+
+.class-details {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+/* Class info */
+
+.class-box {
+    background-color: var(--color-bg-card);
+    border-radius: 1em;
+    margin: 1em 0;
+    padding: 0.1rem;
+    justify-content: center;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.class-box h2 {
+    margin: 1em;
+    color: var(--color-intermediate);
+}
+
+.class-price::after {
+    content: " €";
+}
+
+.class-details .class-box .btn-secondary {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    align-self: center;
+    text-decoration: none;
+    margin-right: 1.2rem;
+}
+
+#duration h2::before {
+    content: "Duration: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
+}
+
+#duration h2::after {
+    content: " minutes";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: lowercase;
+}
+
+#capacity h2::before {
+    content: "Max capacity: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
+}
+
+#capacity h2::after {
+    content: " people";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: lowercase;
+}
+
+#calories h2::before {
+    content: "Avg calories: ";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: capitalize;
+}
+
+#calories h2::after {
+    content: " kcal";
+    color: var(--color-text-primary);
+    font-weight: lighter;
+    font-family: var(--font-body);
+    text-transform: lowercase;
+}
+
+
+/* Description */
+
+.class-desc {
+    margin: 1em 0;
+}
+
+.class-desc .card-desc {
+    background-color: var(--color-bg-card);
+    padding: 2em;
+    border-radius: 1em;
+}
+
+/* Trainer */
+
+.class-trainer {
+    margin: 1em 0;
+}
+
+.trainer-card {
+    background-color: var(--color-bg-card);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 10fr;
+    grid-template-areas: "img h2"
+        "img desc";
+}
+
+.trainer-card img {
+    grid-area: img;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.trainer-card h2 {
+    grid-area: h2;
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.trainer-card .trainer-desc {
+    grid-area: desc;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* Weekly Schedule */
+
+.class-schedule {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-card);
+    border-radius: 1em;
+}
+
+.class-schedule h1 {
+    margin: 1rem;
+}
+
+.class-schedule .class-info {
+    display: flex;
+    justify-content: space-between;
+    /* Dia/Hora à esquerda, Badge à direita */
+    align-items: center;
+    /* Alinha verticalmente ao centro */
+    margin: 1rem;
+    padding: 0.5rem 0;
+}
+
+.schedule-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.class-time {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.class-info .badge {
+    position: static;
+    text-align: center;
+    padding: 0.4em 0.8em;
+}
+
+.class-info .badge-beg::after,
+.class-info .badge-int::after {
+    content: " spots";
+}
