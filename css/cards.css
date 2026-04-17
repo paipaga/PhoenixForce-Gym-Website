@@ -92,3 +92,56 @@
     left: 1.2em;
 }
  
+/*Trainer Card*/
+ 
+.trainer-card {
+    background-color: var(--color-bg-card);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 10fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "img h2"
+        "img desc";
+    gap: 1em;
+    height: 10em;
+}
+ 
+.trainer-card img {
+    grid-area: img;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: center;
+}
+ 
+.trainer-card h2 {
+    grid-area: h2;
+    font-size: 2rem;
+    align-self: self-end;
+}
+ 
+.trainer-card .trainer-desc {
+    grid-area: desc;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+ 
+/*Class Info Box*/
+ 
+.class-box {
+    background-color: var(--color-bg-card);
+    border-radius: 1em;
+    margin: 0 0 1em 0;
+    padding: 0.1rem;
+    justify-content: center;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+}
+ 
+.class-box h2 {
+    margin: 1em;
+    color: var(--color-intermediate);
+}
