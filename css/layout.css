@@ -3,7 +3,7 @@
 #page-header {
     border-bottom: 1px solid var(--color-border);
     font-size: 1.4em;
-    padding: 0.5em 2em;
+    padding: 0.5em 1.5em;
 }
  
 #page-header a {
@@ -71,10 +71,6 @@ a#logo {
 /*Responsive Header*/
  
 @media (max-width: 46.5em) {
-    #page-header {
-        padding: 0.5em 1em;
-    }
-
     #page-header nav {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
