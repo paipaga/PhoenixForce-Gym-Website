@@ -312,7 +312,7 @@
 
 /* Responsive class */
 
-@media (max-width: 1240px) {
+@media (max-width: 90em) {
     #calories h2::before {
         content: "Calories: ";
     }
@@ -322,19 +322,19 @@
     }
 }
 
-@media (max-width: 1170px) {
+@media (max-width: 74em) {
     #capacity h2::before {
         content: "";
     }
 }
 
-@media (max-width: 1070px) {
+@media (max-width: 67em) {
     #calories h2::before {
         content: "";
     }
 }
 
-@media (max-width: 985px) {
+@media (max-width: 62em) {
     .class-article {
         display: flex;
         flex-direction: column;
@@ -354,5 +354,25 @@
 
     .class-trainer {
         margin: 1em 0;
+    }
+}
+
+@media (max-width: 32em) {
+    .class-price::after {
+        content: "€";
+    }
+}
+
+@media (max-width: 27em) {
+    .class-details {
+        grid-area: details;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        width: 100%;
+    }
+
+    .class-box {
+        width: 100%;
     }
 }
