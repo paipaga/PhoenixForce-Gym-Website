@@ -40,6 +40,8 @@
         "desc schedule";
 }
 
+
+
 /* Thumbnail */
 
 .class-thumbnail {
@@ -70,7 +72,13 @@
     left: 1.2rem;
 }
 
-
+a.return {
+    position: absolute;
+    top: 0.5rem;
+    left: 1.2rem;
+    color: var(--color-primary);
+    font-size: 2em;
+}
 
 .class-article div h1 {
     color: var(--color-primary);
@@ -314,21 +322,17 @@
 
 @media (max-width: 90em) {
     #calories h2::before {
-        content: "Calories: ";
+        content: "";
     }
 
     #duration h2::before {
         content: "";
     }
-}
 
-@media (max-width: 74em) {
     #capacity h2::before {
         content: "";
     }
-}
 
-@media (max-width: 67em) {
     #calories h2::before {
         content: "";
     }
