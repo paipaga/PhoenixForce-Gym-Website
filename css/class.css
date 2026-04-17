@@ -309,3 +309,50 @@
 .class-info .badge-int::after {
     content: " spots";
 }
+
+/* Responsive class */
+
+@media (max-width: 1240px) {
+    #calories h2::before {
+        content: "Calories: ";
+    }
+
+    #duration h2::before {
+        content: "";
+    }
+}
+
+@media (max-width: 1170px) {
+    #capacity h2::before {
+        content: "";
+    }
+}
+
+@media (max-width: 1070px) {
+    #calories h2::before {
+        content: "";
+    }
+}
+
+@media (max-width: 985px) {
+    .class-article {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .class-desc {
+        margin-right: 0;
+    }
+
+    .class-details {
+        margin-right: 0;
+    }
+
+    .class-schedule {
+        margin: 1em 0;
+    }
+
+    .class-trainer {
+        margin: 1em 0;
+    }
+}
