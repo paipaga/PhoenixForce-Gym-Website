@@ -1,0 +1,97 @@
+/*Register Form*/
+ 
+#register-form.col2 {
+    display: grid;
+    gap: 1em;
+    justify-self: center;
+    grid-template-columns: 1fr 1fr;
+}
+ 
+.form-group.col2 {
+    grid-column-end: span 2;
+}
+ 
+.btn-primary.col2 {
+    grid-column-end: span 2;
+    
+    font-size: 1.2em;
+    margin-top: 1em;
+}
+ 
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+ 
+.form-group label {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    padding-bottom: 0.3em;
+}
+ 
+.form-group input {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 0.4em;
+    color: var(--color-text-primary);
+    padding: 0.4em 0.9em;
+    font-size: 1.1em;
+    font-family: var(--font-body);
+    width: 100%;
+    min-width: 0;
+}
+ 
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+ 
+.form-group input:hover {
+    background-color: var(--color-bg-alt);
+}
+ 
+#register-form #profilepic {
+  display: none;
+}
+ 
+.avatar-upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 14em;
+    height: 14em;
+    border-radius: 50%;
+    border: 2px dashed var(--color-border-input);
+    background-color: var(--color-bg-card);
+    cursor: pointer;
+    gap: 1em;
+    margin-bottom: 2em;
+}
+ 
+.avatar-upload-label:hover {
+  background-color: var(--color-bg-alt);
+  border-color: var(--color-primary);
+}
+ 
+.avatar-upload-placeholder {
+    font-size: 1.1em;
+    color: var(--color-text-muted);
+}
+ 
+.avatar-upload-hint {
+  font-size: 1em;
+  color: var(--color-text-muted);
+}
+ 
+/*Responsive Register*/
+ 
+@media (max-width: 35em) {
+    #register-form.col2 {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}

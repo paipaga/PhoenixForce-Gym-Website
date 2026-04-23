@@ -1,36 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow&family=Bebas+Neue&display=swap');
-
-:root {
-    /*FONT FAMILIES*/
-    --font-heading: 'Bebas Neue', sans-serif;
-    --font-body: 'Barlow', sans-serif;
-
-    /*COLOUR PALLET*/
-    --color-primary: #FFD600;
-    --color-bg: #111111;
-    --color-bg-card: #1A1A1A;
-    --color-bg-alt: #161616;
-    --color-text-primary: #FFFFFF;
-    --color-text-secondary: #AAAAAA;
-    --color-text-muted: #666666;
-    --color-border: #222222;
-    --color-border-input: #2E2E2E;
-
-    /*DIFFICULTY LEVELS*/
-    --color-begginer: #4ADE80;
-    --color-intermediate: #FFD600;
-    --color-advanced: #F87171;
-    --color-bg-begginer: #0f3d1f;
-    --color-bg-intermediate: #3d2e0f;
-    --color-bg-advanced: #3d0f0f;
-
-
-    /*CLASS THUMBNAILS*/
-    --color-thumb-1: #2e2e1a;
-
-}
-
-/* Global Styles */
+/* Class Article Layout */
 
 .class-article {
     display: grid;
@@ -39,8 +7,6 @@
         "details trainer"
         "desc schedule";
 }
-
-
 
 /* Thumbnail */
 
@@ -102,25 +68,9 @@ a.return {
 
 /* Class info */
 
-.class-box {
-    background-color: var(--color-bg-card);
-    border-radius: 1em;
-    margin: 0 0 1em 0;
-    padding: 0.1rem;
-    justify-content: center;
-    align-self: center;
-    display: flex;
-    flex-direction: row;
-}
-
 .class-details h1 {
     grid-area: h1;
     margin-left: 1rem;
-}
-
-.class-box h2 {
-    margin: 1em;
-    color: var(--color-intermediate);
 }
 
 .class-price {
@@ -199,7 +149,6 @@ a.return {
     text-transform: lowercase;
 }
 
-
 /* Description */
 
 .class-desc {
@@ -229,41 +178,6 @@ a.return {
 .class-trainer h1 {
     margin-left: 1rem;
 }
-
-.trainer-card {
-    background-color: var(--color-bg-card);
-    padding: 1.5rem;
-    border-radius: 1rem;
-    display: grid;
-    grid-template-columns: 1fr 10fr;
-    grid-template-rows: 1fr 1fr;
-    grid-template-areas: "img h2"
-        "img desc";
-    gap: 1em;
-    height: 10em;
-}
-
-.trainer-card img {
-    grid-area: img;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-    align-self: center;
-}
-
-.trainer-card h2 {
-    grid-area: h2;
-    font-size: 2rem;
-    align-self: self-end;
-}
-
-.trainer-card .trainer-desc {
-    grid-area: desc;
-    font-size: 1rem;
-    color: var(--color-text-secondary);
-}
-
 
 /* Weekly Schedule */
 
