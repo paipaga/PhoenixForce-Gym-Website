@@ -83,21 +83,21 @@
 </footer>
 
 <script>
-      document.getElementById('profilepic').addEventListener('change', function () {
-        const file = this.files[0];
-        if (!file) return;
+  document.getElementById('profilepic').addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
 
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const label = document.querySelector('.avatar-upload-label');
-          label.style.backgroundImage = `url(${e.target.result})`;
-          label.style.backgroundSize = 'cover';
-          label.style.backgroundPosition = 'center';
-          label.querySelector('.avatar-upload-placeholder').style.display = 'none';
-          label.querySelector('.avatar-upload-hint').style.display = 'none';
-        };
-        reader.readAsDataURL(file);
-      });
-    </script>
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const label = document.querySelector('.avatar-upload-label');
+      label.style.backgroundImage = `url(${e.target.result})`;
+      label.style.backgroundSize = 'cover';
+      label.style.backgroundPosition = 'center';
+      label.querySelector('.avatar-upload-placeholder').style.display = 'none';
+      label.querySelector('.avatar-upload-hint').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+  </script>
 </body>
 </html>
