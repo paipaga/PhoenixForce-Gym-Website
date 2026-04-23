@@ -1,0 +1,151 @@
+/*Logo*/
+
+.logo {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+/*Buttons*/
+
+.btn {
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-input);
+    padding: 0.4em 0.9em;
+    border-radius: 0.4em;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background-color: var(--color-bg);
+}
+
+.btn.secondary {
+    background-color: var(--color-bg-alt);
+}
+
+.btn.primary:hover {
+    background-color: var(--color-bg-alt);
+}
+
+.btn.secondary:hover {
+    background-color: var(--color-bg);
+}
+
+/*Badge*/
+
+.badge {
+    font-size: 0.8em;
+    padding: 0.4em 0.6em;
+    border-radius: 1em;
+}
+
+.badge.beg {
+    color: var(--color-begginer);
+    background-color: var(--color-bg-begginer);
+}
+
+.badge.int {
+    color: var(--color-intermediate);
+    background-color: var(--color-bg-intermediate);
+}
+
+.badge.adv {
+    color: var(--color-advanced);
+    background-color: var(--color-bg-advanced);
+}
+
+/*Class Card*/
+
+.class-card {
+    width: 100%;
+    margin: 0;
+    max-width: 20em;
+    border-radius: 1em;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+ 
+.class-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+}
+ 
+.class-card .thumbnail {
+    background-color: #2E2E1A;
+    border-radius: 1em 1em 0 0;
+    height: 12em;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.class-card .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+}
+ 
+.class-card .thumbnail .badge {
+    position: absolute;
+    left: auto;
+    bottom: 1.2em;
+    left: 1.2em;
+}
+
+.class-card .body {
+    background-color: var(--color-bg-card);
+    border-radius: 0 0 1em 1em;
+    min-height: 14em;
+    padding: 1.2em;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+ 
+.class-card .body .info {
+    display: flex;
+    gap: 1em;
+    margin-bottom: 1em;
+}
+ 
+.class-card .body .info li:first-child::before {
+  content: '⏱';
+  margin-right: 5px;
+}
+ 
+.class-card .body .info li:last-child::before {
+  content: '👤';
+  margin-right: 5px;
+}
+
+.class-card .body .description {
+    justify-content: space-evenly;
+}
+ 
+.class-card .body footer {
+    margin-top: auto;
+    padding-top: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.class-card .body footer .spots {
+    color: var(--color-primary);
+}
+
+.class-card .body footer .spots::before {
+    color: var(--color-text-muted);
+    content: "Spots: ";
+}
+ 
+.class-card .body footer .spots::after {
+    content: " left";
+}
