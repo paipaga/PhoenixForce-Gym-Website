@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow&family=Bebas+Neue&display=swap');
+ 
+:root {
+    /*FONT FAMILIES*/
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body:    'Barlow', sans-serif;
+ 
+    /*COLOUR PALLET*/
+    --color-primary: #FFD600;
+    --color-bg: #111111;
+    --color-bg-card: #1A1A1A;
+    --color-bg-alt: #161616;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #AAAAAA;
+    --color-text-muted: #666666;
+    --color-border: #222222;
+    --color-border-input: #2E2E2E;
+ 
+    /*DIFFICULTY LEVELS*/
+    --color-begginer: #4ADE80;
+    --color-intermediate: #FFD600;
+    --color-advanced: #F87171;
+    --color-bg-begginer: #0f3d1f;
+    --color-bg-intermediate: #3d2e0f;
+    --color-bg-advanced: #3d0f0f;
+ 
+    /*CLASS THUMBNAILS*/
+    --color-thumb-1: #2e2e1a;
+}
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+html {
+    overflow-y: scroll;
+}
+ 
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    margin: 0;
+}
+ 
+.container {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+ 
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+    margin: 0;
+}
+ 
+p {
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+ 
+a {
+    text-decoration: none;
+}
+ 
+ul {
+    list-style-type: none;
+    color: var(--color-text-secondary);
+    padding: 0;
+    margin: 0;
+}

@@ -1,0 +1,147 @@
+/*Class Grid*/
+ 
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+    gap: 2em;
+    justify-items: center;
+    margin-top: 1.5rem;
+}
+ 
+.class-card {
+    width: 100%;
+    margin: 0;
+    max-width: 20em;
+    border-radius: 1em;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+ 
+.class-card:hover {
+    transform: translateY(-5px); /* Adds a nice lift effect */
+    border-color: var(--color-primary);
+}
+ 
+.card-icon {
+    font-size: 5rem;
+}
+ 
+.card-thumbnail {
+    background-color: #2E2E1A;
+    background: linear-gradient(90deg,rgba(46, 46, 26, 1) 0%, rgb(50, 50, 28) 100%);
+    border-radius: 1em 1em 0 0;
+    height: 12em;
+    padding: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+ 
+.card-body {
+    background-color: var(--color-bg-card);
+    border-radius: 0 0 1em 1em;
+    min-height: 14em; /* Use min-height instead of height */
+    padding: 1.2em;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+ 
+.card-meta {
+    display: flex;
+    gap: 1em;
+}
+ 
+.card-meta li:first-child::before {
+  content: '⏱';
+  margin-right: 5px;
+}
+ 
+.card-meta li:last-child::before {
+  content: '👤';
+  margin-right: 5px;
+}
+ 
+.card-footer {
+    margin-top: auto; /* Pushes the footer to the bottom of the card automatically */
+    padding-top: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+ 
+.card-footer .spots::before {
+    color: var(--color-text-muted);
+    content: "Spots: ";
+}
+.card-footer .spots {
+    color: var(--color-primary);
+}
+ 
+.card-footer .spots::after {
+    content: " left";
+}
+ 
+.badge {
+    position: absolute;
+    left: auto;
+    bottom: 1.2em;
+    left: 1.2em;
+}
+ 
+/*Trainer Card*/
+ 
+.trainer-card {
+    background-color: var(--color-bg-card);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 10fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "img h2"
+        "img desc";
+    gap: 1em;
+    height: 10em;
+}
+ 
+.trainer-card img {
+    grid-area: img;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: center;
+}
+ 
+.trainer-card h2 {
+    grid-area: h2;
+    font-size: 2rem;
+    align-self: self-end;
+}
+ 
+.trainer-card .trainer-desc {
+    grid-area: desc;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+ 
+/*Class Info Box*/
+ 
+.class-box {
+    background-color: var(--color-bg-card);
+    border-radius: 1em;
+    margin: 0 0 1em 0;
+    padding: 0.1rem;
+    justify-content: center;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+}
+ 
+.class-box h2 {
+    margin: 1em;
+    color: var(--color-intermediate);
+}
