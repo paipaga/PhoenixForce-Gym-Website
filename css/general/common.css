@@ -5,11 +5,11 @@ body > header {
     font-size: 1.4em;
 }
 
-body > header nav li a.active {
+body > header nav ul li a.active {
     color: var(--color-primary);
 }
 
-body > header nav li a:hover {
+body > header nav ul li a:hover {
     color: var(--color-text-primary);
 }
 

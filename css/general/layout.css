@@ -57,10 +57,114 @@ main > header {
 
 /*Class Card Grid*/
 
-main > .card-grid {
+.card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
     gap: 2em;
     justify-items: center;
     margin-top: 1.5rem;
+}
+
+/*Card Description Layout*/
+
+.class-description {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "thumb thumb"
+        "trainer-h1 details-h1"
+        "trainer details"
+        "desc-h1 schedule-h1"
+        "desc schedule";
+    gap: 1rem 2rem;
+}
+
+.class-description header {
+    grid-area: thumb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 20em;
+    margin: 1em 0 0 0;
+    overflow: hidden;
+}
+
+.class-description header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+}
+
+.class-description header .title {
+    position: absolute;
+    left: auto;
+    bottom: 1rem;
+    left: 1.2rem;
+}
+
+.class-description .trainer-h1 { 
+    grid-area: trainer-h1; 
+}
+
+.class-description .details-h1 { 
+    grid-area: details-h1; 
+}
+
+.class-description .desc-h1 {
+    grid-area: desc-h1; 
+}
+
+.class-description .schedule-h1 { 
+    grid-area: schedule-h1; 
+}
+
+.class-description .details {
+    align-items: stretch;
+    grid-area: details;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:"duration difficulty"
+        "capacity enroll";
+    gap: 1rem;
+    height: 100%;
+}
+
+.class-description .details .duration {
+    grid-area: duration;
+}
+
+.class-description .details .capacity {
+    grid-area: capacity;
+}
+
+.class-description .details .difficulty {
+    grid-area: difficulty;
+}
+
+.class-description .details .btn {
+    grid-area: enroll;
+    text-align: center;
+    align-content: center;
+}
+
+.class-description .details .info-box,
+.class-description .details .btn {
+    height: 100%;
+}
+
+.class-description .trainer {
+    grid-area: trainer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.class-description .about {
+    padding: 1em;
+    grid-area: desc;
+    height: 100%;
 }

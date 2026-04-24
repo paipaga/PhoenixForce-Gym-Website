@@ -8,7 +8,7 @@
 /*Buttons*/
 
 .btn {
-    color: var(--color-text-primary);
+    color: var(--color-text-secondary);
     border: 1px solid var(--color-border-input);
     padding: 0.4em 0.9em;
     border-radius: 0.4em;
@@ -23,6 +23,10 @@
     background-color: var(--color-bg-alt);
 }
 
+.btn:hover {
+    color: var(--color-text-primary);
+}
+
 .btn.primary:hover {
     background-color: var(--color-bg-alt);
 }
@@ -31,11 +35,18 @@
     background-color: var(--color-bg);
 }
 
+/*Return Button*/
+
+.return-btn {
+    color: var(--color-primary);
+    font-size: 2.5em;
+}
+
 /*Badge*/
 
 .badge {
     font-size: 0.8em;
-    padding: 0.4em 0.6em;
+    padding: 0.4em 0.8em;
     border-radius: 1em;
 }
 
@@ -148,4 +159,110 @@
  
 .class-card .body footer .spots::after {
     content: " left";
+}
+
+
+/*Class Weekly Schedule*/
+
+.schedule {
+    grid-area: schedule;
+    display: flex;
+    flex-direction: column;
+}
+
+.schedule h1 {
+    margin-bottom: 1rem;
+}
+
+.schedule > div {
+    background-color: var(--color-bg-card);
+    border-radius: 1rem;
+}
+
+.schedule .lesson {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    margin: 0 1rem;
+    padding: 1.5rem 0;
+    gap: 0.2em;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.schedule .lesson:last-child {
+    border-bottom: none;
+}
+
+.schedule .lesson .time {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.schedule .lesson .badge {
+    align-self: center;
+}
+
+.schedule .lesson .badge.beg::after,
+.schedule .lesson .badge.int::after {
+    content: " spots";
+}
+
+/*Information Box*/
+
+.info-box {
+    background-color: var(--color-bg-card);
+    border-radius: 1rem;
+    padding: 1em;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    font-size: 1em;
+}
+
+.info-box h2 {
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.info-box p > span {
+    color: var(--color-primary);
+}
+
+/*Trainer Card*/
+ 
+.trainer-card {
+    display: grid;
+    grid-template-columns: 1fr 10fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "img h2"
+        "img desc";
+    gap: 1em;
+    flex-grow: 1;
+    height: auto;
+}
+ 
+.trainer-card img {
+    grid-area: img;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: center;
+}
+ 
+.trainer-card h2 {
+    grid-area: h2;
+    font-size: 1.7em;
+    align-self: flex-end;
+}
+ 
+.trainer-card .description {
+    grid-area: desc;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    align-self: flex-start;
 }

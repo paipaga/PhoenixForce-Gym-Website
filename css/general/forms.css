@@ -112,16 +112,16 @@ form .group.col2, form button.col2 {
 
 /*Class Filter Form*/
 
-.filters.class #filter-toggle {
+.filter.classes #filter-toggle {
     display: none;
 }
  
-.filters.class .toggle {
+.filter.classes .toggle {
     color: var(--color-text-muted);
     display: none;
 }
  
-.filters.class .body {
+.filter.classes .body {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
