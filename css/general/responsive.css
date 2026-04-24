@@ -143,22 +143,6 @@
         display: flex;
         flex-direction: column;
     }
-
-    .class-description .about {
-        margin-right: 0;
-    }
-
-    .class-description .details {
-        margin-right: 0;
-    }
-
-    .class-description .schedule {
-        margin: 1em 0;
-    }
-
-    .class-description .trainer {
-        margin: 1em 0;
-    }
 }
 
 @media (max-width: 40em) {
@@ -170,7 +154,7 @@
         width: 100%;
     }
 
-    .description .info-box {
+    .class-description .info-box {
         width: 100%;
     }
 }

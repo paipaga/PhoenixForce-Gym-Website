@@ -67,6 +67,10 @@ main > header {
 
 /*Card Description Layout*/
 
+.class-description h1 {
+    margin: 0.5em 0 0 0.7em;
+}
+
 .class-description {
     align-items: stretch;
     display: grid;
@@ -74,8 +78,8 @@ main > header {
     grid-template-areas: "thumb thumb"
         "trainer-h1 details-h1"
         "trainer details"
-        "desc-h1 schedule-h1"
-        "desc schedule";
+        "about-h1 schedule-h1"
+        "about schedule";
     gap: 1rem 2rem;
 }
 
@@ -114,7 +118,7 @@ main > header {
 }
 
 .class-description .desc-h1 {
-    grid-area: desc-h1; 
+    grid-area: about-h1; 
 }
 
 .class-description .schedule-h1 { 
@@ -165,6 +169,6 @@ main > header {
 
 .class-description .about {
     padding: 1em;
-    grid-area: desc;
+    grid-area: about;
     height: 100%;
 }
