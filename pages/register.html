@@ -85,6 +85,12 @@
     const file = this.files[0];
     if (!file) return;
 
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file.');
+      this.value = '';
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = function (e) {
       const label = document.querySelector('form .avatar label');
