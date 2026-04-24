@@ -1,0 +1,176 @@
+/*Responsive Header*/
+ 
+@media (max-width: 46.5em) {
+    body > header nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+ 
+    body > header .logo  {
+        grid-column: 2;
+        text-align: center;
+        justify-self: center;
+    }
+    
+    body > header nav .toggle {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        cursor: pointer;
+        color: var(--color-text-primary);
+        font-size: 1.5em;
+    }
+ 
+    body > header nav .register.desktop {
+        display: none;
+    }
+ 
+    body > header nav .register.mobile {
+        display: block;
+    }
+ 
+    body > header nav .toggle::before {
+        content: "\2630"; /* ☰ Hamburger */
+    }
+ 
+    body > header nav #nav-toggle:checked + .toggle::before {
+        content: "\2715"; /* ✕ Close */
+    }
+ 
+    body > header nav ul {
+        grid-column: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+        
+        background-color: var(--color-bg);
+        margin: 0;
+        padding: 0;
+        row-gap: 0;
+    }
+    
+    body > header nav #nav-toggle:checked ~ ul {
+        max-height: 10em;
+        margin: 0;
+    }
+ 
+    body > header nav ul li {
+        text-align: center;
+        padding: 0.3em;
+        width: 100%;
+        border-bottom: 1px solid var(--color-primary);
+    }
+ 
+    body > header nav ul li:last-child {
+        width: 100%;
+        border: none;
+    }
+ 
+    body > header nav ul li a {
+        display: block;
+        color: var(--color-text-secondary);
+        width: 100%;
+    }
+ 
+    body > header nav ul li:hover a {
+        color: var(--color-text-primary);
+    }
+}
+
+/*Responsive Filters*/
+ 
+@media (max-width: 46.5em) {
+    .filter.classes .toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0.8em 1em;
+        background-color: var(--color-bg-card);
+        border: 1px solid var(--color-border-input);
+        border-radius: 0.4em;
+        cursor: pointer;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.8em;
+    }
+ 
+    .filter.classes .arrow {
+        transition: transform 0.3s ease;
+    }
+ 
+    .filter.classes #filter-toggle:checked + .toggle .arrow {
+        transform: rotate(180deg);
+    }
+ 
+    .filter.classes .body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8em;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+        padding: 0;
+    }
+ 
+    .filter.classes #filter-toggle:checked ~ .body {
+        max-height: 500px;
+    }
+ 
+    .filter.classes select {
+        width: 100%;
+    }
+}
+
+/*Responsive Register*/
+ 
+@media (max-width: 35em) {
+    form.register.col2 {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+/* Responsive class */
+
+@media (max-width: 62em) {
+    .class-description {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .class-description .about {
+        margin-right: 0;
+    }
+
+    .class-description .details {
+        margin-right: 0;
+    }
+
+    .class-description .schedule {
+        margin: 1em 0;
+    }
+
+    .class-description .trainer {
+        margin: 1em 0;
+    }
+}
+
+@media (max-width: 40em) {
+    .class-description .details {
+        grid-area: details;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        width: 100%;
+    }
+
+    .description .info-box {
+        width: 100%;
+    }
+}

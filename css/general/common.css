@@ -1,0 +1,31 @@
+/*Page Header*/
+
+body > header {
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.4em;
+}
+
+body > header nav ul li a.active {
+    color: var(--color-primary);
+}
+
+body > header nav ul li a:hover {
+    color: var(--color-text-primary);
+}
+
+body > header .logo {
+    font-size: 1.7em;
+}
+
+/*Page Footer*/
+
+body > footer {
+    border-top: 1px solid var(--color-border);
+    font-size: 1.4em;
+}
+
+/*Page Title*/
+
+main > header {
+    font-size: 1.2em;
+}
