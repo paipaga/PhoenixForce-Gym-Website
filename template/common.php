@@ -1,5 +1,13 @@
 <?php 
 
+function start_html($head_name) {
+  output_head($head_name);
+  output_header();
+?>
+  <body>
+<?php
+}
+
 function output_head($head_name) { 
 ?>
     <!DOCTYPE html>
@@ -32,6 +40,22 @@ function output_header() {
       <a href="register.html" class="btn primary register desktop">Register</a>
     </nav>
   </header>
+<?php
+}
+
+function output_footer() {
+?>
+  <footer>
+    <p>&copy; PHOENIXFORCE</p>
+  </footer>
+<?php
+}
+
+function end_html() {
+  output_footer();
+?>
+  </body>
+  </html>
 <?php
 }
 ?>
