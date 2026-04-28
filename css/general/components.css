@@ -50,17 +50,17 @@
     border-radius: 1em;
 }
 
-.badge.beg {
+.badge.beginner {
     color: var(--color-begginer);
     background-color: var(--color-bg-begginer);
 }
 
-.badge.int {
+.badge.intermediate {
     color: var(--color-intermediate);
     background-color: var(--color-bg-intermediate);
 }
 
-.badge.adv {
+.badge.advanced {
     color: var(--color-advanced);
     background-color: var(--color-bg-advanced);
 }
@@ -129,6 +129,10 @@
 .class-card .body .info li:first-child::before {
   content: '⏱';
   margin-right: 5px;
+}
+
+.class-card .body .info li:first-child::after {
+  content: ' min';
 }
  
 .class-card .body .info li:last-child::before {

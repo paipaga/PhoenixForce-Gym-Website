@@ -16,15 +16,21 @@ CREATE TABLE categories (
 CREATE TABLE trainers (
     username VARCHAR PRIMARY KEY,
     bio TEXT,
-    FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE ON UPDATE CASCADE
+    FOREIGN KEY (username) REFERENCES users(username) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
 );
 
 CREATE TABLE trainer_specializations (
     trainer_username VARCHAR,
     category_name VARCHAR,
     PRIMARY KEY (trainer_username, category_name),
-    FOREIGN KEY (trainer_username) REFERENCES trainers(username) ON DELETE CASCADE ON UPDATE CASCADE,
-    FOREIGN KEY (category_name) REFERENCES categories(name) ON DELETE CASCADE ON UPDATE CASCADE
+    FOREIGN KEY (trainer_username) REFERENCES trainers(username) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (category_name) REFERENCES categories(name) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
 );
 
 CREATE TABLE classes (
@@ -35,7 +41,9 @@ CREATE TABLE classes (
     description_short VARCHAR,
     description_long TEXT,
     difficulty VARCHAR NOT NULL,
-    FOREIGN KEY (trainer) REFERENCES trainers(username) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (trainer) REFERENCES trainers(username) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE,
     CHECK (difficulty IN ('beginner', 'intermediate', 'advanced'))
 );
 
@@ -43,8 +51,12 @@ CREATE TABLE class_categories (
     class_name VARCHAR,
     category_name VARCHAR,
     PRIMARY KEY (class_name, category_name),
-    FOREIGN KEY (class_name) REFERENCES classes(name) ON DELETE CASCADE ON UPDATE CASCADE,
-    FOREIGN KEY (category_name) REFERENCES categories(name) ON DELETE CASCADE ON UPDATE CASCADE
+    FOREIGN KEY (class_name) REFERENCES classes(name) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE,
+    FOREIGN KEY (category_name) REFERENCES categories(name) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
 );
 
 CREATE TABLE class_schedule (
@@ -53,7 +65,9 @@ CREATE TABLE class_schedule (
     day VARCHAR NOT NULL,
     start_time VARCHAR NOT NULL,
     spots_left INT,
-    FOREIGN KEY (class_name) REFERENCES classes(name) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (class_name) REFERENCES classes(name) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE,
     CHECK (day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
 );
 
@@ -76,10 +90,10 @@ INSERT INTO users (username, name, birthday, email, phone, password, adm) VALUES
     ('tiagolemos', 'Tiago Lemos', '1987-04-22', 'tiago@phoenixforce.pt', '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0);
 
 INSERT INTO categories (name) VALUES 
-    ('Cardio'), 
-    ('Strength'), 
-    ('Mindfulness'), 
-    ('Combat');
+    ('cardio'), 
+    ('strength'), 
+    ('mindfulness'), 
+    ('combat');
 
 INSERT INTO trainers (username, bio) VALUES
     ('joaosilva', 'João has over 10 years of experience in high-intensity training.'),
@@ -90,13 +104,13 @@ INSERT INTO trainers (username, bio) VALUES
     ('tiagolemos', 'Tiago is a CrossFit Level 2 trainer with a passion for functional movement.');
 
 INSERT INTO trainer_specializations (trainer_username, category_name) VALUES
-    ('joaosilva', 'Cardio'),
-    ('anamartins', 'Mindfulness'),
-    ('ruifonseca', 'Cardio'),
-    ('carlosneves', 'Combat'),
-    ('inescosta', 'Mindfulness'),
-    ('tiagolemos', 'Strength'),
-    ('tiagolemos', 'Cardio');
+    ('joaosilva', 'cardio'),
+    ('anamartins', 'mindfulness'),
+    ('ruifonseca', 'cardio'),
+    ('carlosneves', 'combat'),
+    ('inescosta', 'mindfulness'),
+    ('tiagolemos', 'strength'),
+    ('tiagolemos', 'cardio');
 
 INSERT INTO classes (name, trainer, duration, capacity, description_short, description_long, difficulty) VALUES
     ('HIIT Burn', 'joaosilva', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
@@ -107,14 +121,14 @@ INSERT INTO classes (name, trainer, duration, capacity, description_short, descr
     ('CrossFit WOD', 'tiagolemos', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
 INSERT INTO class_categories (class_name, category_name) VALUES
-    ('HIIT Burn', 'Cardio'),
-    ('Morning Yoga', 'Mindfulness'),
-    ('Power Cycling', 'Cardio'),
-    ('Boxing Fit', 'Combat'),
-    ('Boxing Fit', 'Cardio'),
-    ('Core Pilates', 'Mindfulness'),
-    ('CrossFit WOD', 'Strength'),
-    ('CrossFit WOD', 'Cardio');
+    ('HIIT Burn', 'cardio'),
+    ('Morning Yoga', 'mindfulness'),
+    ('Power Cycling', 'cardio'),
+    ('Boxing Fit', 'combat'),
+    ('Boxing Fit', 'cardio'),
+    ('Core Pilates', 'mindfulness'),
+    ('CrossFit WOD', 'strength'),
+    ('CrossFit WOD', 'cardio');
 
 INSERT INTO class_schedule (class_name, day, start_time) VALUES
     ('HIIT Burn', 'monday', '07:00'),
