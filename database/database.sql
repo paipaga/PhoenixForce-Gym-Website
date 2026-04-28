@@ -36,6 +36,7 @@ CREATE TABLE trainer_specializations (
 CREATE TABLE classes (
     name VARCHAR PRIMARY KEY,
     trainer VARCHAR NOT NULL,
+    image VARCHAR,
     duration INT NOT NULL,
     capacity INT NOT NULL,
     description_short VARCHAR,
@@ -82,7 +83,7 @@ BEGIN
 END;
 
 INSERT INTO users (username, name, birthday, email, phone, password, adm) VALUES
-    ('joaosilva', 'João Silva', '1988-03-12', 'joao@phoenixforce.pt', '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('joaosilva', 'João Silva', '1988-03-12','joao@phoenixforce.pt', '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('anamartins', 'Ana Martins', '1992-07-24', 'ana@phoenixforce.pt', '+351 912 222 222', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('ruifonseca', 'Rui Fonseca', '1990-11-05', 'rui@phoenixforce.pt', '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
@@ -112,13 +113,13 @@ INSERT INTO trainer_specializations (trainer_username, category_name) VALUES
     ('tiagolemos', 'strength'),
     ('tiagolemos', 'cardio');
 
-INSERT INTO classes (name, trainer, duration, capacity, description_short, description_long, difficulty) VALUES
-    ('HIIT Burn', 'joaosilva', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
-    ('Morning Yoga', 'anamartins', 60, 15, 'Gentle flow to improve flexibility and mental clarity.', 'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
-    ('Power Cycling', 'ruifonseca', 50, 20, 'Indoor cycling with resistance challenges.', 'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
-    ('Boxing Fit', 'carlosneves', 55, 12, 'Bag work to build power, speed and endurance.', 'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
-    ('Core Pilates', 'inescosta', 45, 12, 'Low-impact movements targeting core and posture.', 'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
-    ('CrossFit WOD', 'tiagolemos', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
+INSERT INTO classes (name, trainer, image, duration, capacity, description_short, description_long, difficulty) VALUES
+    ('HIIT Burn', 'joaosilva', 'hiit.jpg', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
+    ('Morning Yoga', 'anamartins', 'yoga.jpg', 60, 15, 'Gentle flow to improve flexibility and mental clarity.', 'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
+    ('Power Cycling', 'ruifonseca', 'cycling.jpg', 50, 20, 'Indoor cycling with resistance challenges.', 'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
+    ('Boxing Fit', 'carlosneves', 'box.jpg', 55, 12, 'Bag work to build power, speed and endurance.', 'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
+    ('Core Pilates', 'inescosta', 'pilates.jpg', 45, 12, 'Low-impact movements targeting core and posture.', 'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
+    ('CrossFit WOD', 'tiagolemos', 'crossfit.jpg', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
 INSERT INTO class_categories (class_name, category_name) VALUES
     ('HIIT Burn', 'cardio'),

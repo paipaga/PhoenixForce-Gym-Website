@@ -1,11 +1,10 @@
 <?php 
-
-function start_html($head_name) {
+  function start_html($head_name) {
   output_head($head_name);
-  output_header();
 ?>
   <body>
-<?php
+<?php 
+  output_header();
 }
 
 function output_head($head_name) { 
@@ -22,8 +21,9 @@ function output_head($head_name) {
 }
 
 function output_header() {
+  $loggedIn = isset($_SESSION['username']);
 ?>
-    <header>
+  <header>
     <nav>
       <a href="#" class="logo">PHOENIXFORCE</a>
 
@@ -31,13 +31,21 @@ function output_header() {
       <label for="nav-toggle" class="toggle"></label>
 
       <ul>
-        <li><a href="classes.html" class="active">Classes</a></li>
+        <li><a href="classes.php" class="active">Classes</a></li>
         <li><a href="#">Trainers</a></li>
         <li><a href="#">Equipment</a></li>
-        <li><a href="register.html" class="register mobile">Register</a></li>
+        <?php if (!$loggedIn) { ?>
+          <li><a href="register.php" class="register mobile">Register</a></li>
+        <?php } ?>
       </ul>
 
-      <a href="register.html" class="btn primary register desktop">Register</a>
+      <?php if ($loggedIn) { ?>
+        <a href="profile.php" class="avatar-link">
+          <img src="../../database/images/avatars/<?= $_SESSION['username'] ?>.jpg" alt="<?= $_SESSION['username'] ?>" class="avatar">
+        </a>
+      <?php } else { ?>
+        <a href="register.php" class="btn primary register desktop">Register</a>
+      <?php } ?>
     </nav>
   </header>
 <?php
