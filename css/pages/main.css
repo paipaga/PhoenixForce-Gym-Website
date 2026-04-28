@@ -1,0 +1,107 @@
+.zones {
+    border-top: 1px solid var(--color-border);
+    padding: 1rem 0;
+    position: relative;
+}
+
+.zones h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.training-zones-wrapper {
+    position: relative;
+    padding-bottom: 4.5rem;
+}
+
+.training-zones {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(5, minmax(22rem, 22rem));
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    scroll-padding: 1rem;
+    margin: 0 auto;
+
+}
+
+.training-zones::-webkit-scrollbar {
+    display: none;
+}
+
+.training-zones .class-card {
+    width: 22rem;
+    scroll-snap-align: center;
+}
+
+.training-zones .class-card .thumbnail {
+    height: 14rem;
+}
+
+.training-zones .class-card .body {
+    min-height: 16rem;
+}
+
+.slider-btn {
+    position: absolute;
+    bottom: 0;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 2;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.slider-btn:hover {
+    transform: scale(1.05);
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.slider-btn.prev {
+    left: 50%;
+    margin-left: -4rem;
+}
+
+.slider-btn.next {
+    left: 50%;
+    margin-left: 1rem;
+}
+
+@media (max-width: 57em) {
+    .training-zones {
+        grid-template-columns: repeat(5, minmax(20rem, 20rem));
+    }
+
+    .training-zones .class-card {
+        min-width: 20rem;
+        max-width: 20rem;
+        width: 20rem;
+    }
+}
+
+@media (max-width: 44em) {
+    .training-zones {
+        grid-template-columns: repeat(5, minmax(18rem, 18rem));
+    }
+
+    .training-zones .class-card {
+        min-width: 18rem;
+        max-width: 18rem;
+        width: 18rem;
+    }
+}
+
+.gym-room {
+    border-top: 1px solid var(--color-border);
+    padding: 1rem 0;
+}
