@@ -23,6 +23,10 @@ body > header nav .register.desktop {
     justify-self: end;
 }
 
+body > header nav .user-card {
+    justify-self: end;
+}
+
 body > header nav #nav-toggle {
     display: none;
 }

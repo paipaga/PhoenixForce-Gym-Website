@@ -23,37 +23,37 @@
           <span class="placeholder">📷 Upload photo</span>
           <span class="hint">JPG or PNG · max 2 MB</span>
         </label>
-        <input type="file" id="profilepic" name="profilepic">
+        <input type="file" id="profilepic" name="profilepic" required>
       </div>
 
       <div class="group">
         <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" placeholder="Ana Castro">
+        <input type="text" id="name" name="name" placeholder="Ana Castro" required>
       </div>
 
       <div class="group">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="anacastro">
+        <input type="text" id="username" name="username" placeholder="anacastro" required>
       </div>
 
       <div class="group">
         <label for="birthday">Date of Birth</label>
-        <input type="date" id="birthday" name="birthday">
+        <input type="date" id="birthday" name="birthday" required>
       </div>
 
       <div class="group">
         <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" name="phone" placeholder="+351 912 345 678">
+        <input type="tel" id="phone" name="phone" placeholder="+351 912 345 678" required>
       </div>
 
       <div class="group col2">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="ana@example.com">
+        <input type="email" id="email" name="email" placeholder="ana@example.com" required>
       </div>
 
       <div class="group col2">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="••••••••">
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
       </div>
 
       <button type="submit" class="btn primary col2">Create Account</button>

@@ -22,10 +22,10 @@
         addUser($db, $_POST);
         session_start();
         $_SESSION['username'] = $_POST['username'];
-        header('Location: ../../pages/classes.php');
+        header('Location: ../classes.php');
         exit;
     } catch (PDOException $e) {
-        header('Location: ../../pages/register.php?error=already_exists');
+        header('Location: ../register.php?error=already_exists');
         exit;
     }
 ?>
