@@ -3,8 +3,8 @@
 ## Features
 
 **All users:**
-- [ ] Register a new account.
-- [ ] Log in and out.
+- [X] Register a new account.
+- [X] Log in and out.
 - [ ] Edit their profile, including name, username, password, and profile photo.
 
 **Members:**
