@@ -82,7 +82,7 @@
         <p class="description"><?= $class['description_short'] ?></p>
 
         <footer>
-            <span class="spots"><?= $class['spots_left'] ?></span>
+            <span class="spots"><?= $class['next_slot']['spots_left'] ?></span>
             <a href="class.php?name=<?= urlencode($class['class_name']) ?>" class="btn secondary">Details</a>
         </footer>
         </div>

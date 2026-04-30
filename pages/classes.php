@@ -9,6 +9,11 @@
     $trainers = getTrainers($db);
     $classes = getAllClasses($db);
 
+    foreach ($classes as &$class) {
+        $next = getNextClass($db, $class['class_name']);
+        $class['next_slot'] = $next;
+    }
+
     start_html('Classes', 'classes');
     output_classes($categories, $trainers, $classes);
     end_html();

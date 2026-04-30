@@ -6,6 +6,8 @@
 
     $db = getDatabaseConnection();
     $class = getClassByName($db, $_GET['name']);
+    $class['schedule'] = getClassSchedule($db, $_GET['name']);
+    $class['enrolled'] = isset($_SESSION['username']) ? getEnrolledSlots($db, $_SESSION['username']) : [];
 
     start_html($class['class_name'], 'classes');
     output_class($class);

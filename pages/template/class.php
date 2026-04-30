@@ -64,7 +64,9 @@
     <div class="schedule">
 		<div>
             <?php foreach ($class['schedule'] as $slot) { 
-                if ($slot['spots_left'] <= 0) {
+                $isEnrolled = in_array($slot['id'], $class['enrolled']);
+
+                if ($slot['spots_left'] == 0) {
                     $badge = 'advanced';
                     $label = 'Full';
                 } elseif ($slot['spots_left'] < $class['capacity'] / 2) {
@@ -82,7 +84,9 @@
                     </div>
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
-                        <?php if ($slot['spots_left'] > 0) { ?>
+                        <?php if ($isEnrolled) { ?>
+                            <button class="btn secondary" disabled>Enrolled ✓</span>
+                        <?php } elseif ($slot['spots_left'] > 0) { ?>
                             <form action="actions/action_enroll.php" method="post">
                                 <input type="hidden" name="class_name" value="<?= $class['class_name'] ?>">
                                 <input type="hidden" name="schedule_id" value="<?= $slot['id'] ?>">
@@ -92,7 +96,6 @@
                             <button class="btn secondary" disabled>Full</button>
                         <?php } ?>
                     </div>
-                    
                 </section>
             <?php } ?>
         </div>
