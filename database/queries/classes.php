@@ -49,4 +49,42 @@
 
         return $classes;
     }
+
+    function getClassByName($db, $name) {
+        $stmt = $db->prepare('SELECT classes.name AS class_name, classes.trainer, classes.duration,
+                                classes.capacity, classes.description_short, classes.description_long,
+                                classes.difficulty, classes.image, users.name AS trainer_name,
+                                trainers.bio
+                            FROM classes
+                            JOIN users ON users.username = classes.trainer
+                            JOIN trainers ON trainers.username = classes.trainer
+                            WHERE classes.name = ?');
+        $stmt->execute([$name]);
+        $class = $stmt->fetch();
+        
+        $days = ['monday' => 0, 'tuesday' => 1, 'wednesday' => 2, 'thursday' => 3,
+         'friday' => 4, 'saturday' => 5, 'sunday' => 6];
+
+        $current_day = strtolower(date('l'));
+        $current_time = date('H:i');
+        $current_day_num = $days[$current_day];
+
+        $stmt2 = $db->prepare('SELECT id, day, start_time, spots_left,
+                            CASE WHEN day = :day AND start_time <= :time THEN 1 ELSE 0 END AS past
+                            FROM class_schedule
+                            WHERE class_name = :name
+                            ORDER BY
+                                past ASC,
+                                (CASE day
+                                WHEN "monday" THEN 0 WHEN "tuesday" THEN 1 WHEN "wednesday" THEN 2
+                                WHEN "thursday" THEN 3 WHEN "friday" THEN 4 WHEN "saturday" THEN 5
+                                WHEN "sunday" THEN 6
+                                END - :day_num + 7) % 7 ASC,
+                                start_time ASC');
+        
+        $stmt2->execute([':name' => $name, ':day_num' => $current_day_num, ':day' => $current_day, ':time' => $current_time]);
+        $class['schedule'] = $stmt2->fetchAll();
+
+        return $class;
+    }
 ?>

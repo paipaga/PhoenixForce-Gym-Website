@@ -204,8 +204,10 @@
     font-size: 0.9rem;
 }
 
-.schedule .lesson .badge {
+.schedule .lesson div:last-child {
     align-self: center;
+    display: flex;
+    gap: 0.3em;
 }
 
 .schedule .lesson .badge.beg::after,
@@ -274,7 +276,6 @@
 .user-card {
     align-items: center;
     display: flex;
-    gap: 8px;
 }
 
 .user-card .link img {
@@ -289,11 +290,14 @@
     border-color: var(--color-text-primary);
 }
 
-.user-card .logout {
-    align-content: center;
+.user-card form button.logout {
+    background: none;
+    border: none;
+    cursor: pointer;
     font-size: 0.8em;
+    color: var(--color-text-secondary);
 }
 
-.user-card .logout:hover {
+.user-card form button.logout:hover {
     color: var(--color-text-primary);
 }

@@ -5,9 +5,7 @@
             <p>Welcome back to PhoenixForce.</p>
         </header>
 
-        <?php
-            output_login_form();
-        ?>
+        <?php output_login_form(); ?>
     </main>
 <?php } ?>
 

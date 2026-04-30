@@ -1,9 +1,9 @@
 CREATE TABLE users (
     username VARCHAR PRIMARY KEY,
-    name VARCHAR,
-    birthday DATE,
+    name VARCHAR NOT NULL,
+    birthday DATE NOT NULL,
     email VARCHAR NOT NULL UNIQUE,
-    phone VARCHAR,
+    phone VARCHAR NOT NULL,
     password VARCHAR NOT NULL,
     adm INT NOT NULL DEFAULT 0,
     CHECK (adm IN (0, 1))
@@ -15,7 +15,7 @@ CREATE TABLE categories (
 
 CREATE TABLE trainers (
     username VARCHAR PRIMARY KEY,
-    bio TEXT,
+    bio TEXT NOT NULL,
     FOREIGN KEY (username) REFERENCES users(username) 
         ON DELETE CASCADE 
         ON UPDATE CASCADE
@@ -39,8 +39,8 @@ CREATE TABLE classes (
     image VARCHAR,
     duration INT NOT NULL,
     capacity INT NOT NULL,
-    description_short VARCHAR,
-    description_long TEXT,
+    description_short VARCHAR NOT NULL,
+    description_long TEXT NOT NULL,
     difficulty VARCHAR NOT NULL,
     FOREIGN KEY (trainer) REFERENCES trainers(username) 
         ON DELETE CASCADE 
@@ -72,6 +72,18 @@ CREATE TABLE class_schedule (
     CHECK (day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
 );
 
+CREATE TABLE enrollments (
+    username VARCHAR,
+    schedule_id INTEGER,
+    enrolled_at DATETIME NOT NULL,
+    PRIMARY KEY (username, schedule_id),
+    FOREIGN KEY (username) REFERENCES users(username)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id)
+        ON DELETE CASCADE
+);
+
 CREATE TRIGGER auto_fill_spots
 AFTER INSERT ON class_schedule
 FOR EACH ROW
@@ -80,6 +92,22 @@ BEGIN
     UPDATE class_schedule
     SET spots_left = (SELECT capacity FROM classes WHERE name = NEW.class_name)
     WHERE id = NEW.id;
+END;
+
+CREATE TRIGGER restore_spot
+AFTER DELETE ON enrollments
+BEGIN
+    UPDATE class_schedule
+    SET spots_left = spots_left + 1
+    WHERE id = OLD.schedule_id;
+END;
+
+CREATE TRIGGER decrement_spot
+AFTER INSERT ON enrollments
+BEGIN
+    UPDATE class_schedule
+    SET spots_left = spots_left - 1
+    WHERE id = NEW.schedule_id;
 END;
 
 INSERT INTO users (username, name, birthday, email, phone, password, adm) VALUES

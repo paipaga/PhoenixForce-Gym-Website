@@ -1,15 +1,15 @@
 <?php
-  require_once('../database/connection.php');
-  require_once('../database/queries/classes.php');
-  require_once('template/common.php');
-  require_once('template/classes.php');
+    require_once('../database/connection.php');
+    require_once('../database/queries/classes.php');
+    require_once('template/common.php');
+    require_once('template/classes.php');
 
-  $db = getDatabaseConnection();
-  $categories = getCategories($db);
-  $trainers = getTrainers($db);
-  $classes = getAllClasses($db);
+    $db = getDatabaseConnection();
+    $categories = getCategories($db);
+    $trainers = getTrainers($db);
+    $classes = getAllClasses($db);
 
-  start_html('Classes', 'classes');
-  output_classes($categories, $trainers, $classes);
-  end_html();
+    start_html('Classes', 'classes');
+    output_classes($categories, $trainers, $classes);
+    end_html();
 ?>

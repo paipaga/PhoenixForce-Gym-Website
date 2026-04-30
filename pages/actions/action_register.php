@@ -2,6 +2,11 @@
     require_once('../../database/connection.php');
     require_once('../../database/queries/users.php');
 
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: ../classes.php');
+        exit;
+    }
+    
     $db = getDatabaseConnection();
 
     if (isset($_FILES['profilepic']) && $_FILES['profilepic']['error'] === 0) {
@@ -20,7 +25,6 @@
 
     try {
         addUser($db, $_POST);
-        session_start();
         $_SESSION['username'] = $_POST['username'];
         header('Location: ../classes.php');
         exit;

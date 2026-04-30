@@ -2,6 +2,11 @@
     require_once('../../database/connection.php');
     require_once('../../database/queries/users.php');
 
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: ../classes.php');
+        exit;
+    }
+
     $db = getDatabaseConnection();
     $user = getUserByUsername($db, $_POST['username']);
 

@@ -1,61 +1,58 @@
 <?php function output_classes($categories, $trainers, $classes) { ?>
     <main>
-    <header>
-      <h1>Available classes</h1>
-      <p>Choose from our wide range of classes designed for every fitness level.</p>
-    </header>
+        <header>
+        <h1>Available classes</h1>
+        <p>Choose from our wide range of classes designed for every fitness level.</p>
+        </header>
 
-    <?php 
-        output_filters($categories, $trainers);
-        output_cards($classes);
-    ?>
+        <?php output_filters($categories, $trainers); ?>
+        <?php output_cards($classes); ?>
     </main>
-
 <?php } ?>
 
 <?php function output_filters($categories, $trainers) { ?>
     <section class="filter classes">
-      <input type="checkbox" id="filter-toggle">
+        <input type="checkbox" id="filter-toggle">
 
-      <label for="filter-toggle" class="toggle">
-        <span>Filters</span>
-        <span class="arrow">▼</span>
-      </label>
+        <label for="filter-toggle" class="toggle">
+            <span>Filters</span>
+            <span class="arrow">▼</span>
+        </label>
 
-      <div class="body">
-        <select id="category">
-            <option value="all">Any Category</option>
+        <div class="body">
+            <select id="category">
+                <option value="all">Any Category</option>
 
-            <?php foreach ($categories as $category) { ?>
-                <option value="<?= $category['name'] ?>"> <?= ucfirst($category['name']) ?> </option>
-            <?php } ?>
-        </select>
+                <?php foreach ($categories as $category) { ?>
+                    <option value="<?= $category['name'] ?>"> <?= ucfirst($category['name']) ?> </option>
+                <?php } ?>
+            </select>
 
-        <select id="trainer">
-            <option value="all">Any Trainer</option>
+            <select id="trainer">
+                <option value="all">Any Trainer</option>
 
-            <?php foreach ($trainers as $trainer) { ?>
-                <option value="<?= $trainer['username'] ?>"> <?= $trainer['name'] ?> </option>
-            <?php } ?>
-        </select>
+                <?php foreach ($trainers as $trainer) { ?>
+                    <option value="<?= $trainer['username'] ?>"> <?= $trainer['name'] ?> </option>
+                <?php } ?>
+            </select>
 
-        <select id="day">
-          <option value="all">Any Day</option>
-          <option value="monday">Monday</option>
-          <option value="tuesday">Tuesday</option>
-          <option value="wednesday">Wednesday</option>
-          <option value="thursday">Thursday</option>
-          <option value="friday">Friday</option>
-          <option value="saturday">Saturday</option>
-        </select>
+            <select id="day">
+                <option value="all">Any Day</option>
+                <option value="monday">Monday</option>
+                <option value="tuesday">Tuesday</option>
+                <option value="wednesday">Wednesday</option>
+                <option value="thursday">Thursday</option>
+                <option value="friday">Friday</option>
+                <option value="saturday">Saturday</option>
+            </select>
 
-        <select id="time">
-          <option value="all">Any Time</option>
-          <option value="morning">Morning (06:00-12:00)</option>
-          <option value="afternoon">Afternoon (12:00-18:00)</option>
-          <option value="evening">Evening (18:00-22:00)</option>
-        </select>
-      </div>
+            <select id="time">
+                <option value="all">Any Time</option>
+                <option value="morning">Morning (06:00-12:00)</option>
+                <option value="afternoon">Afternoon (12:00-18:00)</option>
+                <option value="evening">Evening (18:00-22:00)</option>
+            </select>
+        </div>
     </section>
 <?php } ?>
 
@@ -86,7 +83,7 @@
 
         <footer>
             <span class="spots"><?= $class['spots_left'] ?></span>
-            <a href="class.html" class="btn secondary">Enroll</a>
+            <a href="class.php?name=<?= urlencode($class['class_name']) ?>" class="btn secondary">Details</a>
         </footer>
         </div>
     </article>

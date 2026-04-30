@@ -19,4 +19,9 @@
         $stmt->execute([$username]);
         return $stmt->fetch();
     }
+
+    function enrollUser($db, $username, $schedule_id) {
+        $stmt = $db->prepare('INSERT INTO enrollments (username, schedule_id, enrolled_at) VALUES (?, ?, ?)');
+        $stmt->execute([$username, $schedule_id, date('Y-m-d H:i:s')]);
+    }
 ?>
