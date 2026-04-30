@@ -5,13 +5,14 @@
     require_once('template/classes.php');
 
     $db = getDatabaseConnection();
+    generateInstances($db);
+
     $categories = getCategories($db);
     $trainers = getTrainers($db);
     $classes = getAllClasses($db);
 
     foreach ($classes as &$class) {
-        $next = getNextClass($db, $class['class_name']);
-        $class['next_slot'] = $next;
+        $class['next_slot'] = getNextInstance($db, $class['class_name']);
     }
 
     start_html('Classes', 'classes');

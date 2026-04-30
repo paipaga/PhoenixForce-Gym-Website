@@ -15,8 +15,8 @@
         $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, classes.duration, 
                                 classes.capacity, classes.description_short, classes.difficulty,
                                 classes.trainer, users.name AS trainer_name
-                            FROM classes 
-                            JOIN users ON users.username = classes.trainer');
+                              FROM classes 
+                              JOIN users ON users.username = classes.trainer');
         $stmt->execute();
         return $stmt->fetchAll();
     }
@@ -26,67 +26,81 @@
                                 classes.capacity, classes.description_short, classes.description_long,
                                 classes.difficulty, classes.trainer, users.name AS trainer_name, 
                                 trainers.bio
-                            FROM classes
-                            JOIN users ON users.username = classes.trainer
-                            JOIN trainers ON trainers.username = classes.trainer
-                            WHERE classes.name = ?');
+                              FROM classes
+                              JOIN users ON users.username = classes.trainer
+                              JOIN trainers ON trainers.username = classes.trainer
+                              WHERE classes.name = ?');
         $stmt->execute([$name]);
         return $stmt->fetch();
     }
 
     function getClassSchedule($db, $name) {
-        $days = ['monday' => 0, 'tuesday' => 1, 'wednesday' => 2, 'thursday' => 3,
-                 'friday' => 4, 'saturday' => 5, 'sunday' => 6];
+        $today = date('Y-m-d');
+        $now = date('H:i');
 
-        $current_day = strtolower(date('l'));
-        $current_time = date('H:i');
-        $current_day_num = $days[$current_day];
-
-        $stmt = $db->prepare('SELECT id, day, start_time, spots_left,
-                            CASE WHEN day = :day AND start_time <= :time THEN 1 ELSE 0 END AS past
-                            FROM class_schedule
-                            WHERE class_name = :name
-                            ORDER BY
-                                past ASC,
-                                (CASE day
-                                WHEN "monday" THEN 0 WHEN "tuesday" THEN 1 WHEN "wednesday" THEN 2
-                                WHEN "thursday" THEN 3 WHEN "friday" THEN 4 WHEN "saturday" THEN 5
-                                WHEN "sunday" THEN 6
-                                END - :day_num + 7) % 7 ASC,
-                                start_time ASC');
-        
-        $stmt->execute([':name' => $name, ':day_num' => $current_day_num, 
-                        ':day' => $current_day, ':time' => $current_time]);
+        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time, 
+                                ci.spots_left, ci.instance_date
+                            FROM class_schedule cs
+                            JOIN class_instances ci ON ci.schedule_id = cs.id
+                            WHERE cs.class_name = :name
+                                AND (ci.instance_date > :today
+                                    OR (ci.instance_date = :today AND cs.start_time > :now))
+                            ORDER BY ci.instance_date ASC, cs.start_time ASC');
+        $stmt->execute([':name' => $name, ':today' => $today, ':now' => $now]);
         return $stmt->fetchAll();
     }
 
-    function getNextClass($db, $name) {
-        $days = ['monday' => 0, 'tuesday' => 1, 'wednesday' => 2, 'thursday' => 3,
-                'friday' => 4, 'saturday' => 5, 'sunday' => 6];
+    function getNextInstance($db, $name) {
+        $today = date('Y-m-d');
+        $now = date('H:i');
 
-        $current_day = strtolower(date('l'));
-        $current_time = date('H:i');
-        $current_day_num = $days[$current_day];
-
-        $stmt = $db->prepare('SELECT id, day, start_time, spots_left FROM class_schedule
-                            WHERE class_name = :name
-                                AND NOT (day = :day AND start_time <= :time)
-                            ORDER BY
-                                (CASE day
-                                WHEN "monday" THEN 0 WHEN "tuesday" THEN 1 WHEN "wednesday" THEN 2
-                                WHEN "thursday" THEN 3 WHEN "friday" THEN 4 WHEN "saturday" THEN 5
-                                WHEN "sunday" THEN 6 END - :day_num + 7) % 7 ASC,
-                                start_time ASC
-                            LIMIT 1');
-
-        $stmt->execute([':name' => $name, ':day' => $current_day, 
-                        ':time' => $current_time, ':day_num' => $current_day_num]);
+        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time, 
+                                ci.spots_left, ci.instance_date
+                              FROM class_schedule cs
+                              JOIN class_instances ci ON ci.schedule_id = cs.id
+                              WHERE cs.class_name = :name
+                                AND (ci.instance_date > :today
+                                    OR (ci.instance_date = :today 
+                                        AND cs.start_time > :now))
+                              ORDER BY ci.instance_date ASC, cs.start_time ASC
+                              LIMIT 1');
+        $stmt->execute([':name' => $name, ':today' => $today, ':now' => $now]);
         return $stmt->fetch();
     }
 
-    function getEnrolledSlots($db, $username) {
-        $stmt = $db->prepare('SELECT schedule_id FROM enrollments WHERE username = ?');
-        $stmt->execute([$username]);
-        return array_column($stmt->fetchAll(), 'schedule_id');
+    function generateInstances($db) {
+        $days = ['monday' => 1, 'tuesday' => 2, 'wednesday' => 3, 'thursday' => 4,
+                'friday' => 5, 'saturday' => 6, 'sunday' => 7];
+
+        $today = date('Y-m-d');
+        $now = date('H:i');
+
+        $schedules = $db->query('SELECT * FROM class_schedule')->fetchAll();
+
+        foreach ($schedules as $schedule) {
+            $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
+                                JOIN class_schedule cs ON cs.id = ci.schedule_id
+                                WHERE ci.schedule_id = ?
+                                    AND (ci.instance_date > ?
+                                        OR (ci.instance_date = ? AND cs.start_time > ?))');
+            $stmt->execute([$schedule['id'], $today, $today, $now]);
+            $row = $stmt->fetch();
+
+            if ($row['cnt'] > 0) continue;
+
+            $targetDay = $days[$schedule['day']];
+            $currentDay = (int) date('N');
+            $diff = ($targetDay - $currentDay + 7) % 7;
+
+            if ($diff === 0 && $now >= $schedule['start_time']) {
+                $diff = 7;
+            }
+
+            $date = date('Y-m-d', strtotime("+$diff days"));
+
+            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) 
+                                VALUES (?, ?)');
+            $stmt->execute([$schedule['id'], $date]);
+        }
     }
 ?>

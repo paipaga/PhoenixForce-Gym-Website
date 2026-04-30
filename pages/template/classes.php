@@ -72,19 +72,19 @@
         </div>
 
         <div class="body">
-        <h2 class="title"><?= $class['class_name'] ?></h2>
+            <h2 class="title"><?= $class['class_name'] ?></h2>
 
-        <ul class="info">
-            <li><?= $class['duration'] ?></li>
-            <li><?= $class['trainer_name'] ?></li>
-        </ul>
+            <ul class="info">
+                <li><?= $class['duration'] ?></li>
+                <li><?= $class['trainer_name'] ?></li>
+            </ul>
 
-        <p class="description"><?= $class['description_short'] ?></p>
+            <p class="description"><?= $class['description_short'] ?></p>
 
-        <footer>
-            <span class="spots"><?= $class['next_slot']['spots_left'] ?></span>
-            <a href="class.php?name=<?= urlencode($class['class_name']) ?>" class="btn secondary">Details</a>
-        </footer>
+            <footer>
+                <span class="spots"><?= $class['next_slot']['spots_left'] ?></span>
+                <a href="class.php?name=<?= urlencode($class['class_name']) ?>" class="btn secondary">Details</a>
+            </footer>
         </div>
     </article>
 <?php } ?>

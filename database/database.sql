@@ -65,49 +65,62 @@ CREATE TABLE class_schedule (
     class_name VARCHAR NOT NULL,
     day VARCHAR NOT NULL,
     start_time VARCHAR NOT NULL,
-    spots_left INT,
     FOREIGN KEY (class_name) REFERENCES classes(name) 
         ON DELETE CASCADE 
         ON UPDATE CASCADE,
     CHECK (day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
 );
 
+CREATE TABLE class_instances (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    schedule_id INTEGER,
+    instance_date DATE NOT NULL,
+    spots_left INT,
+    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id) 
+        ON DELETE CASCADE 
+);
+
 CREATE TABLE enrollments (
     username VARCHAR,
-    schedule_id INTEGER,
+    instance_id INTEGER,
     enrolled_at DATETIME NOT NULL,
-    PRIMARY KEY (username, schedule_id),
+    PRIMARY KEY (username, instance_id),
     FOREIGN KEY (username) REFERENCES users(username)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id)
+    FOREIGN KEY (instance_id) REFERENCES class_instances(id)
         ON DELETE CASCADE
 );
 
 CREATE TRIGGER auto_fill_spots
-AFTER INSERT ON class_schedule
+AFTER INSERT ON class_instances
 FOR EACH ROW
 WHEN NEW.spots_left IS NULL
 BEGIN
-    UPDATE class_schedule
-    SET spots_left = (SELECT capacity FROM classes WHERE name = NEW.class_name)
+    UPDATE class_instances
+    SET spots_left = (
+        SELECT c.capacity 
+        FROM classes c
+        JOIN class_schedule cs ON c.name = cs.class_name
+        WHERE cs.id = NEW.schedule_id
+    )
     WHERE id = NEW.id;
 END;
 
 CREATE TRIGGER restore_spot
 AFTER DELETE ON enrollments
 BEGIN
-    UPDATE class_schedule
+    UPDATE class_instances
     SET spots_left = spots_left + 1
-    WHERE id = OLD.schedule_id;
+    WHERE id = OLD.instance_id;
 END;
 
 CREATE TRIGGER decrement_spot
 AFTER INSERT ON enrollments
 BEGIN
-    UPDATE class_schedule
+    UPDATE class_instances
     SET spots_left = spots_left - 1
-    WHERE id = NEW.schedule_id;
+    WHERE id = NEW.instance_id;
 END;
 
 INSERT INTO users (username, name, birthday, email, phone, password, adm) VALUES

@@ -64,7 +64,7 @@
     <div class="schedule">
 		<div>
             <?php foreach ($class['schedule'] as $slot) { 
-                $isEnrolled = in_array($slot['id'], $class['enrolled']);
+                $isEnrolled = in_array($slot['instance_id'], $class['enrolled']);
 
                 if ($slot['spots_left'] == 0) {
                     $badge = 'advanced';
@@ -79,17 +79,21 @@
             ?>
                 <section class="lesson">
                     <div>
-                        <h2><?= ucfirst($slot['day']) ?></h2>
+                        <h2><?= date('l · d M', strtotime($slot['instance_date'])) ?></h2>
                         <span class="time"><?= $slot['start_time'] ?></span>
                     </div>
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
                         <?php if ($isEnrolled) { ?>
-                            <button class="btn secondary" disabled>Enrolled ✓</span>
+                            <form action="actions/action_unenroll.php" method="post">
+                                <input type="hidden" name="class_name" value="<?= $class['class_name'] ?>">
+                                <input type="hidden" name="instance_id" value="<?= $slot['instance_id'] ?>">
+                                <button type="submit" class="btn secondary">Unenroll</button>
+                            </form>
                         <?php } elseif ($slot['spots_left'] > 0) { ?>
                             <form action="actions/action_enroll.php" method="post">
                                 <input type="hidden" name="class_name" value="<?= $class['class_name'] ?>">
-                                <input type="hidden" name="schedule_id" value="<?= $slot['id'] ?>">
+                                <input type="hidden" name="instance_id" value="<?= $slot['instance_id'] ?>">
                                 <button type="submit" class="btn secondary">Enroll</button>
                             </form>
                         <?php } else { ?>
