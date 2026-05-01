@@ -7,7 +7,7 @@
 .zones h1 {
     margin: 0 0 1.5rem;
     text-align: center;
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-size: 4vw;
 }
 
 .training-zones-wrapper {
@@ -104,4 +104,98 @@
 .gym-room {
     border-top: 1px solid var(--color-border);
     padding: 1rem 0;
+}
+
+.hero {
+    min-height: 55rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "h1 h1"
+        "h2 ul"
+        "button button";
+    align-items: start;
+    column-gap: 1em;
+    padding: 4rem 2rem;
+}
+
+.hero h1 {
+    grid-area: h1;
+    font-size: 9vw;
+    text-transform: uppercase;
+    color: white;
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+}
+
+.hero h2 {
+    grid-area: h2;
+    align-self: center;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 7vw;
+    line-height: 0.85;
+    color: var(--color-primary);
+    justify-self: end;
+    margin: 0;
+}
+
+.hero h2::before {
+    content: 'FROM';
+    font-size: 4vw;
+    color: white;
+    margin-bottom: 0.1em;
+}
+
+.hero h2::after {
+    content: 'PER WEEK';
+    font-size: 3vw;
+    color: white;
+    margin-top: 0.1em;
+}
+
+.hero ul {
+    grid-area: ul;
+    font-size: 5vw;
+    align-self: center;
+}
+
+
+.hero .register-desktop {
+    grid-area: button;
+    text-transform: uppercase;
+    justify-self: center;
+    align-self: center;
+    padding: 1rem 2rem;
+    border-radius: 2em;
+    background-color: white;
+    color: black;
+    transition: transform 0.2s ease, background-color 0.7s ease;
+}
+
+.hero .btn-primary:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-primary);
+}
+
+
+@media (max-width: 44em) {
+    .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        row-gap: 1em;
+    }
+
+    .hero h2 {
+        align-items: center;
+    }
+
+    .hero ul {
+        display: none;
+    }
 }
