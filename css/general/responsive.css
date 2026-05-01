@@ -12,6 +12,15 @@
         text-align: center;
         justify-self: center;
     }
+
+    body > header nav .user-card {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    body > header nav .user-card button.logout {
+        display: none;
+    }
     
     body > header nav .toggle {
         display: block;
@@ -31,11 +40,11 @@
     }
  
     body > header nav .toggle::before {
-        content: "\2630"; /* ☰ Hamburger */
+        content: "\2630";
     }
  
     body > header nav #nav-toggle:checked + .toggle::before {
-        content: "\2715"; /* ✕ Close */
+        content: "\2715";
     }
  
     body > header nav ul {

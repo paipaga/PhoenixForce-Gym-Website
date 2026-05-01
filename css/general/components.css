@@ -204,8 +204,10 @@
     font-size: 0.9rem;
 }
 
-.schedule .lesson .badge {
+.schedule .lesson div:last-child {
     align-self: center;
+    display: flex;
+    gap: 0.3em;
 }
 
 .schedule .lesson .badge.beg::after,
@@ -269,4 +271,33 @@
     font-size: 1rem;
     color: var(--color-text-secondary);
     align-self: flex-start;
+}
+
+.user-card {
+    align-items: center;
+    display: flex;
+}
+
+.user-card .link img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid transparent;
+}
+
+.user-card .link img:hover {
+    border-color: var(--color-text-primary);
+}
+
+.user-card form button.logout {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8em;
+    color: var(--color-text-secondary);
+}
+
+.user-card form button.logout:hover {
+    color: var(--color-text-primary);
 }
