@@ -1,8 +1,8 @@
 <?php function output_classes($categories, $trainers, $classes) { ?>
     <main>
         <header>
-        <h1>Available classes</h1>
-        <p>Choose from our wide range of classes designed for every fitness level.</p>
+            <h1>Available classes</h1>
+            <p>Choose from our wide range of classes designed for every fitness level.</p>
         </header>
 
         <?php output_filters($categories, $trainers); ?>
@@ -19,40 +19,44 @@
             <span class="arrow">▼</span>
         </label>
 
-        <div class="body">
-            <select id="category">
+        <form class="body" method="get" action="classes.php">
+            <select id="category" name="category" onchange="this.form.submit()">
                 <option value="all">Any Category</option>
-
                 <?php foreach ($categories as $category) { ?>
-                    <option value="<?= $category['name'] ?>"> <?= ucfirst($category['name']) ?> </option>
+                    <option value="<?= $category['name'] ?>" 
+                        <?= ($_GET['category'] ?? 'all') === $category['name'] ? 'selected' : '' ?>>
+                        <?= ucfirst($category['name']) ?>
+                    </option>
                 <?php } ?>
             </select>
 
-            <select id="trainer">
+            <select id="trainer" name="trainer" onchange="this.form.submit()">
                 <option value="all">Any Trainer</option>
-
                 <?php foreach ($trainers as $trainer) { ?>
-                    <option value="<?= $trainer['username'] ?>"> <?= $trainer['name'] ?> </option>
+                    <option value="<?= $trainer['username'] ?>"
+                        <?= ($_GET['trainer'] ?? 'all') === $trainer['username'] ? 'selected' : '' ?>>
+                        <?= $trainer['name'] ?>
+                    </option>
                 <?php } ?>
             </select>
 
-            <select id="day">
+            <select id="day" name="day" onchange="this.form.submit()">
                 <option value="all">Any Day</option>
-                <option value="monday">Monday</option>
-                <option value="tuesday">Tuesday</option>
-                <option value="wednesday">Wednesday</option>
-                <option value="thursday">Thursday</option>
-                <option value="friday">Friday</option>
-                <option value="saturday">Saturday</option>
+                <option value="monday" <?= ($_GET['day'] ?? 'all') === 'monday' ? 'selected' : '' ?>>Monday</option>
+                <option value="tuesday" <?= ($_GET['day'] ?? 'all') === 'tuesday' ? 'selected' : '' ?>>Tuesday</option>
+                <option value="wednesday" <?= ($_GET['day'] ?? 'all') === 'wednesday' ? 'selected' : '' ?>>Wednesday</option>
+                <option value="thursday" <?= ($_GET['day'] ?? 'all') === 'thursday' ? 'selected' : '' ?>>Thursday</option>
+                <option value="friday" <?= ($_GET['day'] ?? 'all') === 'friday' ? 'selected' : '' ?>>Friday</option>
+                <option value="saturday" <?= ($_GET['day'] ?? 'all') === 'saturday' ? 'selected' : '' ?>>Saturday</option>
             </select>
 
-            <select id="time">
+            <select id="time" name="time" onchange="this.form.submit()">
                 <option value="all">Any Time</option>
-                <option value="morning">Morning (06:00-12:00)</option>
-                <option value="afternoon">Afternoon (12:00-18:00)</option>
-                <option value="evening">Evening (18:00-22:00)</option>
+                <option value="morning" <?= ($_GET['time'] ?? 'all') === 'morning' ? 'selected' : '' ?>>Morning (06:00-11:59)</option>
+                <option value="afternoon" <?= ($_GET['time'] ?? 'all') === 'afternoon' ? 'selected' : '' ?>>Afternoon (12:00-17:59)</option>
+                <option value="evening" <?= ($_GET['time'] ?? 'all') === 'evening' ? 'selected' : '' ?>>Evening (18:00-22:00)</option>
             </select>
-        </div>
+        </form>
     </section>
 <?php } ?>
 

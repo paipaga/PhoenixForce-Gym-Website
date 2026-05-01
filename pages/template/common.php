@@ -23,7 +23,7 @@
 
 	<header>
 		<nav>
-			<a href="#" class="logo">PHOENIXFORCE</a>
+			<a href="main.php" class="logo">PHOENIXFORCE</a>
 
 			<input type="checkbox" id="nav-toggle">
 			<label for="nav-toggle" class="toggle"></label>

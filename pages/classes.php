@@ -9,7 +9,12 @@
 
     $categories = getCategories($db);
     $trainers = getTrainers($db);
-    $classes = getAllClasses($db);
+    $classes = getAllClasses($db, [
+        'category' => $_GET['category'] ?? 'all',
+        'trainer'  => $_GET['trainer']  ?? 'all',
+        'day'      => $_GET['day']      ?? 'all',
+        'time'     => $_GET['time']     ?? 'all',
+    ]);
 
     foreach ($classes as &$class) {
         $class['next_slot'] = getNextInstance($db, $class['class_name']);

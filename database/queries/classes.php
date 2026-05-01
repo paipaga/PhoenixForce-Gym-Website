@@ -11,13 +11,68 @@
         return $stmt->fetchAll();
     }
 
-    function getAllClasses($db) {
-        $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, classes.duration, 
-                                classes.capacity, classes.description_short, classes.difficulty,
-                                classes.trainer, users.name AS trainer_name
-                              FROM classes 
-                              JOIN users ON users.username = classes.trainer');
-        $stmt->execute();
+    function getAllClasses($db, $filters = []) {
+        $category = $filters['category'] ?? 'all';
+        $trainer  = $filters['trainer']  ?? 'all';
+        $day      = $filters['day']      ?? 'all';
+        $time     = $filters['time']     ?? 'all';
+
+        $today = date('Y-m-d');
+        $now   = date('H:i');
+
+        $where = ['1=1'];
+        $params = [];
+
+        if ($category !== 'all') {
+            $where[] = 'EXISTS (SELECT 1 FROM class_categories cc 
+                                WHERE cc.class_name = classes.name 
+                                AND cc.category_name = :category)';
+            $params[':category'] = $category;
+        }
+
+        if ($trainer !== 'all') {
+            $where[] = 'classes.trainer = :trainer';
+            $params[':trainer'] = $trainer;
+        }
+
+        if ($day !== 'all' || $time !== 'all') {
+            $timeRanges = [
+                'morning'   => ['06:00', '12:00'],
+                'afternoon' => ['12:00', '18:00'],
+                'evening'   => ['18:00', '22:00'],
+            ];
+
+            $conditions = ['cs.class_name = classes.name'];
+
+            if ($day !== 'all') {
+                $conditions[] = 'cs.day = ?';
+                $params[] = $day;
+            }
+
+            if ($time !== 'all') {
+                $range = $timeRanges[$time];
+                $conditions[] = 'cs.start_time >= ?';
+                $conditions[] = 'cs.start_time < ?';
+                array_push($params, $range[0], $range[1]);
+            }
+
+            $conditions[] = '(ci.instance_date > ? OR (ci.instance_date = ? AND cs.start_time > ?))';
+            array_push($params, $today, $today, $now);
+
+            $where[] = 'EXISTS (SELECT 1 FROM class_schedule cs
+                                JOIN class_instances ci ON ci.schedule_id = cs.id
+                                WHERE ' . implode(' AND ', $conditions) . ')';
+        }
+
+        $sql = 'SELECT classes.name AS class_name, classes.image, classes.duration, 
+                    classes.capacity, classes.description_short, classes.difficulty,
+                    classes.trainer, users.name AS trainer_name
+                FROM classes 
+                JOIN users ON users.username = classes.trainer
+                WHERE ' . implode(' AND ', $where);
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
         return $stmt->fetchAll();
     }
 
@@ -26,10 +81,10 @@
                                 classes.capacity, classes.description_short, classes.description_long,
                                 classes.difficulty, classes.trainer, users.name AS trainer_name, 
                                 trainers.bio
-                              FROM classes
-                              JOIN users ON users.username = classes.trainer
-                              JOIN trainers ON trainers.username = classes.trainer
-                              WHERE classes.name = ?');
+                            FROM classes
+                            JOIN users ON users.username = classes.trainer
+                            JOIN trainers ON trainers.username = classes.trainer
+                            WHERE classes.name = ?');
         $stmt->execute([$name]);
         return $stmt->fetch();
     }
