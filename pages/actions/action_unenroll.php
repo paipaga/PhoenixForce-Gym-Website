@@ -1,20 +1,22 @@
 <?php
     require_once('../../database/connection.php');
     require_once('../../database/queries/users.php');
+    require_once('../../database/queries/classes.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../classes.php');
+        echo json_encode(['success' => false, 'error' => 'Invalid method']);
         exit;
     }
 
     if (!isset($_SESSION['username'])) {
-        header('Location: ../login.php');
+        echo json_encode(['success' => false, 'error' => 'Not logged in']);
         exit;
     }
 
     $db = getDatabaseConnection();
     
     unenrollUser($db, $_SESSION['username'], $_POST['instance_id']);
-    header('Location: ../class.php?name=' . urlencode($_POST['class_name']));
+    $spots = getSpotsLeft($db, $_POST['instance_id']);
+    echo json_encode(['success' => true, 'spots_left' => $spots]);
     exit;
 ?>

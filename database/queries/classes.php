@@ -158,4 +158,11 @@
             $stmt->execute([$schedule['id'], $date]);
         }
     }
+
+    function getSpotsLeft($db, $instance_id) {
+        $stmt = $db->prepare('SELECT spots_left FROM class_instances WHERE id = ?');
+        $stmt->execute([$instance_id]);
+        $row = $stmt->fetch();
+        return $row['spots_left'];
+    }
 ?>
