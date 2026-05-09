@@ -101,8 +101,8 @@
                     <div class="body">
                         <h2 class="title">Cardio</h2>
                         <ul class="info">
-                            <li>Resistance</li>
                             <li>All body</li>
+                            <li>Resistance</li>
                         </ul>
                         <p class="description">Run without limits or cycle as far as your motivation takes you - in
                             this
@@ -156,5 +156,20 @@
                 zoneContainer.scrollBy({ left: -amount, behavior: 'smooth' });
             });
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('#equipment li');
+            let currentSlide = 0;
+
+            slides[currentSlide].classList.add('active');
+
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+            setInterval(nextSlide, 5000);
+        });
     </script>
+    
 <?php } ?>

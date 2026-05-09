@@ -4,101 +4,11 @@
     position: relative;
 }
 
-.zones h1 {
+.zones h1,
+.gym-room h1 {
     margin: 0 0 1.5rem;
     text-align: center;
     font-size: 4vw;
-}
-
-.training-zones-wrapper {
-    position: relative;
-    padding-bottom: 4.5rem;
-}
-
-.training-zones {
-    grid-auto-flow: column;
-    grid-template-columns: repeat(5, minmax(22rem, 22rem));
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 1rem 0;
-    scroll-padding: 1rem;
-    margin: 0 auto;
-
-}
-
-.training-zones::-webkit-scrollbar {
-    display: none;
-}
-
-.training-zones .class-card {
-    width: 22rem;
-    scroll-snap-align: center;
-}
-
-.training-zones .class-card .thumbnail {
-    height: 14rem;
-}
-
-.training-zones .class-card .body {
-    min-height: 16rem;
-}
-
-.slider-btn {
-    position: absolute;
-    bottom: 0;
-    width: 3rem;
-    height: 3rem;
-    border: none;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.55);
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    z-index: 2;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.slider-btn:hover {
-    transform: scale(1.05);
-    background-color: rgba(0, 0, 0, 0.75);
-}
-
-.slider-btn.prev {
-    left: 50%;
-    margin-left: -4rem;
-}
-
-.slider-btn.next {
-    left: 50%;
-    margin-left: 1rem;
-}
-
-@media (max-width: 57em) {
-    .training-zones {
-        grid-template-columns: repeat(5, minmax(20rem, 20rem));
-    }
-
-    .training-zones .class-card {
-        min-width: 20rem;
-        max-width: 20rem;
-        width: 20rem;
-    }
-}
-
-@media (max-width: 44em) {
-    .training-zones {
-        grid-template-columns: repeat(5, minmax(18rem, 18rem));
-    }
-
-    .training-zones .class-card {
-        min-width: 18rem;
-        max-width: 18rem;
-        width: 18rem;
-    }
 }
 
 .gym-room {
@@ -106,96 +16,22 @@
     padding: 1rem 0;
 }
 
-.hero {
-    min-height: 55rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto;
-    grid-template-areas:
-        "h1 h1"
-        "h2 ul"
-        "button button";
-    align-items: start;
-    column-gap: 1em;
-    padding: 4rem 2rem;
-}
-
-.hero h1 {
-    grid-area: h1;
-    font-size: 9vw;
-    text-transform: uppercase;
-    color: white;
-    justify-self: center;
-    align-self: center;
+.gym-room p {
     text-align: center;
+    font-size: 2vw;
+    margin-bottom: 1em;
 }
 
-.hero h2 {
-    grid-area: h2;
-    align-self: center;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-size: 7vw;
-    line-height: 0.85;
-    color: var(--color-primary);
-    justify-self: end;
-    margin: 0;
+.class-card .body .info li:first-child::before {
+    content: '';
+    margin-right: 0;
 }
 
-.hero h2::before {
-    content: 'FROM';
-    font-size: 4vw;
-    color: white;
-    margin-bottom: 0.1em;
+.class-card .body .info li:first-child::after {
+    content: '';
 }
 
-.hero h2::after {
-    content: 'PER WEEK';
-    font-size: 3vw;
-    color: white;
-    margin-top: 0.1em;
-}
-
-.hero ul {
-    grid-area: ul;
-    font-size: 5vw;
-    align-self: center;
-}
-
-
-.hero .register-desktop {
-    grid-area: button;
-    text-transform: uppercase;
-    justify-self: center;
-    align-self: center;
-    padding: 1rem 2rem;
-    border-radius: 2em;
-    background-color: white;
-    color: black;
-    transition: transform 0.2s ease, background-color 0.7s ease;
-}
-
-.hero .btn-primary:hover {
-    transform: translateY(-1px);
-    background-color: var(--color-primary);
-}
-
-
-@media (max-width: 44em) {
-    .hero {
-        min-height: auto;
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-        row-gap: 1em;
-    }
-
-    .hero h2 {
-        align-items: center;
-    }
-
-    .hero ul {
-        display: none;
-    }
+.class-card .body .info li:last-child::before {
+    content: '';
+    margin-right: 0;
 }

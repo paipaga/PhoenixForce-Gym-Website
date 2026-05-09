@@ -35,11 +35,62 @@
     background-color: var(--color-bg);
 }
 
+.hero .register-desktop {
+    grid-area: button;
+    text-transform: uppercase;
+    justify-self: center;
+    align-self: center;
+    padding: 1rem 2rem;
+    border-radius: 2em;
+    background-color: white;
+    color: black;
+    transition: transform 0.2s ease, background-color 0.7s ease;
+}
+
+.hero .btn-primary:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-primary);
+}
+
 /*Return Button*/
 
 .return-btn {
     color: var(--color-primary);
     font-size: 2.5em;
+}
+
+/*Slider Button*/
+
+.slider-btn {
+    position: absolute;
+    bottom: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: none;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.slider-btn:hover {
+    transform: scale(1.05);
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.slider-btn.prev {
+    left: 50%;
+    margin-left: -4rem;
+}
+
+.slider-btn.next {
+    left: 50%;
+    margin-left: 1rem;
 }
 
 /*Badge*/
@@ -77,12 +128,12 @@
     display: flex;
     flex-direction: column;
 }
- 
+
 .class-card:hover {
     transform: translateY(-5px);
     border-color: var(--color-primary);
 }
- 
+
 .class-card .thumbnail {
     background-color: #2E2E1A;
     border-radius: 1em 1em 0 0;
@@ -102,7 +153,7 @@
     object-position: left center;
     display: block;
 }
- 
+
 .class-card .thumbnail .badge {
     position: absolute;
     left: auto;
@@ -119,31 +170,31 @@
     flex-direction: column;
     flex-grow: 1;
 }
- 
+
 .class-card .body .info {
     display: flex;
     gap: 1em;
     margin-bottom: 1em;
 }
- 
+
 .class-card .body .info li:first-child::before {
-  content: '⏱';
-  margin-right: 5px;
+    content: '⏱';
+    margin-right: 5px;
 }
 
 .class-card .body .info li:first-child::after {
-  content: ' min';
+    content: ' min';
 }
- 
+
 .class-card .body .info li:last-child::before {
-  content: '👤';
-  margin-right: 5px;
+    content: '👤';
+    margin-right: 5px;
 }
 
 .class-card .body .description {
     justify-content: space-evenly;
 }
- 
+
 .class-card .body footer {
     margin-top: auto;
     padding-top: 1em;
@@ -160,7 +211,7 @@
     color: var(--color-text-muted);
     content: "Spots: ";
 }
- 
+
 .class-card .body footer .spots::after {
     content: " left";
 }
@@ -178,7 +229,7 @@
     margin-bottom: 1rem;
 }
 
-.schedule > div {
+.schedule>div {
     background-color: var(--color-bg-card);
     border-radius: 1rem;
 }
@@ -234,12 +285,12 @@
     margin: 0;
 }
 
-.info-box p > span {
+.info-box p>span {
     color: var(--color-primary);
 }
 
 /*Trainer Card*/
- 
+
 .trainer-card {
     display: grid;
     grid-template-columns: 1fr 10fr;
@@ -250,7 +301,7 @@
     flex-grow: 1;
     height: auto;
 }
- 
+
 .trainer-card img {
     grid-area: img;
     width: 80px;
@@ -259,13 +310,13 @@
     object-fit: cover;
     align-self: center;
 }
- 
+
 .trainer-card h2 {
     grid-area: h2;
     font-size: 1.7em;
     align-self: flex-end;
 }
- 
+
 .trainer-card .description {
     grid-area: desc;
     font-size: 1rem;

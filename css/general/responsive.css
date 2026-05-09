@@ -167,3 +167,50 @@
         width: 100%;
     }
 }
+
+/*Responsice hero*/
+
+@media (max-width: 44em) {
+    .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        row-gap: 1em;
+    }
+
+    .hero h2 {
+        align-items: center;
+    }
+
+    .hero ul {
+        display: none;
+    }
+}
+
+/*Responsive Training zones*/
+
+@media (max-width: 57em) {
+    .training-zones {
+        grid-template-columns: repeat(5, minmax(20rem, 20rem));
+    }
+
+    .training-zones .class-card {
+        min-width: 20rem;
+        max-width: 20rem;
+        width: 20rem;
+    }
+}
+
+@media (max-width: 44em) {
+    .training-zones {
+        grid-template-columns: repeat(5, minmax(18rem, 18rem));
+    }
+
+    .training-zones .class-card {
+        min-width: 18rem;
+        max-width: 18rem;
+        width: 18rem;
+    }
+}
+
