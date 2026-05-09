@@ -3,6 +3,6 @@
 @import url(general/components.css);
 @import url(general/forms.css);
 @import url(general/layout.css);
-@import url(pages/class.css);
 @import url(general/responsive.css);
+@import url(pages/class.css);
 @import url(pages/main.css);
