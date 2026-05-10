@@ -22,16 +22,16 @@
     margin-bottom: 1em;
 }
 
-.class-card .body .info li:first-child::before {
+.training-zones .class-card .body .info li:first-child::before {
     content: '';
     margin-right: 0;
 }
 
-.class-card .body .info li:first-child::after {
+.training-zones .class-card .body .info li:first-child::after {
     content: '';
 }
 
-.class-card .body .info li:last-child::before {
+.training-zones .class-card .body .info li:last-child::before {
     content: '';
     margin-right: 0;
 }
