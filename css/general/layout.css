@@ -239,12 +239,12 @@ main>header {
 
 /*Training zones layout*/
 
-.training-zones-wrapper {
+.training-zones .wrapper {
     position: relative;
     padding-bottom: 4.5rem;
 }
 
-.training-zones {
+.training-zones .card-grid {
     grid-auto-flow: column;
     grid-template-columns: repeat(5, minmax(22rem, 22rem));
     gap: 1.5rem;
@@ -256,26 +256,26 @@ main>header {
 
 }
 
-.training-zones::-webkit-scrollbar {
+.training-zones .card-grid::-webkit-scrollbar {
     display: none;
 }
 
-.training-zones .class-card {
+.training-zones .card-grid .class-card {
     width: 22rem;
     scroll-snap-align: center;
 }
 
-.training-zones .class-card .thumbnail {
+.training-zones .card-grid .class-card .thumbnail {
     height: 14rem;
 }
 
-.training-zones .class-card .body {
+.training-zones .card-grid .class-card .body {
     min-height: 16rem;
 }
 
 /*Equipment layout*/
 
-.gym-room #equipment {
+.gym-room ul {
     position: relative;
     height: 40vw;
     padding: 0;
@@ -283,7 +283,7 @@ main>header {
     max-width: 70vw;
 }
 
-.gym-room #equipment li {
+.gym-room ul li {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -291,12 +291,12 @@ main>header {
     transition: opacity 1s ease-in-out;
 }
 
-.gym-room #equipment li img {
+.gym-room ul li img {
     width: 100%;
     height: 100%;
     border-radius: 8px;
 }
 
-.gym-room #equipment li.active {
+.gym-room ul li.active {
     opacity: 1;
 }

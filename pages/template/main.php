@@ -24,12 +24,12 @@
 <?php } ?>
 
 <?php function output_zones() { ?>
-    <div class="zones">
+    <div class="training-zones">
         <h1>PHOENIXFORCE Training Zones</h1>
-        <div class="training-zones-wrapper">
+        <div class="wrapper">
             <button class="slider-btn prev" aria-label="Previous zone"><</button>
-            <section class="card-grid training-zones">
-                <article class="class-card booty-zone">
+            <section class="card-grid">
+                <article class="class-card">
                     <div class="thumbnail">
                         <img src="../database/images/zones/booty.jpg" alt="picture">
                     </div>
@@ -41,15 +41,17 @@
                             <li>Back leg</li>
                         </ul>
 
-                        <p class="description">Celebrate your feminine shape! In this area, you'll find equipment
+                        <p class="description">
+                            Celebrate your feminine shape! In this area, you'll find equipment
                             specially designed to tone the muscles that define
                             the female silhouette - with machines like the Climber and Booty Builder, you have
                             everything you need to strengthen
-                            your core, glutes, and legs.</p>
+                            your core, glutes, and legs.
+                        </p>
 
                     </div>
                 </article>
-                <article class="class-card core-zone">
+                <article class="class-card">
                     <div class="thumbnail">
                         <img src="../database/images/zones/core.jpg" alt="picture">
                     </div>
@@ -59,14 +61,16 @@
                             <li>Abs</li>
                             <li>Lumbar Muscle</li>
                         </ul>
-                        <p class="description">Core Training is about much more than just a six-pack. It is the
+                        <p class="description">
+                            Core Training is about much more than just a six-pack. It is the
                             foundation of your entire physical performance. A
                             strong core acts as the central link in a chain connecting your upper and lower body,
                             ensuring every movement you make
-                            is powerful, stable, and efficient.</p>
+                            is powerful, stable, and efficient.
+                        </p>
                     </div>
                 </article>
-                <article class="class-card power-zone">
+                <article class="class-card">
                     <div class="thumbnail">
                         <img src="../database/images/zones/power.jpg" alt="picture">
                     </div>
@@ -75,12 +79,14 @@
                         <ul class="info">
                             <li>All body</li>
                         </ul>
-                        <p class="description">As they say, “No Pain, No Gain” - this is the training zone for
+                        <p class="description">
+                            As they say, “No Pain, No Gain” - this is the training zone for
                             heavier loads and broader muscle groups, equipped with
-                            plate-loaded machines, benches, dumbbells, and multi-stations.</p>
+                            plate-loaded machines, benches, dumbbells, and multi-stations.
+                        </p>
                     </div>
                 </article>
-                <article class="class-card cables-zone">
+                <article class="class-card">
                     <div class="thumbnail">
                         <img src="../database/images/zones/cables.jpg" alt="picture">
                     </div>
@@ -89,12 +95,14 @@
                         <ul class="info">
                             <li>All body</li>
                         </ul>
-                        <p class="description">Your body is a powerful machine - here you'll find equipment where
+                        <p class="description">
+                            Your body is a powerful machine - here you'll find equipment where
                             it's your body that controls and defines the
-                            strength, rhythm, and intensity of the workout.</p>
+                            strength, rhythm, and intensity of the workout.
+                        </p>
                     </div>
                 </article>
-                <article class="class-card cardio-zone">
+                <article class="class-card">
                     <div class="thumbnail">
                         <img src="../database/images/zones/cardio.jpg" alt="picture">
                     </div>
@@ -104,8 +112,8 @@
                             <li>All body</li>
                             <li>Resistance</li>
                         </ul>
-                        <p class="description">Run without limits or cycle as far as your motivation takes you - in
-                            this
+                        <p class="description">
+                            Run without limits or cycle as far as your motivation takes you - in this
                             area, you'll find everything you need for your
                             cardio workout, from treadmills to ellipticals, including upright and recumbent bikes.
                         </p>
@@ -121,7 +129,7 @@
     <div class="gym-room">
         <h1>Our spaces</h1>
         <p>PHOENIXFORCE give you the tools to success!</p>
-        <ul id="equipment">
+        <ul>
             <li id="cardio"><img src="../database/images/equipment/cardio.jpg" alt="picture"></li>
             <li id="muscle"><img src="../database/images/equipment/muscle.jpg" alt="picture"></li>
             <li id="free-weight"><img src="../database/images/equipment/free-weight.jpg" alt="picture"></li>
@@ -134,7 +142,7 @@
 
 <?php function output_main_javascript() { ?>
     <script>
-        const zoneContainer = document.querySelector('.training-zones');
+        const zoneContainer = document.querySelector('.training-zones .card-grid');
         const prevBtn = document.querySelector('.slider-btn.prev');
         const nextBtn = document.querySelector('.slider-btn.next');
 
@@ -158,7 +166,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const slides = document.querySelectorAll('#equipment li');
+            const slides = document.querySelectorAll('.gym-room ul li');
             let currentSlide = 0;
 
             slides[currentSlide].classList.add('active');
