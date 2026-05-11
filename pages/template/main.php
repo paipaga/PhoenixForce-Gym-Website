@@ -10,16 +10,20 @@
 <?php function output_hero() { ?>
     <div class="hero">
         <h1>Gain your wings to success</h1>
-        <a href="register.php" class="btn-primary register-desktop">Join Now</a>
-        <h2>3.99</h2>
-        <ul>
-            <li>
-                <h3>Bring friends!</h3>
-            </li>
-            <li>
-                <h3>Get a discont!</h3>
-            </li>
-        </ul>
+
+        <div class="wrapper">
+            <h2>3.99</h2>
+            <ul>
+                <li>
+                    <h3>Bring friends!</h3>
+                </li>
+                <li>
+                    <h3>Get a discont!</h3>
+                </li>
+            </ul>
+        </div>
+        
+        <a href="register.php" class="btn terciary">Join Now</a>
     </div>
 <?php } ?>
 

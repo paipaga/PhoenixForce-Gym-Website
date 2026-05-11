@@ -23,6 +23,17 @@
     background-color: var(--color-bg-alt);
 }
 
+.btn.terciary {
+    text-transform: uppercase;
+    justify-self: center;
+    align-self: center;
+    padding: 1rem 2rem;
+    border-radius: 2em;
+    background-color: white;
+    color: black;
+    transition: transform 0.2s ease, background-color 0.7s ease;
+}
+
 .btn:hover {
     color: var(--color-text-primary);
 }
@@ -35,19 +46,7 @@
     background-color: var(--color-bg);
 }
 
-.hero .register-desktop {
-    grid-area: button;
-    text-transform: uppercase;
-    justify-self: center;
-    align-self: center;
-    padding: 1rem 2rem;
-    border-radius: 2em;
-    background-color: white;
-    color: black;
-    transition: transform 0.2s ease, background-color 0.7s ease;
-}
-
-.hero .btn-primary:hover {
+.btn.terciary:hover {
     transform: translateY(-1px);
     background-color: var(--color-primary);
 }
