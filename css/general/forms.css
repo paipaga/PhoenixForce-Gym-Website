@@ -36,7 +36,7 @@ form .group label {
     font-size: 0.9em;
 }
  
-form .group input {
+form .group input, form .group textarea {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border-input);
     border-radius: 0.4em;
@@ -44,18 +44,23 @@ form .group input {
     padding: 0.4em 0.9em;
     font-family: var(--font-body);
     width: 100%;
-    min-width: 0;
     font-size: 1.1em;
 }
- 
-form .group input:focus {
+
+form .group textarea {
+    resize: vertical;
+    min-height: 6em;
+}
+
+form .group input:focus, form .group textarea:focus  {
     outline: none;
     border-color: var(--color-primary);
 }
  
-form .group input:hover {
+form .group input:hover, form .group textarea:hover {
     background-color: var(--color-bg-alt);
 }
+
 
 /*Photo Input*/
 

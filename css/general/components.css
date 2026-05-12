@@ -284,7 +284,7 @@
     margin: 0;
 }
 
-.info-box p>span {
+.info-box p > span {
     color: var(--color-primary);
 }
 
@@ -301,13 +301,17 @@
     height: auto;
 }
 
-.trainer-card img {
+.trainer-card a {
     grid-area: img;
+}
+
+.trainer-card a img {
     width: 80px;
     height: 80px;
     border-radius: 50%;
     object-fit: cover;
     align-self: center;
+    justify-self: center;
 }
 
 .trainer-card h2 {

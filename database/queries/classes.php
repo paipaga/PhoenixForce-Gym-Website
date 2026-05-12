@@ -6,7 +6,8 @@
     }
 
     function getTrainers($db) {
-        $stmt = $db->prepare('SELECT * FROM trainers JOIN users USING (username)');
+        $stmt = $db->prepare('SELECT trainers.*, users.id, users.username, users.name 
+                              FROM trainers JOIN users ON users.id = trainers.user_id');
         $stmt->execute();
         return $stmt->fetchAll();
     }
@@ -26,13 +27,13 @@
         if ($category !== 'all') {
             $where[] = 'EXISTS (SELECT 1 FROM class_categories cc 
                                 WHERE cc.class_name = classes.name 
-                                AND cc.category_name = :category)';
-            $params[':category'] = $category;
+                                AND cc.category_name = ?)';
+            $params[] = $category;
         }
 
         if ($trainer !== 'all') {
-            $where[] = 'classes.trainer = :trainer';
-            $params[':trainer'] = $trainer;
+            $where[] = 'classes.trainer_id = ?';
+            $params[] = $trainer;
         }
 
         if ($day !== 'all' || $time !== 'all') {
@@ -66,9 +67,9 @@
 
         $sql = 'SELECT classes.name AS class_name, classes.image, classes.duration, 
                     classes.capacity, classes.description_short, classes.difficulty,
-                    classes.trainer, users.name AS trainer_name
+                    classes.trainer_id, users.name AS trainer_name, users.username AS trainer_username
                 FROM classes 
-                JOIN users ON users.username = classes.trainer
+                JOIN users ON users.id = classes.trainer_id
                 WHERE ' . implode(' AND ', $where);
 
         $stmt = $db->prepare($sql);
@@ -79,14 +80,23 @@
     function getClassByName($db, $name) {
         $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, classes.duration,
                                 classes.capacity, classes.description_short, classes.description_long,
-                                classes.difficulty, classes.trainer, users.name AS trainer_name, 
+                                classes.difficulty, classes.trainer_id, 
+                                users.name AS trainer_name, users.username AS trainer_username,
                                 trainers.bio
                             FROM classes
-                            JOIN users ON users.username = classes.trainer
-                            JOIN trainers ON trainers.username = classes.trainer
+                            JOIN users ON users.id = classes.trainer_id
+                            JOIN trainers ON trainers.user_id = classes.trainer_id
                             WHERE classes.name = ?');
         $stmt->execute([$name]);
         return $stmt->fetch();
+    }
+
+    function getClassesByTrainer($db, $user_id) {
+        $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, 
+                                classes.duration, classes.difficulty, classes.description_short
+                              FROM classes WHERE trainer_id = ?');
+        $stmt->execute([$user_id]);
+        return $stmt->fetchAll();
     }
 
     function getClassSchedule($db, $name) {

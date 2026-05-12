@@ -1,4 +1,5 @@
 <?php
+    session_start();
     require_once('../../database/connection.php');
     require_once('../../database/queries/users.php');
     require_once('../../database/queries/classes.php');
@@ -8,14 +9,14 @@
         exit;
     }
 
-    if (!isset($_SESSION['username'])) {
+    if (!isset($_SESSION['user_id'])) {
         echo json_encode(['success' => false, 'error' => 'Not logged in']);
         exit;
     }
 
     $db = getDatabaseConnection();
-    
-    unenrollUser($db, $_SESSION['username'], $_POST['instance_id']);
+
+    unenrollUser($db, $_SESSION['user_id'], $_POST['instance_id']);
     $spots = getSpotsLeft($db, $_POST['instance_id']);
     echo json_encode(['success' => true, 'spots_left' => $spots]);
     exit;

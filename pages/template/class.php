@@ -54,7 +54,9 @@
 
     <div class="trainer">
         <section class="trainer-card info-box">
-            <img src="<?= getAvatar($class['trainer']) ?>" alt="<?= $class['trainer_name'] ?>">
+            <a href="profile.php?user_id=<?= $class['trainer_id'] ?>">
+                <img src="<?= getAvatar($class['trainer_id']) ?>" alt="<?= $class['trainer_name'] ?>">
+            </a>
             <h2><?= $class['trainer_name'] ?></h2>
             <p class="description"><?= $class['bio'] ?></p>
         </section>

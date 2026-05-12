@@ -1,5 +1,6 @@
 CREATE TABLE users (
-    username VARCHAR PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR NOT NULL UNIQUE,
     name VARCHAR NOT NULL,
     birthday DATE NOT NULL,
     email VARCHAR NOT NULL UNIQUE,
@@ -14,18 +15,18 @@ CREATE TABLE categories (
 );
 
 CREATE TABLE trainers (
-    username VARCHAR PRIMARY KEY,
+    user_id INTEGER PRIMARY KEY,
     bio TEXT NOT NULL,
-    FOREIGN KEY (username) REFERENCES users(username) 
+    FOREIGN KEY (user_id) REFERENCES users(id) 
         ON DELETE CASCADE 
         ON UPDATE CASCADE
 );
 
 CREATE TABLE trainer_specializations (
-    trainer_username VARCHAR,
+    user_id INTEGER,
     category_name VARCHAR,
-    PRIMARY KEY (trainer_username, category_name),
-    FOREIGN KEY (trainer_username) REFERENCES trainers(username) 
+    PRIMARY KEY (user_id, category_name),
+    FOREIGN KEY (user_id) REFERENCES trainers(user_id) 
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (category_name) REFERENCES categories(name) 
@@ -35,14 +36,14 @@ CREATE TABLE trainer_specializations (
 
 CREATE TABLE classes (
     name VARCHAR PRIMARY KEY,
-    trainer VARCHAR NOT NULL,
+    trainer_id INTEGER NOT NULL,
     image VARCHAR,
     duration INT NOT NULL,
     capacity INT NOT NULL,
     description_short VARCHAR NOT NULL,
     description_long TEXT NOT NULL,
     difficulty VARCHAR NOT NULL,
-    FOREIGN KEY (trainer) REFERENCES trainers(username) 
+    FOREIGN KEY (trainer_id) REFERENCES users(id) 
         ON DELETE CASCADE 
         ON UPDATE CASCADE,
     CHECK (difficulty IN ('beginner', 'intermediate', 'advanced'))
@@ -81,11 +82,11 @@ CREATE TABLE class_instances (
 );
 
 CREATE TABLE enrollments (
-    username VARCHAR,
+    user_id INTEGER,
     instance_id INTEGER,
     enrolled_at DATETIME NOT NULL,
-    PRIMARY KEY (username, instance_id),
-    FOREIGN KEY (username) REFERENCES users(username)
+    PRIMARY KEY (user_id, instance_id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (instance_id) REFERENCES class_instances(id)
@@ -137,30 +138,30 @@ INSERT INTO categories (name) VALUES
     ('mindfulness'), 
     ('combat');
 
-INSERT INTO trainers (username, bio) VALUES
-    ('joaosilva', 'João has over 10 years of experience in high-intensity training.'),
-    ('anamartins', 'Ana is a certified yoga instructor with a background in mindfulness.'),
-    ('ruifonseca', 'Rui is a former competitive cyclist turned indoor cycling coach.'),
-    ('carlosneves', 'Carlos competed in amateur boxing before transitioning to fitness.'),
-    ('inescosta', 'Inês specialises in rehabilitation pilates and postural correction.'),
-    ('tiagolemos', 'Tiago is a CrossFit Level 2 trainer with a passion for functional movement.');
+INSERT INTO trainers (user_id, bio) VALUES
+    (1, 'João has over 10 years of experience in high-intensity training.'),
+    (2, 'Ana is a certified yoga instructor with a background in mindfulness.'),
+    (3, 'Rui is a former competitive cyclist turned indoor cycling coach.'),
+    (4, 'Carlos competed in amateur boxing before transitioning to fitness.'),
+    (5, 'Inês specialises in rehabilitation pilates and postural correction.'),
+    (6, 'Tiago is a CrossFit Level 2 trainer with a passion for functional movement.');
 
-INSERT INTO trainer_specializations (trainer_username, category_name) VALUES
-    ('joaosilva', 'cardio'),
-    ('anamartins', 'mindfulness'),
-    ('ruifonseca', 'cardio'),
-    ('carlosneves', 'combat'),
-    ('inescosta', 'mindfulness'),
-    ('tiagolemos', 'strength'),
-    ('tiagolemos', 'cardio');
+INSERT INTO trainer_specializations (user_id, category_name) VALUES
+    (1, 'cardio'),
+    (2, 'mindfulness'),
+    (3, 'cardio'),
+    (4, 'combat'),
+    (5, 'mindfulness'),
+    (6, 'strength'),
+    (6, 'cardio');
 
-INSERT INTO classes (name, trainer, image, duration, capacity, description_short, description_long, difficulty) VALUES
-    ('HIIT Burn', 'joaosilva', 'hiit.jpg', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
-    ('Morning Yoga', 'anamartins', 'yoga.jpg', 60, 15, 'Gentle flow to improve flexibility and mental clarity.', 'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
-    ('Power Cycling', 'ruifonseca', 'cycling.jpg', 50, 20, 'Indoor cycling with resistance challenges.', 'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
-    ('Boxing Fit', 'carlosneves', 'box.jpg', 55, 12, 'Bag work to build power, speed and endurance.', 'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
-    ('Core Pilates', 'inescosta', 'pilates.jpg', 45, 12, 'Low-impact movements targeting core and posture.', 'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
-    ('CrossFit WOD', 'tiagolemos', 'crossfit.jpg', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
+INSERT INTO classes (name, trainer_id, image, duration, capacity, description_short, description_long, difficulty) VALUES
+    ('HIIT Burn', 1, 'hiit.jpg', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
+    ('Morning Yoga', 2, 'yoga.jpg', 60, 15, 'Gentle flow to improve flexibility and mental clarity.', 'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
+    ('Power Cycling', 3, 'cycling.jpg', 50, 20, 'Indoor cycling with resistance challenges.', 'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
+    ('Boxing Fit', 4, 'box.jpg', 55, 12, 'Bag work to build power, speed and endurance.', 'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
+    ('Core Pilates', 5, 'pilates.jpg', 45, 12, 'Low-impact movements targeting core and posture.', 'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
+    ('CrossFit WOD', 6, 'crossfit.jpg', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
 INSERT INTO class_categories (class_name, category_name) VALUES
     ('HIIT Burn', 'cardio'),

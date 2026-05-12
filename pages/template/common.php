@@ -17,7 +17,7 @@
 
 <?php function output_header($page = '') { ?>
 	<?php
-		$loggedIn = isset($_SESSION['username']);
+		$loggedIn = isset($_SESSION['user_id']);
 		$isRegister = $page === 'register';
 	?>
 
@@ -43,9 +43,9 @@
 		<?php if ($loggedIn) { ?>
             <?php require_once('helper/avatar.php'); ?>
 			<div class="user-card">
-				<a href="profile.php" class="link">
-					<img src="<?= getAvatar($_SESSION['username']) ?>" 
-						alt="<?= $_SESSION['username'] ?>">
+				<a href="profile.php?user_id=<?= $_SESSION['user_id'] ?>" class="link">
+					<img src="<?= getAvatar($_SESSION['user_id']) ?>" 
+						alt="My Profile">
 				</a>
 				<form action="actions/action_logout.php" method="post">
                     <button type="submit" class="logout">Logout</button>

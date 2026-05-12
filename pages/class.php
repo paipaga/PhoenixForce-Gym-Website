@@ -10,7 +10,7 @@
 
     $class = getClassByName($db, $_GET['name']);
     $class['schedule'] = getClassSchedule($db, $_GET['name']);
-    $class['enrolled'] = isset($_SESSION['username']) ? getEnrolledInstances($db, $_SESSION['username']) : [];
+    $class['enrolled'] = isset($_SESSION['user_id']) ? getEnrolledInstances($db, $_SESSION['user_id']) : [];
 
     start_html($class['class_name'], 'classes');
     output_class($class);
