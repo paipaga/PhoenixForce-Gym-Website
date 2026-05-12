@@ -39,6 +39,6 @@
         updateTrainerSpecializations($db, $user_id, $_POST['specializations'] ?? []);
     }
 
-    header('Location: ../profile.php');
+    header('Location: ../profile.php?user_id=' . $user_id);
     exit;
 ?>

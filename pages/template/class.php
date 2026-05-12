@@ -1,3 +1,5 @@
+<?php require_once('helper/avatar.php'); ?>
+
 <?php function output_class($class) { ?>
     <main>
         <a href="classes.php" class="return-btn">&larr;</a>
@@ -50,7 +52,6 @@
 <?php } ?>
 
 <?php function output_class_trainer($class) { ?>
-    <?php require_once('helper/avatar.php'); ?>
 
     <div class="trainer">
         <section class="trainer-card info-box">

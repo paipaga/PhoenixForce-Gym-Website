@@ -30,7 +30,7 @@
 
 			<ul>
 				<li><a href="classes.php" <?= $page === 'classes' ? 'class="active"' : '' ?>>Classes</a></li>
-				<li><a href="#">Trainers</a></li>
+				<li><a href="trainers.php" <?= $page === 'trainers' ? 'class="active"' : '' ?>>Trainers</a></li>
 				<li><a href="#">Equipment</a></li>
 
 				<?php if (!$loggedIn) { ?>
