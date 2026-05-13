@@ -25,8 +25,8 @@
 
 <?php function output_class_header($class) { ?>
     <header>
-        <img src="../database/images/classes/<?= $class['image'] ?>" alt="<?= $class['class_name'] ?>">
-        <h2 class="title"><?= $class['class_name'] ?></h2>
+        <img src="../database/images/classes/<?= $class->image ?>" alt="<?= $class->name ?>">
+        <h2 class="title"><?= $class->name ?></h2>
     </header>
 <?php } ?>
 
@@ -34,17 +34,17 @@
     <div class="details">
         <div class="info-box duration">
             <h2>Duration</h2>
-            <p><span><?= $class['duration'] ?></span> minutes</p>
+            <p><span><?= $class->duration ?></span> minutes</p>
         </div>
 
         <div class="info-box capacity">
             <h2>Capacity</h2>
-            <p><span><?= $class['capacity'] ?></span> people</p>
+            <p><span><?= $class->capacity ?></span> people</p>
         </div>
 
         <div class="info-box difficulty">
             <h2>Difficulty</h2>
-            <span class="badge <?= $class['difficulty'] ?>"><?= ucfirst($class['difficulty']) ?></span>
+            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
         </div>
 
         <a href="#" class="btn secondary">Enroll now</a>
@@ -55,11 +55,11 @@
 
     <div class="trainer">
         <section class="trainer-card info-box">
-            <a href="profile.php?user_id=<?= $class['trainer_id'] ?>">
-                <img src="<?= getAvatar($class['trainer_id']) ?>" alt="<?= $class['trainer_name'] ?>">
+            <a href="profile.php?user_id=<?= $class->trainer->userId ?>">
+                <img src="<?= getAvatar($class->trainer->userId) ?>" alt="<?= $class->trainer->name ?>">
             </a>
-            <h2><?= $class['trainer_name'] ?></h2>
-            <p class="description"><?= $class['bio'] ?></p>
+            <h2><?= $class->trainer->name ?></h2>
+            <p class="description"><?= $class->trainer->bio ?></p>
         </section>
     </div>
 <?php } ?>
@@ -67,39 +67,37 @@
 <?php function output_class_schedule($class) { ?>
     <div class="schedule">
 		<div>
-            <?php foreach ($class['schedule'] as $slot) { 
-                $isEnrolled = in_array($slot['instance_id'], $class['enrolled']);
+            <?php foreach ($class->schedule as $slot) {
+                $isEnrolled = in_array($slot->id, $class->enrolled);
 
-                if ($slot['spots_left'] == 0) {
+                if ($slot->spotsLeft == 0) {
                     $badge = 'advanced';
                     $label = 'Full';
-                } elseif ($slot['spots_left'] < $class['capacity'] / 2) {
+                } elseif ($slot->spotsLeft < $class->capacity / 2) {
                     $badge = 'intermediate';
-                    $label = $slot['spots_left'] . ' spots';
+                    $label = $slot->spotsLeft . ' spots';
                 } else {
                     $badge = 'beginner';
-                    $label = $slot['spots_left'] . ' spots';
+                    $label = $slot->spotsLeft . ' spots';
                 }
             ?>
                 <section class="lesson">
                     <div>
-                        <h2><?= date('l · d M', strtotime($slot['instance_date'])) ?></h2>
-                        <span class="time"><?= $slot['start_time'] ?></span>
+                        <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
+                        <span class="time"><?= $slot->schedule->startTime ?></span>
                     </div>
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
                         <?php if ($isEnrolled) { ?>
-                            <form action="actions/action_unenroll.php" method="post" 
+                            <form action="actions/action_unenroll.php" method="post"
                                 class="enroll-form" data-action="disenroll">
-                                <input type="hidden" name="class_name" value="<?= $class['class_name'] ?>">
-                                <input type="hidden" name="instance_id" value="<?= $slot['instance_id'] ?>">
+                                <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Unenroll</button>
                             </form>
-                        <?php } elseif ($slot['spots_left'] > 0) { ?>
+                        <?php } elseif ($slot->spotsLeft > 0) { ?>
                             <form action="actions/action_enroll.php" method="post"
                                 class="enroll-form" data-action="enroll">
-                                <input type="hidden" name="class_name" value="<?= $class['class_name'] ?>">
-                                <input type="hidden" name="instance_id" value="<?= $slot['instance_id'] ?>">
+                                <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Enroll</button>
                             </form>
                         <?php } else { ?>
@@ -114,7 +112,7 @@
 
 <?php function output_class_about($class) { ?>
     <div class="about">
-        <p><?= $class['description_long'] ?></p>
+        <p><?= $class->descriptionLong ?></p>
     </div>
 <?php } ?>
 
@@ -143,8 +141,8 @@
                                 button.textContent = 'Unenroll';
                                 form.action = form.action.replace('action_enroll', 'action_unenroll');
                                 form.dataset.action = 'disenroll';
-                                
-                                const capacity = <?= $class['capacity'] ?>;
+
+                                const capacity = <?= $class->capacity ?>;
                                 const spots = data.spots_left;
                                 if (spots == 0) {
                                     badge.className = 'badge advanced';
@@ -161,7 +159,7 @@
                                 form.action = form.action.replace('action_unenroll', 'action_enroll');
                                 form.dataset.action = 'enroll';
 
-                                const capacity = <?= $class['capacity'] ?>;
+                                const capacity = <?= $class->capacity ?>;
                                 const spots = data.spots_left;
                                 if (spots < capacity / 2) {
                                     badge.className = 'badge intermediate';

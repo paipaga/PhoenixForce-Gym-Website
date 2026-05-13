@@ -23,9 +23,9 @@
             <select id="category" name="category" onchange="this.form.submit()">
                 <option value="all">Any Category</option>
                 <?php foreach ($categories as $category) { ?>
-                    <option value="<?= $category['name'] ?>" 
-                        <?= ($_GET['category'] ?? 'all') === $category['name'] ? 'selected' : '' ?>>
-                        <?= ucfirst($category['name']) ?>
+                    <option value="<?= $category->name ?>"
+                        <?= ($_GET['category'] ?? 'all') === $category->name ? 'selected' : '' ?>>
+                        <?= ucfirst($category->name) ?>
                     </option>
                 <?php } ?>
             </select>
@@ -33,9 +33,9 @@
             <select id="trainer" name="trainer" onchange="this.form.submit()">
                 <option value="all">Any Trainer</option>
                 <?php foreach ($trainers as $trainer) { ?>
-                    <option value="<?= $trainer['id'] ?>"
-                        <?= ($_GET['trainer'] ?? 'all') == $trainer['id'] ? 'selected' : '' ?>>
-                        <?= $trainer['name'] ?>
+                    <option value="<?= $trainer->userId ?>"
+                        <?= ($_GET['trainer'] ?? 'all') === $trainer->userId ? 'selected' : '' ?>>
+                        <?= $trainer->name ?>
                     </option>
                 <?php } ?>
             </select>
@@ -71,23 +71,23 @@
 <?php function output_class_card($class) { ?>
     <article class="class-card">
         <div class="thumbnail">
-        <img src="../database/images/classes/<?= $class['image'] ?>" alt="<?= $class['name'] ?>">
-        <span class="badge <?= $class['difficulty'] ?>"><?= ucfirst($class['difficulty']) ?></span>
+            <img src="../database/images/classes/<?= $class->image ?>" alt="<?= $class->name ?>">
+            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
         </div>
 
         <div class="body">
-            <h2 class="title"><?= $class['class_name'] ?></h2>
+            <h2 class="title"><?= $class->name ?></h2>
 
             <ul class="info">
-                <li><?= $class['duration'] ?></li>
-                <li><?= $class['trainer_name'] ?></li>
+                <li><?= $class->duration ?></li>
+                <li><?= $class->trainer->name ?></li>
             </ul>
 
-            <p class="description"><?= $class['description_short'] ?></p>
+            <p class="description"><?= $class->descriptionShort ?></p>
 
             <footer>
-                <span class="spots"><?= $class['next_slot']['spots_left'] ?></span>
-                <a href="class.php?class_id=<?= $class['class_id'] ?>" class="btn secondary">Details</a>
+                <span class="spots"><?= $class->nextSlot?->spotsLeft ?? '' ?></span>
+                <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
             </footer>
         </div>
     </article>

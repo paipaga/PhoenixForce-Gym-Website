@@ -1,22 +1,65 @@
 <?php
-    function getCategories($db) {
-        $stmt = $db->prepare('SELECT * FROM categories');
-        $stmt->execute();
-        return $stmt->fetchAll();
+
+require_once 'trainer.class.php';
+require_once 'instance.class.php';
+
+class ClassModel {
+    public string $id;
+    public string $name;
+    
+    public Trainer $trainer;
+
+    public ?string $image;
+    public int $duration;
+    public int $capacity;
+    public string $descriptionShort;
+    public string $descriptionLong;
+    public string $difficulty;
+    public array $schedule = [];
+    public array $enrolled = [];
+    public ?ClassInstance $nextSlot = null;
+
+    public function __construct(
+        string $id, string $name, Trainer $trainer, ?string $image,
+        int $duration, int $capacity, string $descriptionShort,
+        string $descriptionLong, string $difficulty
+    ) {
+        $this->id = $id;
+        $this->name = $name;
+        $this->trainer = $trainer;
+        $this->image = $image;
+        $this->duration = $duration;
+        $this->capacity = $capacity;
+        $this->descriptionShort = $descriptionShort;
+        $this->descriptionLong = $descriptionLong;
+        $this->difficulty = $difficulty;
     }
 
-    function getTrainers($db) {
-        $stmt = $db->prepare('SELECT trainers.*, users.id, users.username, users.name
-                              FROM trainers JOIN users ON users.id = trainers.user_id');
-        $stmt->execute();
-        return $stmt->fetchAll();
+    private static function fromRow(array $row): self {
+        $trainer = new Trainer(
+            $row['trainer_id'],
+            $row['bio'] ?? '',
+            $row['trainer_name'] ?? '',
+            $row['trainer_username'] ?? ''
+        );
+        return new self(
+            $row['class_id'],
+            $row['class_name'],
+            $trainer,
+            $row['image'] ?? null,
+            (int) $row['duration'],
+            (int) $row['capacity'],
+            $row['description_short'],
+            $row['description_long'] ?? '',
+            $row['difficulty']
+        );
     }
 
-    function getAllClasses($db, $filters = []) {
+    static function getAll(PDO $db, array $filters = []): array {
         $category = $filters['category'] ?? 'all';
-        $trainer  = $filters['trainer']  ?? 'all';
-        $day      = $filters['day']      ?? 'all';
-        $time     = $filters['time']     ?? 'all';
+        $trainer = $filters['trainer'] ?? 'all';
+        $day = $filters['day'] ?? 'all';
+        $time = $filters['time'] ?? 'all';
 
         $today = date('Y-m-d');
         $now   = date('H:i');
@@ -66,18 +109,24 @@
         }
 
         $sql = 'SELECT classes.id AS class_id, classes.name AS class_name, classes.image,
-                    classes.duration, classes.capacity, classes.description_short, classes.difficulty,
-                    classes.trainer_id, users.name AS trainer_name, users.username AS trainer_username
+                    classes.duration, classes.capacity, classes.description_short,
+                    classes.difficulty, classes.trainer_id,
+                    users.name AS trainer_name, users.username AS trainer_username
                 FROM classes
                 JOIN users ON users.id = classes.trainer_id
                 WHERE ' . implode(' AND ', $where);
 
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetchAll();
+
+        $classes = [];
+        while ($row = $stmt->fetch()) {
+            $classes[] = self::fromRow($row);
+        }
+        return $classes;
     }
 
-    function getClassById($db, $id) {
+    static function getById(PDO $db, string $id): ?self {
         $stmt = $db->prepare('SELECT classes.id AS class_id, classes.name AS class_name,
                                 classes.image, classes.duration, classes.capacity,
                                 classes.description_short, classes.description_long,
@@ -89,19 +138,28 @@
                             JOIN trainers ON trainers.user_id = classes.trainer_id
                             WHERE classes.id = ?');
         $stmt->execute([$id]);
-        return $stmt->fetch();
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
     }
 
-    function getClassesByTrainer($db, $user_id) {
+    static function getByTrainer(PDO $db, string $trainerId): array {
         $stmt = $db->prepare('SELECT classes.id AS class_id, classes.name AS class_name,
-                                classes.image, classes.duration, classes.difficulty,
-                                classes.description_short
-                              FROM classes WHERE trainer_id = ?');
-        $stmt->execute([$user_id]);
-        return $stmt->fetchAll();
+                                classes.image, classes.duration, classes.capacity,
+                                classes.description_short, classes.difficulty,
+                                classes.trainer_id,
+                                users.name AS trainer_name, users.username AS trainer_username
+                              FROM classes
+                              JOIN users ON users.id = classes.trainer_id
+                              WHERE classes.trainer_id = ?');
+        $stmt->execute([$trainerId]);
+        $classes = [];
+        while ($row = $stmt->fetch()) {
+            $classes[] = self::fromRow($row);
+        }
+        return $classes;
     }
 
-    function getClassSchedule($db, $class_id) {
+    static function getSchedule(PDO $db, string $classId): array {
         $today = date('Y-m-d');
         $now = date('H:i');
 
@@ -113,11 +171,11 @@
                                 AND (ci.instance_date > :today
                                     OR (ci.instance_date = :today AND cs.start_time > :now))
                             ORDER BY ci.instance_date ASC, cs.start_time ASC');
-        $stmt->execute([':class_id' => $class_id, ':today' => $today, ':now' => $now]);
+        $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
         return $stmt->fetchAll();
     }
 
-    function getNextInstance($db, $name) {
+    static function getNextInstance(PDO $db, string $classId): ?array {
         $today = date('Y-m-d');
         $now = date('H:i');
 
@@ -125,20 +183,19 @@
                                 ci.spots_left, ci.instance_date
                               FROM class_schedule cs
                               JOIN class_instances ci ON ci.schedule_id = cs.id
-                              JOIN classes ON classes.id = cs.class_id
-                              WHERE classes.name = :name
+                              WHERE cs.class_id = :class_id
                                 AND (ci.instance_date > :today
-                                    OR (ci.instance_date = :today
-                                        AND cs.start_time > :now))
+                                    OR (ci.instance_date = :today AND cs.start_time > :now))
                               ORDER BY ci.instance_date ASC, cs.start_time ASC
                               LIMIT 1');
-        $stmt->execute([':name' => $name, ':today' => $today, ':now' => $now]);
-        return $stmt->fetch();
+        $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
+        $row = $stmt->fetch();
+        return $row ?: null;
     }
 
-    function generateInstances($db) {
+    static function generateInstances(PDO $db): void {
         $days = ['monday' => 1, 'tuesday' => 2, 'wednesday' => 3, 'thursday' => 4,
-                'friday' => 5, 'saturday' => 6, 'sunday' => 7];
+                 'friday' => 5, 'saturday' => 6, 'sunday' => 7];
 
         $today = date('Y-m-d');
         $now = date('H:i');
@@ -147,8 +204,8 @@
 
         foreach ($schedules as $schedule) {
             $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
-                                JOIN class_schedule cs ON cs.id = ci.schedule_id
-                                WHERE ci.schedule_id = ?
+                                  JOIN class_schedule cs ON cs.id = ci.schedule_id
+                                  WHERE ci.schedule_id = ?
                                     AND (ci.instance_date > ?
                                         OR (ci.instance_date = ? AND cs.start_time > ?))');
             $stmt->execute([$schedule['id'], $today, $today, $now]);
@@ -166,16 +223,16 @@
 
             $date = date('Y-m-d', strtotime("+$diff days"));
 
-            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date)
-                                VALUES (?, ?)');
+            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) VALUES (?, ?)');
             $stmt->execute([$schedule['id'], $date]);
         }
     }
 
-    function getSpotsLeft($db, $instance_id) {
+    static function getSpotsLeft(PDO $db, int $instanceId): int {
         $stmt = $db->prepare('SELECT spots_left FROM class_instances WHERE id = ?');
-        $stmt->execute([$instance_id]);
+        $stmt->execute([$instanceId]);
         $row = $stmt->fetch();
-        return $row['spots_left'];
+        return (int) $row['spots_left'];
     }
+}
 ?>

@@ -1,7 +1,8 @@
 <?php
     session_start();
     require_once('../../database/connection.php');
-    require_once('../../database/queries/users.php');
+    require_once('../../database/queries/user.class.php');
+    require_once('../../database/queries/trainer.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id'])) {
         header('Location: ../profile.php');
@@ -24,19 +25,19 @@
     }
 
     try {
-        updateUser($db, $user_id, $_POST);
+        User::update($db, $user_id, $_POST);
     } catch (PDOException $e) {
         header('Location: ../profile.php?error=username_taken');
         exit;
     }
 
     if (!empty($_POST['password'])) {
-        updatePassword($db, $user_id, $_POST['password']);
+        User::updatePassword($db, $user_id, $_POST['password']);
     }
 
-    if (isTrainer($db, $user_id)) {
-        updateTrainerBio($db, $user_id, $_POST['bio'] ?? '');
-        updateTrainerSpecializations($db, $user_id, $_POST['specializations'] ?? []);
+    if (Trainer::getByUserId($db, $user_id)) {
+        Trainer::updateBio($db, $user_id, $_POST['bio'] ?? '');
+        Trainer::updateSpecializations($db, $user_id, $_POST['specializations'] ?? []);
     }
 
     header('Location: ../profile.php?user_id=' . $user_id);

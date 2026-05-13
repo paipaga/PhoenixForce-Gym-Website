@@ -1,0 +1,69 @@
+<?php
+
+require_once(__DIR__ . '/../../pages/helper/uuid.php');
+
+class User {
+    public string $id;
+    public string $username;
+    public string $name;
+    public string $birthday;
+    public string $email;
+    public string $phone;
+    public string $password;
+    public int $adm;
+
+    public function __construct(
+        string $id, string $username, string $name, string $birthday,
+        string $email, string $phone, string $password, int $adm
+    ) {
+        $this->id = $id;
+        $this->username = $username;
+        $this->name = $name;
+        $this->birthday = $birthday;
+        $this->email = $email;
+        $this->phone = $phone;
+        $this->password = $password;
+        $this->adm = $adm;
+    } 
+
+    private static function fromRow(array $row): self {
+        return new self(
+            $row['id'], $row['username'], $row['name'], $row['birthday'],
+            $row['email'], $row['phone'], $row['password'], (int) $row['adm']
+        );
+    }
+
+    static function add(PDO $db, array $data): string {
+        $id = generateUUID();
+        $stmt = $db->prepare('INSERT INTO users (id, username, name, birthday, email, phone, password)
+                              VALUES (?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([$id, $data['username'], $data['name'], $data['birthday'],
+                        $data['email'], $data['phone'], sha1($data['password'])]);
+        return $id;
+    }
+
+    static function getById(PDO $db, string $id): ?self {
+        $stmt = $db->prepare('SELECT * FROM users WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
+    static function getByLogin(PDO $db, string $username): ?self {
+        $stmt = $db->prepare('SELECT * FROM users WHERE username = ?');
+        $stmt->execute([$username]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
+    static function update(PDO $db, string $id, array $data): void {
+        $stmt = $db->prepare('UPDATE users SET username = ?, name = ?, email = ?, phone = ?, birthday = ? WHERE id = ?');
+        $stmt->execute([$data['username'], $data['name'], $data['email'], $data['phone'], $data['birthday'], $id]);
+    }
+
+    static function updatePassword(PDO $db, string $id, string $password): void {
+        $stmt = $db->prepare('UPDATE users SET password = ? WHERE id = ?');
+        $stmt->execute([sha1($password), $id]);
+    }
+}
+?>

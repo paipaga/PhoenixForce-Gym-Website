@@ -1,7 +1,7 @@
 <?php
     session_start();
     require_once('../../database/connection.php');
-    require_once('../../database/queries/users.php');
+    require_once('../../database/queries/user.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: ../register.php');
@@ -11,7 +11,7 @@
     $db = getDatabaseConnection();
 
     try {
-        $user_id = addUser($db, $_POST);
+        $user_id = User::add($db, $_POST);
 
         if (isset($_FILES['profilepic']) && $_FILES['profilepic']['error'] === 0) {
             $tempFile = $_FILES['profilepic']['tmp_name'];

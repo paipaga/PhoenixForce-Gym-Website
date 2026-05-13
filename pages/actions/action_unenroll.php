@@ -1,8 +1,8 @@
 <?php
     session_start();
     require_once('../../database/connection.php');
-    require_once('../../database/queries/users.php');
-    require_once('../../database/queries/classes.php');
+    require_once('../../database/queries/instance.class.php');
+    require_once('../../database/queries/enrollment.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         echo json_encode(['success' => false, 'error' => 'Invalid method']);
@@ -16,8 +16,8 @@
 
     $db = getDatabaseConnection();
 
-    unenrollUser($db, $_SESSION['user_id'], $_POST['instance_id']);
-    $spots = getSpotsLeft($db, $_POST['instance_id']);
+    Enrollment::unenroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
+    $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
     echo json_encode(['success' => true, 'spots_left' => $spots]);
     exit;
 ?>
