@@ -3,7 +3,7 @@
 <?php function output_trainers($trainers) { ?>
     <main>
         <header>
-            <h1>Checkout our Trainers</h1>
+            <h1>Check out our Trainers</h1>
             <p>They are here to help you to achieve sucess!</p>
         </header>
 
