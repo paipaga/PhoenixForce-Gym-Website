@@ -7,7 +7,7 @@
     require_once('template/classes.php');
 
     $db = getDatabaseConnection();
-    Schedule::generateForAll($db);
+    ClassInstance::generateForAll($db);
 
     $categories = Category::getAll($db);
     $trainers = Trainer::getAll($db);
@@ -17,10 +17,6 @@
         'day'      => $_GET['day']      ?? 'all',
         'time'     => $_GET['time']     ?? 'all',
     ]);
-
-    foreach ($classes as $class) {
-        $class->nextSlot = ClassInstance::getNext($db, $class->id);
-    }
 
     start_html('Classes', 'classes');
     output_classes($categories, $trainers, $classes);

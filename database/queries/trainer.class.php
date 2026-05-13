@@ -1,40 +1,76 @@
 <?php
 
-class Trainer {
-    public string $userId;
-    public string $bio;
-    public string $name;
-    public string $username;
+require_once 'user.class.php';
+require_once 'category.class.php';
 
-    public function __construct(string $userId, string $bio, string $name = '', string $username = '') {
-        $this->userId = $userId;
+class Trainer extends User {
+    public string $bio;
+    public array $specializations = [];
+
+    public function __construct(
+        string $id, string $username, string $name, string $birthday,
+        string $email, string $phone, string $password, int $adm,
+        string $bio
+    ) {
+        parent::__construct($id, $username, $name, $birthday, $email, $phone, $password, $adm);
         $this->bio = $bio;
-        $this->name = $name;
-        $this->username = $username;
+    }
+
+    private static function fromRow(array $row): self {
+        return new self(
+            $row['id'], $row['username'], $row['name'], $row['birthday'],
+            $row['email'], $row['phone'], $row['password'], (int) $row['adm'],
+            $row['bio']
+        );
     }
 
     static function getAll(PDO $db): array {
-        $stmt = $db->prepare('SELECT trainers.user_id, trainers.bio, users.name, users.username
+        $stmt = $db->prepare('SELECT users.*, trainers.bio
                               FROM trainers JOIN users ON users.id = trainers.user_id');
         $stmt->execute();
+
         $trainers = [];
         while ($row = $stmt->fetch()) {
-            $trainers[] = new self($row['user_id'], $row['bio'], $row['name'], $row['username']);
+            $trainer = self::fromRow($row);
+            $trainer->specializations = Category::getByTrainer($db, $row['id']);
+            $trainers[] = $trainer;
         }
         return $trainers;
     }
 
     static function getByUserId(PDO $db, string $userId): ?self {
-        $stmt = $db->prepare('SELECT * FROM trainers WHERE user_id = ?');
+        $stmt = $db->prepare('SELECT users.*, trainers.bio
+                              FROM trainers JOIN users ON users.id = trainers.user_id
+                              WHERE trainers.user_id = ?');
         $stmt->execute([$userId]);
         $row = $stmt->fetch();
-        return $row ? new self($row['user_id'], $row['bio']) : null;
+        if (!$row) return null;
+
+        $trainer = self::fromRow($row);
+        $trainer->specializations = Category::getByTrainer($db, $userId);
+        return $trainer;
     }
 
-    static function getSpecializations(PDO $db, string $userId): array {
-        $stmt = $db->prepare('SELECT category_name FROM trainer_specializations WHERE user_id = ?');
-        $stmt->execute([$userId]);
-        return array_column($stmt->fetchAll(), 'category_name');
+    static function getByClassId(PDO $db, string $classId): self {
+        $stmt = $db->prepare('SELECT users.*, trainers.bio
+                              FROM trainers
+                              JOIN users ON users.id = trainers.user_id
+                              JOIN classes ON classes.trainer_id = trainers.user_id
+                              WHERE classes.id = ?');
+        $stmt->execute([$classId]);
+        $row = $stmt->fetch();
+
+        $trainer = self::fromRow($row);
+        $trainer->specializations = Category::getByTrainer($db, $row['id']);
+        return $trainer;
+    }
+
+    static function buildExistsFilter(string $trainerId): ?array {
+        if ($trainerId === 'all') return null;
+        return [
+            'condition' => 'classes.trainer_id = ?',
+            'params'    => [$trainerId],
+        ];
     }
 
     static function updateBio(PDO $db, string $userId, string $bio): void {

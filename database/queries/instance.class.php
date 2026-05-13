@@ -1,74 +1,51 @@
 <?php
 
-require_once 'schedule.class.php';
-
 class ClassInstance {
     public int $id;
     public string $instanceDate;
     public int $spotsLeft;
-    public Schedule $schedule;
+    public string $startTime;
 
-    public function __construct(int $id, string $instanceDate, int $spotsLeft, Schedule $schedule) {
+    public function __construct(int $id, string $instanceDate, int $spotsLeft, string $startTime) {
         $this->id = $id;
         $this->instanceDate = $instanceDate;
         $this->spotsLeft = $spotsLeft;
-        $this->schedule = $schedule;
+        $this->startTime = $startTime;
     }
 
-    private static function fromRow(array $row): self {
-        $schedule = new Schedule(
-            (int) $row['schedule_id'],
-            $row['class_id'],
-            $row['day'],
-            $row['start_time']
-        );
-        return new self(
-            (int) $row['instance_id'],
-            $row['instance_date'],
-            (int) $row['spots_left'],
-            $schedule
-        );
-    }
+    static function generateForAll(PDO $db): void {
+        $days = ['monday' => 1, 'tuesday' => 2, 'wednesday' => 3, 'thursday' => 4,
+                 'friday' => 5, 'saturday' => 6, 'sunday' => 7];
 
-    static function getByClass(PDO $db, string $classId): array {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.id AS schedule_id,
-                                cs.class_id, cs.day, cs.start_time,
-                                ci.spots_left, ci.instance_date
-                            FROM class_schedule cs
-                            JOIN class_instances ci ON ci.schedule_id = cs.id
-                            WHERE cs.class_id = :class_id
-                                AND (ci.instance_date > :today
-                                    OR (ci.instance_date = :today AND cs.start_time > :now))
-                            ORDER BY ci.instance_date ASC, cs.start_time ASC');
-        $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
+        $schedules = $db->query('SELECT * FROM class_schedule')->fetchAll();
 
-        $instances = [];
-        while ($row = $stmt->fetch()) {
-            $instances[] = self::fromRow($row);
+        foreach ($schedules as $schedule) {
+            $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
+                                  JOIN class_schedule cs ON cs.id = ci.schedule_id
+                                  WHERE ci.schedule_id = ?
+                                    AND (ci.instance_date > ?
+                                        OR (ci.instance_date = ? AND cs.start_time > ?))');
+            $stmt->execute([$schedule['id'], $today, $today, $now]);
+            $row = $stmt->fetch();
+
+            if ($row['cnt'] > 0) continue;
+
+            $targetDay = $days[$schedule['day']];
+            $currentDay = (int) date('N');
+            $diff = ($targetDay - $currentDay + 7) % 7;
+
+            if ($diff === 0 && $now >= $schedule['start_time']) {
+                $diff = 7;
+            }
+
+            $date = date('Y-m-d', strtotime("+$diff days"));
+
+            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) VALUES (?, ?)');
+            $stmt->execute([$schedule['id'], $date]);
         }
-        return $instances;
-    }
-
-    static function getNext(PDO $db, string $classId): ?self {
-        $today = date('Y-m-d');
-        $now = date('H:i');
-
-        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.id AS schedule_id,
-                                cs.class_id, cs.day, cs.start_time,
-                                ci.spots_left, ci.instance_date
-                              FROM class_schedule cs
-                              JOIN class_instances ci ON ci.schedule_id = cs.id
-                              WHERE cs.class_id = :class_id
-                                AND (ci.instance_date > :today
-                                    OR (ci.instance_date = :today AND cs.start_time > :now))
-                              ORDER BY ci.instance_date ASC, cs.start_time ASC
-                              LIMIT 1');
-        $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
-        $row = $stmt->fetch();
-        return $row ? self::fromRow($row) : null;
     }
 
     static function getSpotsLeft(PDO $db, int $instanceId): int {

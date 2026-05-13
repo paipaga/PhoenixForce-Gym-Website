@@ -55,8 +55,8 @@
 
     <div class="trainer">
         <section class="trainer-card info-box">
-            <a href="profile.php?user_id=<?= $class->trainer->userId ?>">
-                <img src="<?= getAvatar($class->trainer->userId) ?>" alt="<?= $class->trainer->name ?>">
+            <a href="profile.php?user_id=<?= $class->trainer->id ?>">
+                <img src="<?= getAvatar($class->trainer->id) ?>" alt="<?= $class->trainer->name ?>">
             </a>
             <h2><?= $class->trainer->name ?></h2>
             <p class="description"><?= $class->trainer->bio ?></p>
@@ -66,25 +66,26 @@
 
 <?php function output_class_schedule($class) { ?>
     <div class="schedule">
-		<div>
-            <?php foreach ($class->schedule as $slot) {
-                $isEnrolled = in_array($slot->id, $class->enrolled);
+        <div>
+            <?php foreach ($class->schedules as $schedule) {
+                foreach ($schedule->instances as $slot) {
+                    $isEnrolled = in_array($slot->id, $class->enrolled);
 
-                if ($slot->spotsLeft == 0) {
-                    $badge = 'advanced';
-                    $label = 'Full';
-                } elseif ($slot->spotsLeft < $class->capacity / 2) {
-                    $badge = 'intermediate';
-                    $label = $slot->spotsLeft . ' spots';
-                } else {
-                    $badge = 'beginner';
-                    $label = $slot->spotsLeft . ' spots';
-                }
+                    if ($slot->spotsLeft == 0) {
+                        $badge = 'advanced';
+                        $label = 'Full';
+                    } elseif ($slot->spotsLeft < $class->capacity / 2) {
+                        $badge = 'intermediate';
+                        $label = $slot->spotsLeft . ' spots';
+                    } else {
+                        $badge = 'beginner';
+                        $label = $slot->spotsLeft . ' spots';
+                    }
             ?>
                 <section class="lesson">
                     <div>
                         <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                        <span class="time"><?= $slot->schedule->startTime ?></span>
+                        <span class="time"><?= $schedule->startTime ?></span>
                     </div>
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
@@ -105,7 +106,7 @@
                         <?php } ?>
                     </div>
                 </section>
-            <?php } ?>
+            <?php } } ?>
         </div>
     </div>
 <?php } ?>

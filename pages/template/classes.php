@@ -33,8 +33,8 @@
             <select id="trainer" name="trainer" onchange="this.form.submit()">
                 <option value="all">Any Trainer</option>
                 <?php foreach ($trainers as $trainer) { ?>
-                    <option value="<?= $trainer->userId ?>"
-                        <?= ($_GET['trainer'] ?? 'all') === $trainer->userId ? 'selected' : '' ?>>
+                    <option value="<?= $trainer->id ?>"
+                        <?= ($_GET['trainer'] ?? 'all') === $trainer->id ? 'selected' : '' ?>>
                         <?= $trainer->name ?>
                     </option>
                 <?php } ?>

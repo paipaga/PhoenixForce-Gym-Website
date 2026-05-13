@@ -1,4 +1,4 @@
-<?php function output_profile($user, $trainer, $specializations, $categories, $classes, $isOwner) { ?>
+<?php function output_profile($user, $classes, $isOwner) { ?>
     <main>
         <header>
             <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
@@ -8,13 +8,13 @@
         </header>
 
         <section class="profile">
-            <?php output_profile_info($user, $trainer, $specializations); ?>
+            <?php output_profile_info($user); ?>
 
             <?php if ($isOwner) { ?>
-                <?php output_profile_edit($user, $trainer, $specializations, $categories); ?>
+                <?php output_profile_edit($user); ?>
             <?php } ?>
 
-            <?php if ($trainer) { ?>
+            <?php if ($user instanceof Trainer) { ?>
                 <?php output_trainer_classes($classes); ?>
             <?php } ?>
         </section>
@@ -24,7 +24,7 @@
     <?php } ?>
 <?php } ?>
 
-<?php function output_profile_info($user, $trainer, $specializations) { ?>
+<?php function output_profile_info($user) { ?>
     <?php require_once('helper/avatar.php'); ?>
     <div class="info">
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
@@ -34,18 +34,18 @@
         <?php if ($user->phone) { ?>
             <p><?= $user->phone ?></p>
         <?php } ?>
-        <?php if ($trainer) { ?>
+        <?php if ($user instanceof Trainer) { ?>
             <div class="specializations">
-                <?php foreach ($specializations as $spec) { ?>
-                    <span class="badge beginner"><?= ucfirst($spec) ?></span>
+                <?php foreach ($user->specializations as $spec) { ?>
+                    <span class="badge beginner"><?= ucfirst($spec->name) ?></span>
                 <?php } ?>
             </div>
-            <p><?= $trainer->bio ?></p>
+            <p><?= $user->bio ?></p>
         <?php } ?>
     </div>
 <?php } ?>
 
-<?php function output_profile_edit($user, $trainer, $specializations, $categories) { ?>
+<?php function output_profile_edit($user) { ?>
     <div class="edit" style="display: none;">
         <form class="col2" action="actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
@@ -99,11 +99,13 @@
                 <div class="group col2">
                     <label>Specializations</label>
                     <div class="specializations">
-                        <?php foreach ($categories as $category) { ?>
+                        <?php
+                        $selectedNames = array_map(fn($s) => $s->name, $trainer->specializations);
+                        foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"
                                        value="<?= $category->name ?>"
-                                       <?= in_array($category->name, $specializations) ? 'checked' : '' ?>>
+                                       <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>>
                                 <?= ucfirst($category->name) ?>
                             </label>
                         <?php } ?>

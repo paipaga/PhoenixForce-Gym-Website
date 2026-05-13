@@ -21,8 +21,8 @@
 
 <?php function output_trainer_card($trainer) { ?>
     <section class="trainer-card info-box">
-        <a href="profile.php?user_id=<?= $trainer->userId ?>">
-            <img src="<?= getAvatar($trainer->userId) ?>" alt="<?= $trainer->name ?>">
+        <a href="profile.php?user_id=<?= $trainer->id ?>">
+            <img src="<?= getAvatar($trainer->id) ?>" alt="<?= $trainer->name ?>">
         </a>
         <h2><?= $trainer->name ?></h2>
         <p class="description"><?= $trainer->bio ?></p>

@@ -16,12 +16,12 @@
 
     $db = getDatabaseConnection();
 
-    try {
-        Enrollment::enroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
-        $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
-        echo json_encode(['success' => true, 'spots_left' => $spots]);
-    } catch (PDOException $e) {
-        echo json_encode(['success' => false, 'error' => 'Already enrolled']);
+    $enrolled = Enrollment::enroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
+    if (!$enrolled) {
+        echo json_encode(['success' => false, 'error' => 'Class is full or already enrolled']);
+        exit;
     }
+    $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
+    echo json_encode(['success' => true, 'spots_left' => $spots]);
     exit;
 ?>

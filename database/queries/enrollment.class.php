@@ -17,9 +17,24 @@ class Enrollment {
         return array_column($stmt->fetchAll(), 'instance_id');
     }
 
-    static function enroll(PDO $db, string $userId, int $instanceId): void {
-        $stmt = $db->prepare('INSERT INTO enrollments (user_id, instance_id, enrolled_at) VALUES (?, ?, ?)');
-        $stmt->execute([$userId, $instanceId, date('Y-m-d H:i:s')]);
+    static function enroll(PDO $db, string $userId, int $instanceId): bool {
+        $db->beginTransaction();
+        $stmt = $db->prepare('SELECT spots_left FROM class_instances WHERE id = ?');
+        $stmt->execute([$instanceId]);
+        $row = $stmt->fetch();
+        if (!$row || $row['spots_left'] <= 0) {
+            $db->rollBack();
+            return false;
+        }
+        try {
+            $stmt = $db->prepare('INSERT INTO enrollments (user_id, instance_id, enrolled_at) VALUES (?, ?, ?)');
+            $stmt->execute([$userId, $instanceId, date('Y-m-d H:i:s')]);
+            $db->commit();
+            return true;
+        } catch (PDOException $e) {
+            $db->rollBack();
+            return false;
+        }
     }
 
     static function unenroll(PDO $db, string $userId, int $instanceId): void {
