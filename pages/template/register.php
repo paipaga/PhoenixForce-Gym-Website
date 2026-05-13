@@ -7,8 +7,6 @@
 
 		<?php output_register_form(); ?>
     </main>
-
-    <?php output_register_javascript(); ?>
 <?php } ?>
 
 <?php function output_register_form() { ?>
@@ -53,30 +51,4 @@
 
 		<button type="submit" class="btn primary col2">Create Account</button>
     </form>
-<?php } ?>
-
-<?php function output_register_javascript() { ?>
-    <script>
-        document.querySelector('#profilepic').addEventListener('change', function () {
-            const file = this.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-            alert('Please select an image file.');
-            this.value = '';
-            return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-            const label = document.querySelector('form .avatar label');
-            label.style.backgroundImage = `url(${e.target.result})`;
-            label.style.backgroundSize = 'cover';
-            label.style.backgroundPosition = 'center';
-            label.querySelector('.placeholder').style.display = 'none';
-            label.querySelector('.hint').style.display = 'none';
-            };
-            reader.readAsDataURL(file);
-        });
-    </script>
 <?php } ?>

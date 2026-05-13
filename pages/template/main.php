@@ -3,7 +3,6 @@
         <?php output_hero(); ?>
         <?php output_zones(); ?>
         <?php output_room(); ?>
-        <?php output_main_javascript(); ?>
     </main>
 <?php } ?>
 
@@ -140,48 +139,4 @@
             <li id="carpet"><img src="../database/images/equipment/carpet.jpg" alt="picture"></li>
         </ul>
     </div>
-<?php } ?>
-
-
-
-<?php function output_main_javascript() { ?>
-    <script>
-        const zoneContainer = document.querySelector('.training-zones .card-grid');
-        const prevBtn = document.querySelector('.slider-btn.prev');
-        const nextBtn = document.querySelector('.slider-btn.next');
-
-        if (zoneContainer && prevBtn && nextBtn) {
-            const updateScroll = () => {
-                const card = zoneContainer.querySelector('.class-card');
-                const gap = parseFloat(getComputedStyle(zoneContainer).gap) || 24;
-                const cardWidth = card ? card.offsetWidth : 0;
-                return cardWidth + gap;
-            };
-
-            nextBtn.addEventListener('click', () => {
-                const amount = updateScroll();
-                zoneContainer.scrollBy({ left: amount, behavior: 'smooth' });
-            });
-
-            prevBtn.addEventListener('click', () => {
-                const amount = updateScroll();
-                zoneContainer.scrollBy({ left: -amount, behavior: 'smooth' });
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const slides = document.querySelectorAll('.gym-room ul li');
-            let currentSlide = 0;
-
-            slides[currentSlide].classList.add('active');
-
-            function nextSlide() {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
-            }
-            setInterval(nextSlide, 5000);
-        });
-    </script>
-    
 <?php } ?>

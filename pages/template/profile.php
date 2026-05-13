@@ -19,9 +19,6 @@
             <?php } ?>
         </section>
     </main>
-    <?php if ($isOwner) { ?>
-        <?php output_profile_javascript(); ?>
-    <?php } ?>
 <?php } ?>
 
 <?php function output_profile_info($user) { ?>
@@ -143,58 +140,4 @@
             </section>
         <?php } ?>
     </div>
-<?php } ?>
-
-<?php function output_profile_javascript() { ?>
-<script>
-    const editToggle = document.querySelector('#edit-toggle');
-    const profileInfo = document.querySelector('.profile .info');
-    const profileEdit = document.querySelector('.profile .edit');
-    const profileImg = profileInfo.querySelector('img');
-    const avatarLabel = profileEdit.querySelector('.avatar label');
-    const trainerClasses = document.querySelector('.profile .classes');
-    const profilepic = document.querySelector('#profilepic');
-
-    const originalSrc = profileImg.src;
-
-    editToggle.addEventListener('click', function() {
-        const isEditing = profileEdit.style.display === 'none';
-
-        if (isEditing) {
-            profileInfo.style.display = 'none';
-            profileEdit.style.display = '';
-            if (trainerClasses) trainerClasses.style.display = 'none';
-            editToggle.textContent = 'Cancel';
-        } else {
-            profileImg.src = originalSrc;
-            avatarLabel.style.backgroundImage = `url(${originalSrc})`;
-            profilepic.value = '';
-
-            profileInfo.style.display = '';
-            profileEdit.style.display = 'none';
-            if (trainerClasses) trainerClasses.style.display = '';
-            editToggle.textContent = 'Edit Profile';
-        }
-    });
-
-    if (profilepic) {
-        profilepic.addEventListener('change', function() {
-            const file = this.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                alert('Please select an image file.');
-                this.value = '';
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                avatarLabel.style.backgroundImage = `url(${e.target.result})`;
-                profileImg.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
-    }
-</script>
 <?php } ?>

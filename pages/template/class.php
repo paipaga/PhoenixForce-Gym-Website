@@ -20,7 +20,6 @@
             <?php output_class_about($class); ?>
         </section>
     </main>
-    <?php output_class_javascript($class); ?>
 <?php } ?>
 
 <?php function output_class_header($class) { ?>
@@ -91,13 +90,13 @@
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
                         <?php if ($isEnrolled) { ?>
                             <form action="actions/action_unenroll.php" method="post"
-                                class="enroll-form" data-action="disenroll">
+                                class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Unenroll</button>
                             </form>
                         <?php } elseif ($slot->spotsLeft > 0) { ?>
                             <form action="actions/action_enroll.php" method="post"
-                                class="enroll-form" data-action="enroll">
+                                class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Enroll</button>
                             </form>
@@ -115,70 +114,4 @@
     <div class="about">
         <p><?= $class->descriptionLong ?></p>
     </div>
-<?php } ?>
-
-<?php function output_class_javascript($class) { ?>
-    <script>
-        document.querySelectorAll('.enroll-form').forEach(function(form) {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                const action = this.dataset.action;
-                const instanceId = this.querySelector('[name="instance_id"]').value;
-                const button = this.querySelector('button');
-                const form = this;
-
-                const xhr = new XMLHttpRequest();
-                xhr.open('POST', this.action);
-
-                xhr.onload = function() {
-                    if (xhr.status === 200) {
-                        const data = JSON.parse(xhr.responseText);
-
-                        if (data.success) {
-                            const badge = form.closest('.lesson').querySelector('.badge');
-
-                            if (action === 'enroll') {
-                                button.textContent = 'Unenroll';
-                                form.action = form.action.replace('action_enroll', 'action_unenroll');
-                                form.dataset.action = 'disenroll';
-
-                                const capacity = <?= $class->capacity ?>;
-                                const spots = data.spots_left;
-                                if (spots == 0) {
-                                    badge.className = 'badge advanced';
-                                    badge.textContent = 'Full';
-                                } else if (spots < capacity / 2) {
-                                    badge.className = 'badge intermediate';
-                                    badge.textContent = spots + ' spots';
-                                } else {
-                                    badge.className = 'badge beginner';
-                                    badge.textContent = spots + ' spots';
-                                }
-                            } else {
-                                button.textContent = 'Enroll';
-                                form.action = form.action.replace('action_unenroll', 'action_enroll');
-                                form.dataset.action = 'enroll';
-
-                                const capacity = <?= $class->capacity ?>;
-                                const spots = data.spots_left;
-                                if (spots < capacity / 2) {
-                                    badge.className = 'badge intermediate';
-                                    badge.textContent = spots + ' spots';
-                                } else {
-                                    badge.className = 'badge beginner';
-                                    badge.textContent = spots + ' spots';
-                                }
-                            }
-                        } else {
-                            alert(data.error);
-                        }
-                    }
-                };
-
-                const formData = new FormData(form);
-                xhr.send(formData);
-            });
-        });
-    </script>
 <?php } ?>
