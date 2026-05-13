@@ -1,4 +1,4 @@
-<?php function output_profile($user, $classes, $isOwner) { ?>
+<?php function output_profile($user, $classes, $isOwner, $categories) { ?>
     <main>
         <header>
             <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
@@ -11,7 +11,7 @@
             <?php output_profile_info($user); ?>
 
             <?php if ($isOwner) { ?>
-                <?php output_profile_edit($user); ?>
+                <?php output_profile_edit($user, $categories); ?>
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
@@ -45,7 +45,7 @@
     </div>
 <?php } ?>
 
-<?php function output_profile_edit($user) { ?>
+<?php function output_profile_edit($user, $categories) { ?>
     <div class="edit" style="display: none;">
         <form class="col2" action="actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
@@ -90,17 +90,17 @@
                 <input type="password" id="password" name="password" placeholder="••••••••">
             </div>
 
-            <?php if ($trainer) { ?>
+            <?php if ($user instanceof Trainer) { ?>
                 <div class="group col2">
                     <label for="bio">Bio</label>
-                    <textarea id="bio" name="bio"><?= $trainer->bio ?></textarea>
+                    <textarea id="bio" name="bio"><?= $user->bio ?></textarea>
                 </div>
 
                 <div class="group col2">
                     <label>Specializations</label>
                     <div class="specializations">
                         <?php
-                        $selectedNames = array_map(fn($s) => $s->name, $trainer->specializations);
+                        $selectedNames = array_map(fn($s) => $s->name, $user->specializations);
                         foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"

@@ -2,6 +2,7 @@
     require_once('../database/connection.php');
     require_once('../database/queries/trainer.class.php');
     require_once('../database/queries/class.class.php');
+    require_once('../database/queries/category.class.php');
     require_once('template/common.php');
     require_once('template/profile.php');
 
@@ -20,8 +21,9 @@
 
     $isOwner = $_SESSION['user_id'] === $_GET['user_id'];
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
+    $categories = Category::getAll($db);
 
     start_html($user->name, 'profile');
-    output_profile($user, $classes, $isOwner);
+    output_profile($user, $classes, $isOwner, $categories);
     end_html();
 ?>
