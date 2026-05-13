@@ -18,7 +18,7 @@ class ClassSchedule {
         if ($day === 'all' && $time === 'all') return null;
 
         $timeRanges = [
-            'morning'   => ['06:00', '12:00'],
+            'morning' => ['06:00', '12:00'],
             'afternoon' => ['12:00', '18:00'],
             'evening'   => ['18:00', '22:00'],
         ];
@@ -45,7 +45,7 @@ class ClassSchedule {
             'condition' => 'EXISTS (SELECT 1 FROM class_schedule cs
                                     JOIN class_instances ci ON ci.schedule_id = cs.id
                                     WHERE ' . implode(' AND ', $conditions) . ')',
-            'params'    => $params,
+            'params' => $params,
         ];
     }
 

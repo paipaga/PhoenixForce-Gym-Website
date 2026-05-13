@@ -69,7 +69,7 @@ class Trainer extends User {
         if ($trainerId === 'all') return null;
         return [
             'condition' => 'classes.trainer_id = ?',
-            'params'    => [$trainerId],
+            'params' => [$trainerId],
         ];
     }
 

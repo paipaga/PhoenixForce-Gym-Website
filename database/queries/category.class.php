@@ -22,7 +22,7 @@ class Category {
         return [
             'condition' => 'EXISTS (SELECT 1 FROM class_categories cc
                                     WHERE cc.class_id = classes.id AND cc.category_name = ?)',
-            'params'    => [$category],
+            'params' => [$category],
         ];
     }
 
