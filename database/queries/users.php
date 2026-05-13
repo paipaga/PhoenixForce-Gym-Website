@@ -1,10 +1,19 @@
 <?php
+    function generateUUID() {
+        $data = random_bytes(16);
+        $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
+        $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
+        return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+    }
+
     function addUser($db, $data) {
-        $stmt = $db->prepare('INSERT INTO users 
-            (username, name, birthday, email, phone, password) 
-            VALUES (?, ?, ?, ?, ?, ?)');
+        $id = generateUUID();
+        $stmt = $db->prepare('INSERT INTO users
+            (id, username, name, birthday, email, phone, password)
+            VALUES (?, ?, ?, ?, ?, ?, ?)');
 
         $stmt->execute([
+            $id,
             $data['username'],
             $data['name'],
             $data['birthday'],
@@ -13,7 +22,7 @@
             sha1($data['password'])
         ]);
 
-        return $db->lastInsertId();
+        return $id;
     }
 
     function getUserById($db, $id) {

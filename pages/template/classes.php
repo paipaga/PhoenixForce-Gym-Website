@@ -87,7 +87,7 @@
 
             <footer>
                 <span class="spots"><?= $class['next_slot']['spots_left'] ?></span>
-                <a href="class.php?name=<?= urlencode($class['class_name']) ?>" class="btn secondary">Details</a>
+                <a href="class.php?class_id=<?= $class['class_id'] ?>" class="btn secondary">Details</a>
             </footer>
         </div>
     </article>

@@ -20,9 +20,9 @@
                 ?: @imagecreatefromgif($tempFile);
 
             if ($img) {
-                $basePath = '../../database/images/avatars/';
+                $basePath = '../../database/images/users/';
                 if (!is_dir($basePath)) mkdir($basePath, 0777, true);
-                imagejpeg($img, $basePath . 'user' . $user_id . '.jpg');
+                imagejpeg($img, $basePath . $user_id . '.jpg');
             }
         }
 

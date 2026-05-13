@@ -18,8 +18,8 @@
             ?: @imagecreatefromgif($tempFile);
 
         if ($img) {
-            $basePath = '../../database/images/avatars/';
-            imagejpeg($img, $basePath . 'user' . $user_id . '.jpg');
+            $basePath = '../../database/images/users/';
+            imagejpeg($img, $basePath . $user_id . '.jpg');
         }
     }
 

@@ -6,7 +6,7 @@
     }
 
     function getTrainers($db) {
-        $stmt = $db->prepare('SELECT trainers.*, users.id, users.username, users.name 
+        $stmt = $db->prepare('SELECT trainers.*, users.id, users.username, users.name
                               FROM trainers JOIN users ON users.id = trainers.user_id');
         $stmt->execute();
         return $stmt->fetchAll();
@@ -25,8 +25,8 @@
         $params = [];
 
         if ($category !== 'all') {
-            $where[] = 'EXISTS (SELECT 1 FROM class_categories cc 
-                                WHERE cc.class_name = classes.name 
+            $where[] = 'EXISTS (SELECT 1 FROM class_categories cc
+                                WHERE cc.class_id = classes.id
                                 AND cc.category_name = ?)';
             $params[] = $category;
         }
@@ -43,7 +43,7 @@
                 'evening'   => ['18:00', '22:00'],
             ];
 
-            $conditions = ['cs.class_name = classes.name'];
+            $conditions = ['cs.class_id = classes.id'];
 
             if ($day !== 'all') {
                 $conditions[] = 'cs.day = ?';
@@ -65,10 +65,10 @@
                                 WHERE ' . implode(' AND ', $conditions) . ')';
         }
 
-        $sql = 'SELECT classes.name AS class_name, classes.image, classes.duration, 
-                    classes.capacity, classes.description_short, classes.difficulty,
+        $sql = 'SELECT classes.id AS class_id, classes.name AS class_name, classes.image,
+                    classes.duration, classes.capacity, classes.description_short, classes.difficulty,
                     classes.trainer_id, users.name AS trainer_name, users.username AS trainer_username
-                FROM classes 
+                FROM classes
                 JOIN users ON users.id = classes.trainer_id
                 WHERE ' . implode(' AND ', $where);
 
@@ -77,41 +77,43 @@
         return $stmt->fetchAll();
     }
 
-    function getClassByName($db, $name) {
-        $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, classes.duration,
-                                classes.capacity, classes.description_short, classes.description_long,
-                                classes.difficulty, classes.trainer_id, 
+    function getClassById($db, $id) {
+        $stmt = $db->prepare('SELECT classes.id AS class_id, classes.name AS class_name,
+                                classes.image, classes.duration, classes.capacity,
+                                classes.description_short, classes.description_long,
+                                classes.difficulty, classes.trainer_id,
                                 users.name AS trainer_name, users.username AS trainer_username,
                                 trainers.bio
                             FROM classes
                             JOIN users ON users.id = classes.trainer_id
                             JOIN trainers ON trainers.user_id = classes.trainer_id
-                            WHERE classes.name = ?');
-        $stmt->execute([$name]);
+                            WHERE classes.id = ?');
+        $stmt->execute([$id]);
         return $stmt->fetch();
     }
 
     function getClassesByTrainer($db, $user_id) {
-        $stmt = $db->prepare('SELECT classes.name AS class_name, classes.image, 
-                                classes.duration, classes.difficulty, classes.description_short
+        $stmt = $db->prepare('SELECT classes.id AS class_id, classes.name AS class_name,
+                                classes.image, classes.duration, classes.difficulty,
+                                classes.description_short
                               FROM classes WHERE trainer_id = ?');
         $stmt->execute([$user_id]);
         return $stmt->fetchAll();
     }
 
-    function getClassSchedule($db, $name) {
+    function getClassSchedule($db, $class_id) {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time, 
+        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time,
                                 ci.spots_left, ci.instance_date
                             FROM class_schedule cs
                             JOIN class_instances ci ON ci.schedule_id = cs.id
-                            WHERE cs.class_name = :name
+                            WHERE cs.class_id = :class_id
                                 AND (ci.instance_date > :today
                                     OR (ci.instance_date = :today AND cs.start_time > :now))
                             ORDER BY ci.instance_date ASC, cs.start_time ASC');
-        $stmt->execute([':name' => $name, ':today' => $today, ':now' => $now]);
+        $stmt->execute([':class_id' => $class_id, ':today' => $today, ':now' => $now]);
         return $stmt->fetchAll();
     }
 
@@ -119,13 +121,14 @@
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time, 
+        $stmt = $db->prepare('SELECT ci.id AS instance_id, cs.day, cs.start_time,
                                 ci.spots_left, ci.instance_date
                               FROM class_schedule cs
                               JOIN class_instances ci ON ci.schedule_id = cs.id
-                              WHERE cs.class_name = :name
+                              JOIN classes ON classes.id = cs.class_id
+                              WHERE classes.name = :name
                                 AND (ci.instance_date > :today
-                                    OR (ci.instance_date = :today 
+                                    OR (ci.instance_date = :today
                                         AND cs.start_time > :now))
                               ORDER BY ci.instance_date ASC, cs.start_time ASC
                               LIMIT 1');
@@ -163,7 +166,7 @@
 
             $date = date('Y-m-d', strtotime("+$diff days"));
 
-            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) 
+            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date)
                                 VALUES (?, ?)');
             $stmt->execute([$schedule['id'], $date]);
         }

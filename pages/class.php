@@ -8,8 +8,8 @@
     $db = getDatabaseConnection();
     generateInstances($db);
 
-    $class = getClassByName($db, $_GET['name']);
-    $class['schedule'] = getClassSchedule($db, $_GET['name']);
+    $class = getClassById($db, $_GET['class_id'] ?? '');
+    $class['schedule'] = getClassSchedule($db, $_GET['class_id'] ?? '');
     $class['enrolled'] = isset($_SESSION['user_id']) ? getEnrolledInstances($db, $_SESSION['user_id']) : [];
 
     start_html($class['class_name'], 'classes');

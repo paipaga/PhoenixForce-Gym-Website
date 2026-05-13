@@ -1,5 +1,5 @@
 CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
     username VARCHAR NOT NULL UNIQUE,
     name VARCHAR NOT NULL,
     birthday DATE NOT NULL,
@@ -15,59 +15,60 @@ CREATE TABLE categories (
 );
 
 CREATE TABLE trainers (
-    user_id INTEGER PRIMARY KEY,
+    user_id TEXT PRIMARY KEY,
     bio TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
 CREATE TABLE trainer_specializations (
-    user_id INTEGER,
+    user_id TEXT,
     category_name VARCHAR,
     PRIMARY KEY (user_id, category_name),
-    FOREIGN KEY (user_id) REFERENCES trainers(user_id) 
+    FOREIGN KEY (user_id) REFERENCES trainers(user_id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    FOREIGN KEY (category_name) REFERENCES categories(name) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (category_name) REFERENCES categories(name)
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
 CREATE TABLE classes (
-    name VARCHAR PRIMARY KEY,
-    trainer_id INTEGER NOT NULL,
+    id TEXT PRIMARY KEY,
+    name VARCHAR NOT NULL UNIQUE,
+    trainer_id TEXT NOT NULL,
     image VARCHAR,
     duration INT NOT NULL,
     capacity INT NOT NULL,
     description_short VARCHAR NOT NULL,
     description_long TEXT NOT NULL,
     difficulty VARCHAR NOT NULL,
-    FOREIGN KEY (trainer_id) REFERENCES users(id) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (trainer_id) REFERENCES users(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
     CHECK (difficulty IN ('beginner', 'intermediate', 'advanced'))
 );
 
 CREATE TABLE class_categories (
-    class_name VARCHAR,
+    class_id TEXT,
     category_name VARCHAR,
-    PRIMARY KEY (class_name, category_name),
-    FOREIGN KEY (class_name) REFERENCES classes(name) 
-        ON DELETE CASCADE 
+    PRIMARY KEY (class_id, category_name),
+    FOREIGN KEY (class_id) REFERENCES classes(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
-    FOREIGN KEY (category_name) REFERENCES categories(name) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (category_name) REFERENCES categories(name)
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
 CREATE TABLE class_schedule (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    class_name VARCHAR NOT NULL,
+    class_id TEXT NOT NULL,
     day VARCHAR NOT NULL,
     start_time VARCHAR NOT NULL,
-    FOREIGN KEY (class_name) REFERENCES classes(name) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (class_id) REFERENCES classes(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
     CHECK (day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
 );
@@ -77,12 +78,12 @@ CREATE TABLE class_instances (
     schedule_id INTEGER,
     instance_date DATE NOT NULL,
     spots_left INT,
-    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id) 
-        ON DELETE CASCADE 
+    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE enrollments (
-    user_id INTEGER,
+    user_id TEXT,
     instance_id INTEGER,
     enrolled_at DATETIME NOT NULL,
     PRIMARY KEY (user_id, instance_id),
@@ -100,9 +101,9 @@ WHEN NEW.spots_left IS NULL
 BEGIN
     UPDATE class_instances
     SET spots_left = (
-        SELECT c.capacity 
+        SELECT c.capacity
         FROM classes c
-        JOIN class_schedule cs ON c.name = cs.class_name
+        JOIN class_schedule cs ON cs.class_id = c.id
         WHERE cs.id = NEW.schedule_id
     )
     WHERE id = NEW.id;
@@ -124,72 +125,72 @@ BEGIN
     WHERE id = NEW.instance_id;
 END;
 
-INSERT INTO users (username, name, birthday, email, phone, password, adm) VALUES
-    ('joaosilva', 'João Silva', '1988-03-12','joao@phoenixforce.pt', '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('anamartins', 'Ana Martins', '1992-07-24', 'ana@phoenixforce.pt', '+351 912 222 222', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('ruifonseca', 'Rui Fonseca', '1990-11-05', 'rui@phoenixforce.pt', '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('inescosta', 'Inês Costa', '1995-09-18', 'ines@phoenixforce.pt', '+351 912 555 555', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('tiagolemos', 'Tiago Lemos', '1987-04-22', 'tiago@phoenixforce.pt', '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0);
+INSERT INTO users (id, username, name, birthday, email, phone, password, adm) VALUES
+    ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'joaosilva',   'João Silva',   '1988-03-12', 'joao@phoenixforce.pt',   '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'anamartins',  'Ana Martins',  '1992-07-24', 'ana@phoenixforce.pt',    '+351 912 222 222', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'ruifonseca',  'Rui Fonseca',  '1990-11-05', 'rui@phoenixforce.pt',    '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'inescosta',   'Inês Costa',   '1995-09-18', 'ines@phoenixforce.pt',   '+351 912 555 555', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'tiagolemos',  'Tiago Lemos',  '1987-04-22', 'tiago@phoenixforce.pt',  '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0);
 
-INSERT INTO categories (name) VALUES 
-    ('cardio'), 
-    ('strength'), 
-    ('mindfulness'), 
+INSERT INTO categories (name) VALUES
+    ('cardio'),
+    ('strength'),
+    ('mindfulness'),
     ('combat');
 
 INSERT INTO trainers (user_id, bio) VALUES
-    (1, 'João has over 10 years of experience in high-intensity training.'),
-    (2, 'Ana is a certified yoga instructor with a background in mindfulness.'),
-    (3, 'Rui is a former competitive cyclist turned indoor cycling coach.'),
-    (4, 'Carlos competed in amateur boxing before transitioning to fitness.'),
-    (5, 'Inês specialises in rehabilitation pilates and postural correction.'),
-    (6, 'Tiago is a CrossFit Level 2 trainer with a passion for functional movement.');
+    ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'João has over 10 years of experience in high-intensity training.'),
+    ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'Ana is a certified yoga instructor with a background in mindfulness.'),
+    ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'Rui is a former competitive cyclist turned indoor cycling coach.'),
+    ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'Carlos competed in amateur boxing before transitioning to fitness.'),
+    ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'Inês specialises in rehabilitation pilates and postural correction.'),
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'Tiago is a CrossFit Level 2 trainer with a passion for functional movement.');
 
 INSERT INTO trainer_specializations (user_id, category_name) VALUES
-    (1, 'cardio'),
-    (2, 'mindfulness'),
-    (3, 'cardio'),
-    (4, 'combat'),
-    (5, 'mindfulness'),
-    (6, 'strength'),
-    (6, 'cardio');
+    ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'cardio'),
+    ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'mindfulness'),
+    ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'cardio'),
+    ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'combat'),
+    ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'mindfulness'),
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'strength'),
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'cardio');
 
-INSERT INTO classes (name, trainer_id, image, duration, capacity, description_short, description_long, difficulty) VALUES
-    ('HIIT Burn', 1, 'hiit.jpg', 45, 10, 'High-intensity intervals to maximise calorie burn.', 'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
-    ('Morning Yoga', 2, 'yoga.jpg', 60, 15, 'Gentle flow to improve flexibility and mental clarity.', 'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
-    ('Power Cycling', 3, 'cycling.jpg', 50, 20, 'Indoor cycling with resistance challenges.', 'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
-    ('Boxing Fit', 4, 'box.jpg', 55, 12, 'Bag work to build power, speed and endurance.', 'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
-    ('Core Pilates', 5, 'pilates.jpg', 45, 12, 'Low-impact movements targeting core and posture.', 'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
-    ('CrossFit WOD', 6, 'crossfit.jpg', 60, 8, 'Daily workout combining weightlifting and cardio.', 'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
+INSERT INTO classes (id, name, trainer_id, image, duration, capacity, description_short, description_long, difficulty) VALUES
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'HIIT Burn',    'c5b22446-519e-46ea-8f4c-e1366517b8c8', 'hiit.jpg',     45, 10, 'High-intensity intervals to maximise calorie burn.',        'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'Morning Yoga', '7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'yoga.jpg',     60, 15, 'Gentle flow to improve flexibility and mental clarity.',    'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'Power Cycling','2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'cycling.jpg',  50, 20, 'Indoor cycling with resistance challenges.',               'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'Boxing Fit',   'fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'box.jpg',      55, 12, 'Bag work to build power, speed and endurance.',            'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'Core Pilates', '9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'pilates.jpg',  45, 12, 'Low-impact movements targeting core and posture.',         'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'CrossFit WOD', '5c53f5ab-7f39-4016-9694-f25c4c82673f', 'crossfit.jpg', 60,  8, 'Daily workout combining weightlifting and cardio.',        'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
-INSERT INTO class_categories (class_name, category_name) VALUES
-    ('HIIT Burn', 'cardio'),
-    ('Morning Yoga', 'mindfulness'),
-    ('Power Cycling', 'cardio'),
-    ('Boxing Fit', 'combat'),
-    ('Boxing Fit', 'cardio'),
-    ('Core Pilates', 'mindfulness'),
-    ('CrossFit WOD', 'strength'),
-    ('CrossFit WOD', 'cardio');
+INSERT INTO class_categories (class_id, category_name) VALUES
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'cardio'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'mindfulness'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'cardio'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'combat'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'cardio'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'mindfulness'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'strength'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'cardio');
 
-INSERT INTO class_schedule (class_name, day, start_time) VALUES
-    ('HIIT Burn', 'monday', '07:00'),
-    ('HIIT Burn', 'wednesday', '07:00'),
-    ('HIIT Burn', 'friday', '07:00'),
-    ('Morning Yoga', 'monday', '08:00'),
-    ('Morning Yoga', 'tuesday', '08:00'),
-    ('Morning Yoga', 'thursday', '08:00'),
-    ('Morning Yoga', 'saturday', '09:00'),
-    ('Power Cycling', 'tuesday', '18:00'),
-    ('Power Cycling', 'thursday', '18:00'),
-    ('Power Cycling', 'saturday', '10:00'),
-    ('Boxing Fit', 'monday', '19:00'),
-    ('Boxing Fit', 'wednesday', '19:00'),
-    ('Boxing Fit', 'friday', '19:00'),
-    ('Core Pilates', 'tuesday', '10:00'),
-    ('Core Pilates', 'thursday', '10:00'),
-    ('Core Pilates', 'saturday', '11:00'),
-    ('CrossFit WOD', 'monday', '06:00'),
-    ('CrossFit WOD', 'wednesday', '06:00'),
-    ('CrossFit WOD', 'friday', '06:00');
+INSERT INTO class_schedule (class_id, day, start_time) VALUES
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'monday',    '07:00'),
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'wednesday', '07:00'),
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'friday',    '07:00'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'monday',    '08:00'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'tuesday',   '08:00'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'thursday',  '08:00'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'saturday',  '09:00'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'tuesday',   '18:00'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'thursday',  '18:00'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'saturday',  '10:00'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'monday',    '19:00'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'wednesday', '19:00'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'friday',    '19:00'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'tuesday',   '10:00'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'thursday',  '10:00'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'saturday',  '11:00'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'monday',    '06:00'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'wednesday', '06:00'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'friday',    '06:00');
