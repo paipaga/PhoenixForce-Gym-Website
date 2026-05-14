@@ -14,41 +14,6 @@ class ClassSchedule {
         $this->startTime = $startTime;
     }
 
-    static function buildExistsFilter(string $day, string $time): ?array {
-        if ($day === 'all' && $time === 'all') return null;
-
-        $timeRanges = [
-            'morning' => ['06:00', '12:00'],
-            'afternoon' => ['12:00', '18:00'],
-            'evening'   => ['18:00', '22:00'],
-        ];
-
-        $conditions = ['cs.class_id = classes.id'];
-        $params = [];
-
-        if ($day !== 'all') {
-            $conditions[] = 'cs.day = ?';
-            $params[] = $day;
-        }
-
-        if ($time !== 'all') {
-            [$from, $to] = $timeRanges[$time];
-            $conditions[] = 'cs.start_time >= ?';
-            $conditions[] = 'cs.start_time < ?';
-            array_push($params, $from, $to);
-        }
-
-        $conditions[] = '(ci.instance_date > ? OR (ci.instance_date = ? AND cs.start_time > ?))';
-        array_push($params, date('Y-m-d'), date('Y-m-d'), date('H:i'));
-
-        return [
-            'condition' => 'EXISTS (SELECT 1 FROM class_schedule cs
-                                    JOIN class_instances ci ON ci.schedule_id = cs.id
-                                    WHERE ' . implode(' AND ', $conditions) . ')',
-            'params' => $params,
-        ];
-    }
-
     static function getByClass(PDO $db, string $classId): array {
         $today = date('Y-m-d');
         $now = date('H:i');

@@ -65,14 +65,6 @@ class Trainer extends User {
         return $trainer;
     }
 
-    static function buildExistsFilter(string $trainerId): ?array {
-        if ($trainerId === 'all') return null;
-        return [
-            'condition' => 'classes.trainer_id = ?',
-            'params' => [$trainerId],
-        ];
-    }
-
     static function updateBio(PDO $db, string $userId, string $bio): void {
         $stmt = $db->prepare('UPDATE trainers SET bio = ? WHERE user_id = ?');
         $stmt->execute([$bio, $userId]);
