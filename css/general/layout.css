@@ -1,16 +1,16 @@
 /*Page Header*/
 
-body>header {
+body > header {
     padding: 0.5em 1.5em;
 }
 
-body>header nav {
+body > header nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
 }
 
-body>header nav ul {
+body > header nav ul {
     display: flex;
     align-items: center;
     justify-self: center;
@@ -19,27 +19,27 @@ body>header nav ul {
     margin-left: 2rem;
 }
 
-body>header nav .register.desktop {
+body > header nav .register.desktop {
     justify-self: end;
 }
 
-body>header nav .user-card {
+body > header nav .user-card {
     justify-self: end;
 }
 
-body>header nav #nav-toggle {
+body > header nav #nav-toggle {
     display: none;
 }
 
-body>header nav .toggle {
+body > header nav .toggle {
     display: none;
 }
 
-body>header nav .register.mobile {
+body > header nav .register.mobile {
     display: none;
 }
 
-body>header nav .logo {
+body > header nav .logo {
     justify-self: start;
     display: flex;
     align-items: center;
@@ -47,14 +47,14 @@ body>header nav .logo {
 
 /*Page Footer*/
 
-body>footer {
+body > footer {
     margin-top: 2em;
     padding: 1em;
 }
 
 /*Page Title*/
 
-main>header {
+main > header {
     text-align: center;
     padding: 1em;
 }

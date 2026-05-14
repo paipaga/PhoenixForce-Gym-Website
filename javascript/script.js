@@ -1,4 +1,5 @@
 // Main page
+
 const zoneContainer = document.querySelector('.training-zones .card-grid');
 const prevBtn = document.querySelector('.slider-btn.prev');
 const nextBtn = document.querySelector('.slider-btn.next');
@@ -25,6 +26,7 @@ if (slides.length) {
 }
 
 // Avatar file-input preview
+
 function setupAvatarPreview(input, label, onLoad) {
     input.addEventListener('change', function () {
         const file = this.files[0];
@@ -48,15 +50,17 @@ function setupAvatarPreview(input, label, onLoad) {
 }
 
 // Register page
+
 const registerPic = document.querySelector('#profilepic');
 if (registerPic && !document.querySelector('#edit-toggle')) {
     setupAvatarPreview(registerPic, document.querySelector('form .avatar label'));
 }
 
 // Profile page
+
 const editToggle = document.querySelector('#edit-toggle');
 if (editToggle) {
-    const profileInfo = document.querySelector('.profile .info');
+    const profileInfo = document.querySelector('.profile .info-box');
     const profileEdit = document.querySelector('.profile .edit');
     const profileImg = profileInfo.querySelector('img');
     const avatarLabel = profileEdit.querySelector('.avatar label');
@@ -88,6 +92,7 @@ if (editToggle) {
 }
 
 // Class page
+
 document.querySelectorAll('.enroll-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
         e.preventDefault();

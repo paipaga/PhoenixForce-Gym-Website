@@ -1,0 +1,7 @@
+.profile .info-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10em;
+}
+

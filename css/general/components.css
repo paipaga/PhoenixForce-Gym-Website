@@ -288,6 +288,15 @@
     color: var(--color-primary);
 }
 
+.info-box img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: center;
+    justify-self: center;
+}
+
 /*Trainer Card*/
 
 .trainer-card {

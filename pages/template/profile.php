@@ -23,22 +23,23 @@
 
 <?php function output_profile_info($user) { ?>
     <?php require_once('helper/avatar.php'); ?>
-    <div class="info">
+    <div class="info-box">
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
-        <h2><?= $user->name ?></h2>
-        <p><?= $user->username ?></p>
-        <p><?= $user->email ?></p>
-        <?php if ($user->phone) { ?>
+        <div class="info">
+            <h2><?= $user->name ?></h2>
+            <p><?= $user->username ?></p>
+            <p><?= $user->email ?></p>
             <p><?= $user->phone ?></p>
-        <?php } ?>
-        <?php if ($user instanceof Trainer) { ?>
-            <div class="specializations">
-                <?php foreach ($user->specializations as $spec) { ?>
-                    <span class="badge beginner"><?= ucfirst($spec->name) ?></span>
-                <?php } ?>
-            </div>
-            <p><?= $user->bio ?></p>
-        <?php } ?>
+            <?php if ($user instanceof Trainer) { ?>
+                <div class="specializations">
+                    <?php foreach ($user->specializations as $spec) { ?>
+                        <p><span><?= ucfirst($spec->name) ?></span><p>
+                    <?php } ?>
+                </div>
+                <p><?= $user->bio ?></p>
+            <?php } ?>
+        </div>
+        
     </div>
 <?php } ?>
 
@@ -48,7 +49,7 @@
               method="post" enctype="multipart/form-data">
 
             <div class="avatar group col2">
-                <label for="profilepic" id="avatar-label" style="
+                <label for="profilepic" style="
                     background-image: url('<?= getAvatar($user->id) ?>');
                     background-size: cover;
                     background-position: center;">
