@@ -19,8 +19,7 @@
         exit;
     }
     
-    $isAdmin = $_SESSION['is_admin'] == 1;
-    $isOwner = $_SESSION['user_id'] === $_GET['user_id'];
+    $isAdmin = $_SESSION['is_admin'] ?? false;
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 

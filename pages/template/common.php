@@ -1,4 +1,7 @@
-<?php require_once('helper/images.php'); ?>
+<?php 
+    require_once('helper/images.php'); 
+    require_once('../database/queries/user.class.php')
+?>
 
 <?php function start_html($head_name, $page = '') { ?>
     <?php output_head($head_name); ?>
@@ -21,8 +24,8 @@
 <?php function output_header($page = '') { ?>
 	<?php
 		$loggedIn = isset($_SESSION['user_id']);
+        $isAdmin = $_SESSION['is_admin'] ?? false;
 		$isRegister = $page === 'register';
-		$isAdmin = isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1;
 	?>
 
 	<header>

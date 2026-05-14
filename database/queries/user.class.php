@@ -33,13 +33,18 @@ class User {
         );
     }
 
-    static function add(PDO $db, array $data): string {
+    static function add(PDO $db, array $data): self {
         $id = generateUUID();
+        $data['id'] = $id;
+        $data['is_admin'] = false;
+
         $stmt = $db->prepare('INSERT INTO users (id, username, name, birthday, email, phone, password)
                               VALUES (?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([$id, $data['username'], $data['name'], $data['birthday'],
                         $data['email'], $data['phone'], sha1($data['password'])]);
-        return $id;
+        
+        return self::fromRow($data);
+    
     }
 
     static function getById(PDO $db, string $id): ?self {

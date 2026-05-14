@@ -12,6 +12,18 @@
     $db = getDatabaseConnection();
     $user_id = $_POST['user_id'];
 
+    $sessionUser = User::getById($db, $_SESSION['user_id']);
+    if (!$sessionUser) {
+        session_destroy();
+        header('Location: ../login.php');
+        exit;
+    }
+
+    if (!$sessionUser->isAdmin && $_SESSION['user_id'] !== $user_id) {
+        header('Location: ../profile.php?user_id=' . $user_id);
+        exit;
+    }
+
     if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
         header('Location: ../profile.php?user_id=' . $user_id);
         exit;
