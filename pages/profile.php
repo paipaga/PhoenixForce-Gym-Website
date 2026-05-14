@@ -18,12 +18,13 @@
         header('Location: classes.php');
         exit;
     }
-
+    
+    $isAdmin = $_SESSION['adm'] == 1;
     $isOwner = $_SESSION['user_id'] === $_GET['user_id'];
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 
     start_html($user->name, 'profile');
-    output_profile($user, $classes, $isOwner, $categories);
+    output_profile($user, $classes, $isOwner, $isAdmin, $categories);
     end_html();
 ?>

@@ -16,6 +16,7 @@
     }
 
     $_SESSION['user_id'] = $user->id;
+    $_SESSION['adm'] = $user->adm;
     header('Location: ../classes.php');
     exit;
 ?>

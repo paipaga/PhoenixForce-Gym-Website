@@ -10,7 +10,7 @@
     }
 
     $db = getDatabaseConnection();
-    $user_id = $_SESSION['user_id'];
+    $user_id = $_POST['user_id'];
 
     if (isset($_FILES['profilepic']) && $_FILES['profilepic']['error'] === 0) {
         $tempFile = $_FILES['profilepic']['tmp_name'];
