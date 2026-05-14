@@ -37,9 +37,7 @@ class ClassInstance {
             $currentDay = (int) date('N');
             $diff = ($targetDay - $currentDay + 7) % 7;
 
-            if ($diff === 0 && $now >= $schedule['start_time']) {
-                $diff = 7;
-            }
+            if ($diff === 0 && $now >= $schedule['start_time']) $diff = 7;
 
             $date = date('Y-m-d', strtotime("+$diff days"));
 
