@@ -13,21 +13,20 @@ class ClassModel {
     public string $descriptionShort;
     public string $descriptionLong;
     public string $difficulty;
-    
-    public array $categories = [];
-    public array $schedules = [];
-    public array $enrolled = [];
-    
-    public ?ClassInstance $nextSlot = null;
+
+    private ?Trainer $trainer = null;
+    private ?array $categories = null;
+    private ?array $schedules = null;
+    private ?array $enrolled = null;
 
     public function __construct(
-        string $id, string $name, Trainer $trainer,
+        string $id, string $name, string $trainer_id,
         int $duration, int $capacity, string $descriptionShort,
         string $descriptionLong, string $difficulty
     ) {
         $this->id = $id;
         $this->name = $name;
-        $this->trainer = $trainer;
+        $this->trainer_id = $trainer_id;
         $this->duration = $duration;
         $this->capacity = $capacity;
         $this->descriptionShort = $descriptionShort;
@@ -35,17 +34,47 @@ class ClassModel {
         $this->difficulty = $difficulty;
     }
 
-    private static function fromRow(array $row, Trainer $trainer): self {
-        return new self(
+    public function getTrainer(PDO $db): Trainer {
+        if ($this->trainer === null) {
+            $this->trainer = Trainer::getByUserId($db, $this->trainer_id);
+        }
+        return $this->trainer;
+    }
+
+    public function getCategories(PDO $db): array {
+        if ($this->categories === null) {
+            $this->categories = Category::getByClass($db, $this->id);
+        }
+        return $this->categories;
+    }
+
+    public function getSchedules(PDO $db): array {
+        if ($this->schedules === null) {
+            $this->schedules = ClassSchedule::getByClass($db, $this->id);
+        }
+        return $this->schedules;
+    }
+
+    public function getEnrolled(PDO $db, string $userId): array {
+        if ($this->enrolled === null) {
+            $this->enrolled = Enrollment::getUserInstanceIds($db, $userId);
+        }
+        return $this->enrolled;
+    }
+
+    private static function fromRow(array $row, ?Trainer $trainer = null): self {
+        $class = new self(
             $row['id'],
             $row['name'],
-            $trainer,
+            $row['trainer_id'],
             (int) $row['duration'],
             (int) $row['capacity'],
             $row['summary'],
             $row['description'] ?? '',
             $row['difficulty']
         );
+        $class->trainer = $trainer;
+        return $class;
     }
 
     static function getAll(PDO $db, array $filters = []): array {
@@ -74,11 +103,6 @@ class ClassModel {
             $classes[] = self::fromRow($row, $trainer);
         }
 
-        $classIds = array_map(fn($c) => $c->id, $classes);
-        $nextSlots = ClassSchedule::getNextBatch($db, $classIds);
-        foreach ($classes as $class) {
-            $class->nextSlot = $nextSlots[$class->id] ?? null;
-        }
         return $classes;
     }
 
@@ -98,7 +122,7 @@ class ClassModel {
             $params[] = $trainer;
         }
 
-        $day  = $filters['day']  ?? 'all';
+        $day = $filters['day'] ?? 'all';
         $time = $filters['time'] ?? 'all';
         if ($day !== 'all' || $time !== 'all') {
             [$scheduleCondition, $scheduleParams] = self::buildScheduleFilter($day, $time);
@@ -146,17 +170,12 @@ class ClassModel {
         return [$condition, $params];
     }
 
-    static function getById(PDO $db, string $id, ?string $userId = null): ?self {
+    static function getById(PDO $db, string $id): ?self {
         $stmt = $db->prepare('SELECT * FROM classes WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         if (!$row) return null;
-
-        $class = self::fromRow($row, Trainer::getByClassId($db, $id));
-        $class->categories = Category::getByClass($db, $id);
-        $class->schedules = ClassSchedule::getByClass($db, $id);
-        $class->enrolled = $userId ? Enrollment::getUserInstanceIds($db, $userId) : [];
-        return $class;
+        return self::fromRow($row);
     }
 
     static function getByTrainer(PDO $db, string $trainerId): array {
@@ -170,11 +189,6 @@ class ClassModel {
             $classes[] = self::fromRow($row, $trainer);
         }
 
-        $classIds = array_map(fn($c) => $c->id, $classes);
-        $nextSlots = ClassSchedule::getNextBatch($db, $classIds);
-        foreach ($classes as $class) {
-            $class->nextSlot = $nextSlots[$class->id] ?? null;
-        }
         return $classes;
     }
 }

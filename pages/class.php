@@ -7,14 +7,16 @@
     $db = getDatabaseConnection();
     ClassInstance::generateForAll($db);
 
-    $class = ClassModel::getById($db, $_GET['class_id'] ?? '', $_SESSION['user_id'] ?? null);
-    
+    $class = ClassModel::getById($db, $_GET['class_id'] ?? '');
+
     if (!$class) {
         header('Location: classes.php');
         exit;
     }
 
+    $userId = $_SESSION['user_id'] ?? null;
+
     start_html($class->name, 'classes');
-    output_class($class);
+    output_class($class, $userId, $db);
     end_html();
 ?>

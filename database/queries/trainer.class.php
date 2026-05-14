@@ -5,21 +5,28 @@ require_once 'category.class.php';
 
 class Trainer extends User {
     public string $bio;
-    public array $specializations = [];
+    private ?array $specializations = null;
 
     public function __construct(
         string $id, string $username, string $name, string $birthday,
-        string $email, string $phone, string $password, int $isAdmin,
+        string $email, string $phone, string $password, bool $isAdmin,
         string $bio
     ) {
         parent::__construct($id, $username, $name, $birthday, $email, $phone, $password, $isAdmin);
         $this->bio = $bio;
     }
 
+    public function getSpecializations(PDO $db): array {
+        if ($this->specializations === null) {
+            $this->specializations = Category::getByTrainer($db, $this->id);
+        }
+        return $this->specializations;
+    }
+
     private static function fromRow(array $row): self {
         return new self(
             $row['id'], $row['username'], $row['name'], $row['birthday'],
-            $row['email'], $row['phone'], $row['password'], (int) $row['is_admin'],
+            $row['email'], $row['phone'], $row['password'], (bool) $row['is_admin'],
             $row['bio']
         );
     }
@@ -31,9 +38,7 @@ class Trainer extends User {
 
         $trainers = [];
         while ($row = $stmt->fetch()) {
-            $trainer = self::fromRow($row);
-            $trainer->specializations = Category::getByTrainer($db, $row['id']);
-            $trainers[] = $trainer;
+            $trainers[] = self::fromRow($row);
         }
         return $trainers;
     }
@@ -45,24 +50,7 @@ class Trainer extends User {
         $stmt->execute([$userId]);
         $row = $stmt->fetch();
         if (!$row) return null;
-
-        $trainer = self::fromRow($row);
-        $trainer->specializations = Category::getByTrainer($db, $userId);
-        return $trainer;
-    }
-
-    static function getByClassId(PDO $db, string $classId): self {
-        $stmt = $db->prepare('SELECT users.*, trainers.bio
-                              FROM trainers
-                              JOIN users ON users.id = trainers.user_id
-                              JOIN classes ON classes.trainer_id = trainers.user_id
-                              WHERE classes.id = ?');
-        $stmt->execute([$classId]);
-        $row = $stmt->fetch();
-
-        $trainer = self::fromRow($row);
-        $trainer->specializations = Category::getByTrainer($db, $row['id']);
-        return $trainer;
+        return self::fromRow($row);
     }
 
     static function updateBio(PDO $db, string $userId, string $bio): void {

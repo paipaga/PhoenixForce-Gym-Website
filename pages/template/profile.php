@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories) { ?>
+<?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db) { ?>
     <main>
         <header>
             <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
@@ -10,10 +10,10 @@
         </header>
 
         <section class="profile">
-            <?php output_profile_info($user); ?>
+            <?php output_profile_info($user, $db); ?>
 
             <?php if ($isOwner || $isAdmin) { ?>
-                <?php output_profile_edit($user, $categories); ?>
+                <?php output_profile_edit($user, $categories, $db); ?>
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
@@ -23,7 +23,7 @@
     </main>
 <?php } ?>
 
-<?php function output_profile_info($user) { ?>
+<?php function output_profile_info($user, $db) { ?>
     <div class="info-box">
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
         <div class="info">
@@ -33,7 +33,7 @@
             <p><?= $user->phone ?></p>
             <?php if ($user instanceof Trainer) { ?>
                 <div class="specializations">
-                    <?php foreach ($user->specializations as $spec) { ?>
+                    <?php foreach ($user->getSpecializations($db) as $spec) { ?>
                         <p><span><?= ucfirst($spec->name) ?></span><p>
                     <?php } ?>
                 </div>
@@ -44,7 +44,7 @@
     </div>
 <?php } ?>
 
-<?php function output_profile_edit($user, $categories) { ?>
+<?php function output_profile_edit($user, $categories, $db) { ?>
     <div class="edit" style="display: none;">
         <form class="col2" action="actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
@@ -99,7 +99,7 @@
                     <label>Specializations</label>
                     <div class="specializations">
                         <?php
-                        $selectedNames = array_map(fn($s) => $s->name, $user->specializations);
+                        $selectedNames = array_map(fn($s) => $s->name, $user->getSpecializations($db));
                         foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"

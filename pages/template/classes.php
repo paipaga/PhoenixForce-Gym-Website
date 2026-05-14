@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_classes($categories, $trainers, $classes) { ?>
+<?php function output_classes($categories, $trainers, $classes, $db) { ?>
     <main>
         <header>
             <h1>Available classes</h1>
@@ -8,7 +8,7 @@
         </header>
 
         <?php output_filters($categories, $trainers); ?>
-        <?php output_cards($classes); ?>
+        <?php output_cards($classes, $db); ?>
     </main>
 <?php } ?>
 
@@ -62,15 +62,15 @@
     </section>
 <?php } ?>
 
-<?php function output_cards($classes) { ?>
+<?php function output_cards($classes, $db) { ?>
     <section class="card-grid">
         <?php foreach ($classes as $class) {
-            output_class_card($class);
+            output_class_card($class, $db);
         } ?>
     </section>
 <?php } ?>
 
-<?php function output_class_card($class) { ?>
+<?php function output_class_card($class, $db) { ?>
     <article class="class-card">
         <div class="thumbnail">
             <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
@@ -82,13 +82,13 @@
 
             <ul class="info">
                 <li><?= $class->duration ?></li>
-                <li><?= $class->trainer->name ?></li>
+                <li><?= $class->getTrainer($db)->name ?></li>
             </ul>
 
             <p class="description"><?= $class->descriptionShort ?></p>
 
             <footer>
-                <span class="spots"><?= $class->nextSlot?->spotsLeft ?? '' ?></span>
+                <span class="spots"><?= ($class->getSchedules($db)[0]->instances[0] ?? null)?->spotsLeft ?? '' ?></span>
                 <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
             </footer>
         </div>

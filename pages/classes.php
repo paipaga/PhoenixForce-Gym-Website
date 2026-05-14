@@ -19,6 +19,6 @@
     ]);
 
     start_html('Classes', 'classes');
-    output_classes($categories, $trainers, $classes);
+    output_classes($categories, $trainers, $classes, $db);
     end_html();
 ?>

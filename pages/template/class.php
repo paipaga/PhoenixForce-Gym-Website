@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_class($class) { ?>
+<?php function output_class($class, $userId, $db) { ?>
     <main>
         <a href="classes.php" class="return-btn">&larr;</a>
 
@@ -11,10 +11,10 @@
             <?php output_class_details($class); ?>
 
             <h1 class="trainer-h1">Trainer</h1>
-            <?php output_class_trainer($class); ?>
+            <?php output_class_trainer($class, $db); ?>
 
             <h1 class="schedule-h1">Weekly Schedule</h1>
-            <?php output_class_schedule($class); ?>
+            <?php output_class_schedule($class, $userId, $db); ?>
 
             <h1 class="about-h1">About this class</h1>
             <?php output_class_about($class); ?>
@@ -50,25 +50,27 @@
     </div>
 <?php } ?>
 
-<?php function output_class_trainer($class) { ?>
+<?php function output_class_trainer($class, $db) { ?>
 
     <div class="trainer">
         <section class="trainer-card info-box">
-            <a href="profile.php?user_id=<?= $class->trainer->id ?>">
-                <img src="<?= getAvatar($class->trainer->id) ?>" alt="<?= $class->trainer->name ?>">
+            <a href="profile.php?user_id=<?= $class->getTrainer($db)->id ?>">
+                <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= $class->getTrainer($db)->name ?>">
             </a>
-            <h2><?= $class->trainer->name ?></h2>
-            <p class="description"><?= $class->trainer->bio ?></p>
+            <h2><?= $class->getTrainer($db)->name ?></h2>
+            <p class="description"><?= $class->getTrainer($db)->bio ?></p>
         </section>
     </div>
 <?php } ?>
 
-<?php function output_class_schedule($class) { ?>
+<?php function output_class_schedule($class, $userId, $db) { ?>
     <div class="schedule">
         <div>
-            <?php foreach ($class->schedules as $schedule) {
+            <?php
+            $enrolled = $userId ? $class->getEnrolled($db, $userId) : [];
+            foreach ($class->getSchedules($db) as $schedule) {
                 foreach ($schedule->instances as $slot) {
-                    $isEnrolled = in_array($slot->id, $class->enrolled);
+                    $isEnrolled = in_array($slot->id, $enrolled);
 
                     if ($slot->spotsLeft == 0) {
                         $badge = 'advanced';

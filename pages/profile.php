@@ -25,6 +25,6 @@
     $categories = Category::getAll($db);
 
     start_html($user->name, 'profile');
-    output_profile($user, $classes, $isOwner, $isAdmin, $categories);
+    output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db);
     end_html();
 ?>
