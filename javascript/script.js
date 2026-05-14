@@ -106,7 +106,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
         xhr.onload = function () {
             if (xhr.status !== 200) return;
             const data = JSON.parse(xhr.responseText);
-            if (!data.success) { alert(data.error); return; }
+            if (!data.success) { document.location.assign('../pages/login.php'); return; }
 
             const badge = currentForm.closest('.lesson').querySelector('.badge');
             const spots = data.spots_left;
