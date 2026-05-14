@@ -31,11 +31,8 @@
 	<header>
 		<nav>
 			<a href="main.php" class="logo">PHOENIXFORCE</a>
-
-			<input type="checkbox" id="nav-toggle">
-			<label for="nav-toggle" class="toggle"></label>
-
-			<ul>
+			<button type="button" class="toggle" data-hamburguer></button>
+			<ul id="nav-menu">
 				<li><a href="classes.php" <?= $page === 'classes' ? 'class="active"' : '' ?>>Classes</a></li>
 				<?php if ($isAdmin) { ?>
 				<li><a href="trainers.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Members</a></li>

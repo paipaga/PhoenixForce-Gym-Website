@@ -118,10 +118,6 @@ form .group.col2, form button.col2 {
 
 /*Class Filter Form*/
 
-.filter.classes #filter-toggle {
-    display: none;
-}
- 
 .filter.classes .toggle {
     color: var(--color-text-muted);
     display: none;

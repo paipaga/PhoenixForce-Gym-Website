@@ -27,10 +27,6 @@ body > header nav .user-card {
     justify-self: end;
 }
 
-body > header nav #nav-toggle {
-    display: none;
-}
-
 body > header nav .toggle {
     display: none;
 }

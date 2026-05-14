@@ -43,8 +43,14 @@
         content: "\2630";
     }
 
-    body > header nav #nav-toggle:checked+.toggle::before {
+    body > header nav .toggle.open::before {
         content: "\2715";
+    }
+
+    body > header nav .toggle {
+        border: none;
+        background-color: var(--color-bg);
+        width: 1em;
     }
 
     body > header nav ul {
@@ -63,7 +69,7 @@
         row-gap: 0;
     }
 
-    body > header nav #nav-toggle:checked~ul {
+    body > header nav #nav-menu.open {
         max-height: 10em;
         margin: 0;
     }
@@ -112,7 +118,7 @@
         transition: transform 0.3s ease;
     }
 
-    .filter.classes #filter-toggle:checked+.toggle .arrow {
+    .filter.classes .toggle.open .arrow {
         transform: rotate(180deg);
     }
 
@@ -126,7 +132,7 @@
         padding: 0;
     }
 
-    .filter.classes #filter-toggle:checked~.body {
+    .filter.classes #filter-body.open {
         max-height: 500px;
     }
 

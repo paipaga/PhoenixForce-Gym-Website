@@ -14,14 +14,12 @@
 
 <?php function output_filters($categories, $trainers) { ?>
     <section class="filter classes">
-        <input type="checkbox" id="filter-toggle">
-
-        <label for="filter-toggle" class="toggle">
+        <button type="button" class="toggle" data-hamburguer>
             <span>Filters</span>
             <span class="arrow">▼</span>
-        </label>
+        </button>
 
-        <form class="body" method="get" action="classes.php">
+        <form class="body" id="filter-body" method="get" action="classes.php">
             <select id="category" name="category" onchange="this.form.submit()">
                 <option value="all">Any Category</option>
                 <?php foreach ($categories as $category) { ?>

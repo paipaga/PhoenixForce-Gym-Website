@@ -1,3 +1,14 @@
+// Header toggle
+
+document.querySelectorAll('button[data-hamburguer]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const target = btn.nextElementSibling;
+        if (!target) return;
+        target.classList.toggle('open');
+        btn.classList.toggle('open');
+    });
+});
+
 // Main page
 
 const zoneContainer = document.querySelector('.training-zones .card-grid');
