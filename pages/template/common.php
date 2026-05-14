@@ -20,6 +20,7 @@
 	<?php
 		$loggedIn = isset($_SESSION['user_id']);
 		$isRegister = $page === 'register';
+		$isAdmin = isset($_SESSION['adm']) && $_SESSION['adm'] == 1;
 	?>
 
 	<header>
@@ -31,7 +32,12 @@
 
 			<ul>
 				<li><a href="classes.php" <?= $page === 'classes' ? 'class="active"' : '' ?>>Classes</a></li>
+				<?php if ($isAdmin) { ?>
+				<li><a href="trainers.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Members</a></li>
+				<?php } ?>
+				<?php if (!$isAdmin) { ?>
 				<li><a href="trainers.php" <?= $page === 'trainers' ? 'class="active"' : '' ?>>Trainers</a></li>
+				<?php } ?>
 				<li><a href="#">Equipment</a></li>
 
 				<?php if (!$loggedIn) { ?>

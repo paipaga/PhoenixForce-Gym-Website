@@ -1,8 +1,8 @@
-<?php function output_profile($user, $classes, $isOwner, $categories) { ?>
+<?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories) { ?>
     <main>
         <header>
             <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
-            <?php if ($isOwner) { ?>
+            <?php if ($isOwner || $isAdmin) { ?>
                 <button class="btn secondary" id="edit-toggle">Edit Profile</button>
             <?php } ?>
         </header>
@@ -10,7 +10,7 @@
         <section class="profile">
             <?php output_profile_info($user); ?>
 
-            <?php if ($isOwner) { ?>
+            <?php if ($isOwner || $isAdmin) { ?>
                 <?php output_profile_edit($user, $categories); ?>
             <?php } ?>
 
@@ -111,6 +111,7 @@
                 </div>
             <?php } ?>
 
+            <input type="hidden" name="user_id" value="<?= $user->id ?>">
             <button type="submit" class="btn primary col2">Save Changes</button>
         </form>
     </div>
