@@ -47,6 +47,17 @@ class User {
     
     }
 
+    static function getAll(PDO $db): array {
+        $stmt = $db->prepare('SELECT * FROM users');
+        $stmt->execute();
+
+        $users = [];
+        while ($row = $stmt->fetch()) {
+            $users[] = self::fromRow($row);
+        }
+        return $users;
+    }
+
     static function getById(PDO $db, string $id): ?self {
         $stmt = $db->prepare('SELECT * FROM users WHERE id = ?');
         $stmt->execute([$id]);

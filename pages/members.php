@@ -1,0 +1,25 @@
+<?php
+    require_once('../database/connection.php');
+    require_once('../database/queries/user.class.php');
+    require_once('../database/queries/trainer.class.php');
+    require_once('template/common.php');
+    require_once('template/members.php');
+
+    $db = getDatabaseConnection();
+    $isAdmin = $_SESSION['is_admin'] ?? false;
+
+    $trainers = Trainer::getAll($db);
+
+    if ($isAdmin) {
+        $trainerIds = array_map(fn($t) => $t->id, $trainers);
+        $all = User::getAll($db);
+        $members = array_filter($all, fn($u) => !in_array($u->id, $trainerIds));
+        $users = array_merge($trainers, array_values($members));
+    } else {
+        $users = $trainers;
+    }
+
+    start_html($isAdmin ? 'Members' : 'Trainers', 'members');
+    output_members($users, $isAdmin);
+    end_html();
+?>

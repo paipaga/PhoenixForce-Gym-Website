@@ -1,0 +1,30 @@
+<?php require_once('helper/images.php'); ?>
+
+<?php function output_members($users, $isAdmin) { ?>
+    <main>
+        <header>
+            <?php if ($isAdmin) { ?>
+                <h1>Members</h1>
+                <p>All registered members of the gym.</p>
+            <?php } else { ?>
+                <h1>Check out our Trainers</h1>
+                <p>They are here to help you to achieve success!</p>
+            <?php } ?>
+        </header>
+
+        <section class="card-grid">
+            <?php foreach ($users as $user) { ?>
+                <section class="info-box">
+                    <a href="profile.php?user_id=<?= $user->id ?>">
+                        <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
+                    </a>
+                    <h2><?= $user->name ?></h2>
+                    <?php if ($user instanceof Trainer) { ?>
+                        <p class="role">Trainer</p>
+                        <p class="description"><?= $user->bio ?></p>
+                    <?php } ?>
+                </section>
+            <?php } ?>
+        </section>
+    </main>
+<?php } ?>

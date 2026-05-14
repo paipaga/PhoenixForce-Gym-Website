@@ -35,10 +35,10 @@
 			<ul id="nav-menu">
 				<li><a href="classes.php" <?= $page === 'classes' ? 'class="active"' : '' ?>>Classes</a></li>
 				<?php if ($isAdmin) { ?>
-				<li><a href="trainers.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Members</a></li>
+				<li><a href="members.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Members</a></li>
 				<?php } ?>
 				<?php if (!$isAdmin) { ?>
-				<li><a href="trainers.php" <?= $page === 'trainers' ? 'class="active"' : '' ?>>Trainers</a></li>
+				<li><a href="members.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Trainers</a></li>
 				<?php } ?>
 				<li><a href="#">Equipment</a></li>
 

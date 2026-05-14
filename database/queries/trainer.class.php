@@ -59,11 +59,18 @@ class Trainer extends User {
     }
 
     static function updateSpecializations(PDO $db, string $userId, array $specializations): void {
-        $stmt = $db->prepare('DELETE FROM trainer_specializations WHERE user_id = ?');
-        $stmt->execute([$userId]);
-        $stmt = $db->prepare('INSERT INTO trainer_specializations (user_id, category_name) VALUES (?, ?)');
-        foreach ($specializations as $spec) {
-            $stmt->execute([$userId, $spec]);
+        try {
+            $db->beginTransaction();
+            $stmt = $db->prepare('DELETE FROM trainer_specializations WHERE user_id = ?');
+            $stmt->execute([$userId]);
+            $stmt = $db->prepare('INSERT INTO trainer_specializations (user_id, category_name) VALUES (?, ?)');
+            foreach ($specializations as $spec) {
+                $stmt->execute([$userId, $spec]);
+            }
+            $db->commit();
+        } catch (PDOException $e) {
+            if ($db->inTransaction()) $db->rollBack();
+            throw $e;
         }
     }
 }

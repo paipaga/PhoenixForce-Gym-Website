@@ -20,29 +20,36 @@ class ClassInstance {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $schedules = $db->query('SELECT * FROM class_schedule')->fetchAll();
+        try {
+            $schedules = $db->query('SELECT * FROM class_schedule')->fetchAll();
+            $db->beginTransaction();
 
-        foreach ($schedules as $schedule) {
-            $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
-                                  JOIN class_schedule cs ON cs.id = ci.schedule_id
-                                  WHERE ci.schedule_id = ?
-                                    AND (ci.instance_date > ?
-                                        OR (ci.instance_date = ? AND cs.start_time > ?))');
-            $stmt->execute([$schedule['id'], $today, $today, $now]);
-            $row = $stmt->fetch();
+            foreach ($schedules as $schedule) {
+                $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
+                                      JOIN class_schedule cs ON cs.id = ci.schedule_id
+                                      WHERE ci.schedule_id = ?
+                                        AND (ci.instance_date > ?
+                                            OR (ci.instance_date = ? AND cs.start_time > ?))');
+                $stmt->execute([$schedule['id'], $today, $today, $now]);
+                $row = $stmt->fetch();
 
-            if ($row['cnt'] > 0) continue;
+                if ($row['cnt'] > 0) continue;
 
-            $targetDay = $days[$schedule['weekday']];
-            $currentDay = (int) date('N');
-            $diff = ($targetDay - $currentDay + 7) % 7;
+                $targetDay = $days[$schedule['weekday']];
+                $currentDay = (int) date('N');
+                $diff = ($targetDay - $currentDay + 7) % 7;
 
-            if ($diff === 0 && $now >= $schedule['start_time']) $diff = 7;
+                if ($diff === 0 && $now >= $schedule['start_time']) $diff = 7;
 
-            $date = date('Y-m-d', strtotime("+$diff days"));
+                $date = date('Y-m-d', strtotime("+$diff days"));
 
-            $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) VALUES (?, ?)');
-            $stmt->execute([$schedule['id'], $date]);
+                $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) VALUES (?, ?)');
+                $stmt->execute([$schedule['id'], $date]);
+            }
+
+            $db->commit();
+        } catch (PDOException $e) {
+            if ($db->inTransaction()) $db->rollBack();
         }
     }
 
@@ -50,7 +57,7 @@ class ClassInstance {
         $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
         $stmt->execute([$instanceId]);
         $row = $stmt->fetch();
-        return (int) $row['available_spots'];
+        return $row ? (int) $row['available_spots'] : 0;
     }
 }
 ?>

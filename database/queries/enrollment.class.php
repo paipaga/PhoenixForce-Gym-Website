@@ -18,21 +18,21 @@ class Enrollment {
     }
 
     static function enroll(PDO $db, string $userId, int $instanceId): bool {
-        $db->beginTransaction();
-        $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
-        $stmt->execute([$instanceId]);
-        $row = $stmt->fetch();
-        if (!$row || $row['available_spots'] <= 0) {
-            $db->rollBack();
-            return false;
-        }
         try {
+            $db->beginTransaction();
+            $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
+            $stmt->execute([$instanceId]);
+            $row = $stmt->fetch();
+            if (!$row || $row['available_spots'] <= 0) {
+                $db->rollBack();
+                return false;
+            }
             $stmt = $db->prepare('INSERT INTO enrollments (user_id, instance_id, enrolled_at) VALUES (?, ?, ?)');
             $stmt->execute([$userId, $instanceId, date('Y-m-d H:i:s')]);
             $db->commit();
             return true;
         } catch (PDOException $e) {
-            $db->rollBack();
+            if ($db->inTransaction()) $db->rollBack();
             return false;
         }
     }
