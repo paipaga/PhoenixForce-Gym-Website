@@ -136,6 +136,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                         badge.textContent = spots + ' spots';
                     }
                 }
-            });
+            })
+            .catch(() => { document.location.assign('../pages/classes.php'); });
     });
 });
