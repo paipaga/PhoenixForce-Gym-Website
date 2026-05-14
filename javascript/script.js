@@ -101,43 +101,41 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
         const capacity = parseInt(this.dataset.capacity, 10);
         const currentForm = this;
 
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', this.action);
-        xhr.onload = function () {
-            if (xhr.status !== 200) return;
-            const data = JSON.parse(xhr.responseText);
-            if (!data.success) { document.location.assign('../pages/login.php'); return; }
+        fetch(this.action, { method: 'POST', body: new FormData(currentForm) })
+            .then(res => { if (res.ok) return res.json(); })
+            .then(data => {
+                if (!data) return;
+                if (!data.success) { document.location.assign('../pages/login.php'); return; }
 
-            const badge = currentForm.closest('.lesson').querySelector('.badge');
-            const spots = data.available_spots;
+                const badge = currentForm.closest('.lesson').querySelector('.badge');
+                const spots = data.available_spots;
 
-            if (action === 'enroll') {
-                button.textContent = 'Unenroll';
-                currentForm.action = currentForm.action.replace('action_enroll', 'action_unenroll');
-                currentForm.dataset.action = 'disenroll';
-                if (spots == 0) {
-                    badge.className = 'badge advanced';
-                    badge.textContent = 'Full';
-                } else if (spots < capacity / 2) {
-                    badge.className = 'badge intermediate';
-                    badge.textContent = spots + ' spots';
+                if (action === 'enroll') {
+                    button.textContent = 'Unenroll';
+                    currentForm.action = currentForm.action.replace('action_enroll', 'action_unenroll');
+                    currentForm.dataset.action = 'disenroll';
+                    if (spots == 0) {
+                        badge.className = 'badge advanced';
+                        badge.textContent = 'Full';
+                    } else if (spots < capacity / 2) {
+                        badge.className = 'badge intermediate';
+                        badge.textContent = spots + ' spots';
+                    } else {
+                        badge.className = 'badge beginner';
+                        badge.textContent = spots + ' spots';
+                    }
                 } else {
-                    badge.className = 'badge beginner';
-                    badge.textContent = spots + ' spots';
+                    button.textContent = 'Enroll';
+                    currentForm.action = currentForm.action.replace('action_unenroll', 'action_enroll');
+                    currentForm.dataset.action = 'enroll';
+                    if (spots < capacity / 2) {
+                        badge.className = 'badge intermediate';
+                        badge.textContent = spots + ' spots';
+                    } else {
+                        badge.className = 'badge beginner';
+                        badge.textContent = spots + ' spots';
+                    }
                 }
-            } else {
-                button.textContent = 'Enroll';
-                currentForm.action = currentForm.action.replace('action_unenroll', 'action_enroll');
-                currentForm.dataset.action = 'enroll';
-                if (spots < capacity / 2) {
-                    badge.className = 'badge intermediate';
-                    badge.textContent = spots + ' spots';
-                } else {
-                    badge.className = 'badge beginner';
-                    badge.textContent = spots + ' spots';
-                }
-            }
-        };
-        xhr.send(new FormData(currentForm));
+            });
     });
 });
