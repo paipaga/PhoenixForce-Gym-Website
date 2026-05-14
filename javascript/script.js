@@ -109,7 +109,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
             if (!data.success) { document.location.assign('../pages/login.php'); return; }
 
             const badge = currentForm.closest('.lesson').querySelector('.badge');
-            const spots = data.spots_left;
+            const spots = data.available_spots;
 
             if (action === 'enroll') {
                 button.textContent = 'Unenroll';

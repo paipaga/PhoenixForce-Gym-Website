@@ -10,11 +10,11 @@ class User {
     public string $email;
     public string $phone;
     public string $password;
-    public int $adm;
+    public int $isAdmin;
 
     public function __construct(
         string $id, string $username, string $name, string $birthday,
-        string $email, string $phone, string $password, int $adm
+        string $email, string $phone, string $password, int $isAdmin
     ) {
         $this->id = $id;
         $this->username = $username;
@@ -23,13 +23,13 @@ class User {
         $this->email = $email;
         $this->phone = $phone;
         $this->password = $password;
-        $this->adm = $adm;
-    } 
+        $this->isAdmin = $isAdmin;
+    }
 
     private static function fromRow(array $row): self {
         return new self(
             $row['id'], $row['username'], $row['name'], $row['birthday'],
-            $row['email'], $row['phone'], $row['password'], (int) $row['adm']
+            $row['email'], $row['phone'], $row['password'], (int) $row['is_admin']
         );
     }
 

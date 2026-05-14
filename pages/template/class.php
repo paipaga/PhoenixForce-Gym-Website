@@ -1,4 +1,4 @@
-<?php require_once('helper/avatar.php'); ?>
+<?php require_once('helper/images.php'); ?>
 
 <?php function output_class($class) { ?>
     <main>
@@ -24,7 +24,7 @@
 
 <?php function output_class_header($class) { ?>
     <header>
-        <img src="../database/images/classes/<?= $class->image ?>" alt="<?= $class->name ?>">
+        <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
         <h2 class="title"><?= $class->name ?></h2>
     </header>
 <?php } ?>

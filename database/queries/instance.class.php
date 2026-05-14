@@ -33,7 +33,7 @@ class ClassInstance {
 
             if ($row['cnt'] > 0) continue;
 
-            $targetDay = $days[$schedule['day']];
+            $targetDay = $days[$schedule['weekday']];
             $currentDay = (int) date('N');
             $diff = ($targetDay - $currentDay + 7) % 7;
 
@@ -47,10 +47,10 @@ class ClassInstance {
     }
 
     static function getSpotsLeft(PDO $db, int $instanceId): int {
-        $stmt = $db->prepare('SELECT spots_left FROM class_instances WHERE id = ?');
+        $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
         $stmt->execute([$instanceId]);
         $row = $stmt->fetch();
-        return (int) $row['spots_left'];
+        return (int) $row['available_spots'];
     }
 }
 ?>

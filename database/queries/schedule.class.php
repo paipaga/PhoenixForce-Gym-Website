@@ -4,13 +4,13 @@ require_once 'instance.class.php';
 
 class ClassSchedule {
     public int $id;
-    public string $day;
+    public string $weekday;
     public string $startTime;
     public array $instances = [];
 
-    public function __construct(int $id, string $day, string $startTime) {
+    public function __construct(int $id, string $weekday, string $startTime) {
         $this->id = $id;
-        $this->day = $day;
+        $this->weekday = $weekday;
         $this->startTime = $startTime;
     }
 
@@ -18,8 +18,7 @@ class ClassSchedule {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT cs.id AS schedule_id, cs.day, cs.start_time,
-                                ci.id AS instance_id, ci.spots_left, ci.instance_date
+        $stmt = $db->prepare('SELECT cs.*, ci.id AS instance_id, ci.available_spots, ci.instance_date
                               FROM class_schedule cs
                               JOIN class_instances ci ON ci.schedule_id = cs.id
                               WHERE cs.class_id = :class_id
@@ -30,14 +29,14 @@ class ClassSchedule {
 
         $schedules = [];
         while ($row = $stmt->fetch()) {
-            $scheduleId = (int) $row['schedule_id'];
+            $scheduleId = (int) $row['id'];
             if (!isset($schedules[$scheduleId])) {
-                $schedules[$scheduleId] = new self($scheduleId, $row['day'], $row['start_time']);
+                $schedules[$scheduleId] = new self($scheduleId, $row['weekday'], $row['start_time']);
             }
             $schedules[$scheduleId]->instances[] = new ClassInstance(
                 (int) $row['instance_id'],
                 $row['instance_date'],
-                (int) $row['spots_left'],
+                (int) $row['available_spots'],
                 $row['start_time']
             );
         }
@@ -48,7 +47,7 @@ class ClassSchedule {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT ci.id AS instance_id, ci.spots_left, ci.instance_date
+        $stmt = $db->prepare('SELECT ci.*, cs.start_time
                               FROM class_schedule cs
                               JOIN class_instances ci ON ci.schedule_id = cs.id
                               WHERE cs.class_id = :class_id
@@ -58,7 +57,7 @@ class ClassSchedule {
                               LIMIT 1');
         $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
         $row = $stmt->fetch();
-        return $row ? new ClassInstance((int) $row['instance_id'], $row['instance_date'], (int) $row['spots_left'], $row['start_time']) : null;
+        return $row ? new ClassInstance((int) $row['id'], $row['instance_date'], (int) $row['available_spots'], $row['start_time']) : null;
     }
 
     static function getNextBatch(PDO $db, array $classIds): array {
@@ -69,7 +68,7 @@ class ClassSchedule {
         $placeholders = implode(',', array_fill(0, count($classIds), '?'));
 
         $stmt = $db->prepare(
-            "SELECT cs.class_id, ci.id AS instance_id, ci.spots_left, ci.instance_date, cs.start_time
+            "SELECT ci.*, cs.class_id, cs.start_time
              FROM class_schedule cs
              JOIN class_instances ci ON ci.schedule_id = cs.id
              WHERE cs.class_id IN ($placeholders)
@@ -82,8 +81,8 @@ class ClassSchedule {
         while ($row = $stmt->fetch()) {
             if (!isset($result[$row['class_id']])) {
                 $result[$row['class_id']] = new ClassInstance(
-                    (int) $row['instance_id'], $row['instance_date'],
-                    (int) $row['spots_left'], $row['start_time']
+                    (int) $row['id'], $row['instance_date'],
+                    (int) $row['available_spots'], $row['start_time']
                 );
             }
         }

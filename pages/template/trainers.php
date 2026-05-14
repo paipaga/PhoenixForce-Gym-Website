@@ -1,4 +1,4 @@
-<?php require_once('helper/avatar.php'); ?>
+<?php require_once('helper/images.php'); ?>
 
 <?php function output_trainers($trainers) { ?>
     <main>

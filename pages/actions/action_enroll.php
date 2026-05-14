@@ -22,6 +22,6 @@
         exit;
     }
     $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
-    echo json_encode(['success' => true, 'spots_left' => $spots]);
+    echo json_encode(['success' => true, 'available_spots' => $spots]);
     exit;
 ?>

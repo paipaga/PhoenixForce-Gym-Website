@@ -6,8 +6,8 @@ CREATE TABLE users (
     email VARCHAR NOT NULL UNIQUE,
     phone VARCHAR NOT NULL,
     password VARCHAR NOT NULL,
-    adm INT NOT NULL DEFAULT 0,
-    CHECK (adm IN (0, 1))
+    is_admin INT NOT NULL DEFAULT 0,
+    CHECK (is_admin IN (0, 1))
 );
 
 CREATE TABLE categories (
@@ -38,11 +38,10 @@ CREATE TABLE classes (
     id TEXT PRIMARY KEY,
     name VARCHAR NOT NULL UNIQUE,
     trainer_id TEXT NOT NULL,
-    image VARCHAR,
     duration INT NOT NULL,
     capacity INT NOT NULL,
-    description_short VARCHAR NOT NULL,
-    description_long TEXT NOT NULL,
+    summary VARCHAR NOT NULL,
+    description TEXT NOT NULL,
     difficulty VARCHAR NOT NULL,
     FOREIGN KEY (trainer_id) REFERENCES users(id)
         ON DELETE CASCADE
@@ -65,19 +64,19 @@ CREATE TABLE class_categories (
 CREATE TABLE class_schedule (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     class_id TEXT NOT NULL,
-    day VARCHAR NOT NULL,
+    weekday VARCHAR NOT NULL,
     start_time VARCHAR NOT NULL,
     FOREIGN KEY (class_id) REFERENCES classes(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    CHECK (day IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
+    CHECK (weekday IN ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'))
 );
 
 CREATE TABLE class_instances (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     schedule_id INTEGER,
     instance_date DATE NOT NULL,
-    spots_left INT,
+    available_spots INT,
     FOREIGN KEY (schedule_id) REFERENCES class_schedule(id)
         ON DELETE CASCADE
 );
@@ -97,10 +96,10 @@ CREATE TABLE enrollments (
 CREATE TRIGGER auto_fill_spots
 AFTER INSERT ON class_instances
 FOR EACH ROW
-WHEN NEW.spots_left IS NULL
+WHEN NEW.available_spots IS NULL
 BEGIN
     UPDATE class_instances
-    SET spots_left = (
+    SET available_spots = (
         SELECT c.capacity
         FROM classes c
         JOIN class_schedule cs ON cs.class_id = c.id
@@ -113,7 +112,7 @@ CREATE TRIGGER restore_spot
 AFTER DELETE ON enrollments
 BEGIN
     UPDATE class_instances
-    SET spots_left = spots_left + 1
+    SET available_spots = available_spots + 1
     WHERE id = OLD.instance_id;
 END;
 
@@ -121,11 +120,11 @@ CREATE TRIGGER decrement_spot
 AFTER INSERT ON enrollments
 BEGIN
     UPDATE class_instances
-    SET spots_left = spots_left - 1
+    SET available_spots = available_spots - 1
     WHERE id = NEW.instance_id;
 END;
 
-INSERT INTO users (id, username, name, birthday, email, phone, password, adm) VALUES
+INSERT INTO users (id, username, name, birthday, email, phone, password, is_admin) VALUES
     ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'joaosilva',   'João Silva',   '1988-03-12', 'joao@phoenixforce.pt',   '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'anamartins',  'Ana Martins',  '1992-07-24', 'ana@phoenixforce.pt',    '+351 912 222 222', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'ruifonseca',  'Rui Fonseca',  '1990-11-05', 'rui@phoenixforce.pt',    '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
@@ -156,13 +155,13 @@ INSERT INTO trainer_specializations (user_id, category_name) VALUES
     ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'strength'),
     ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'cardio');
 
-INSERT INTO classes (id, name, trainer_id, image, duration, capacity, description_short, description_long, difficulty) VALUES
-    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'HIIT Burn',    'c5b22446-519e-46ea-8f4c-e1366517b8c8', 'hiit.jpg',     45, 10, 'High-intensity intervals to maximise calorie burn.',        'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
-    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'Morning Yoga', '7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'yoga.jpg',     60, 15, 'Gentle flow to improve flexibility and mental clarity.',    'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
-    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'Power Cycling','2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'cycling.jpg',  50, 20, 'Indoor cycling with resistance challenges.',               'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
-    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'Boxing Fit',   'fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'box.jpg',      55, 12, 'Bag work to build power, speed and endurance.',            'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
-    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'Core Pilates', '9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'pilates.jpg',  45, 12, 'Low-impact movements targeting core and posture.',         'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
-    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'CrossFit WOD', '5c53f5ab-7f39-4016-9694-f25c4c82673f', 'crossfit.jpg', 60,  8, 'Daily workout combining weightlifting and cardio.',        'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
+INSERT INTO classes (id, name, trainer_id, duration, capacity, summary, description, difficulty) VALUES
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'HIIT Burn',    'c5b22446-519e-46ea-8f4c-e1366517b8c8', 45, 10, 'High-intensity intervals to maximise calorie burn.',        'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'Morning Yoga', '7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 60, 15, 'Gentle flow to improve flexibility and mental clarity.',    'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'Power Cycling','2ba703da-f2aa-4e36-b97b-4434afb9ad61', 50, 20, 'Indoor cycling with resistance challenges.',               'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'Boxing Fit',   'fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 55, 12, 'Bag work to build power, speed and endurance.',            'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'Core Pilates', '9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 45, 12, 'Low-impact movements targeting core and posture.',         'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'CrossFit WOD', '5c53f5ab-7f39-4016-9694-f25c4c82673f', 60,  8, 'Daily workout combining weightlifting and cardio.',        'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
 INSERT INTO class_categories (class_id, category_name) VALUES
     ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'cardio'),
@@ -174,7 +173,7 @@ INSERT INTO class_categories (class_id, category_name) VALUES
     ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'strength'),
     ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'cardio');
 
-INSERT INTO class_schedule (class_id, day, start_time) VALUES
+INSERT INTO class_schedule (class_id, weekday, start_time) VALUES
     ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'monday',    '07:00'),
     ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'wednesday', '07:00'),
     ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'friday',    '07:00'),

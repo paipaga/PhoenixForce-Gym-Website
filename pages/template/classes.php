@@ -1,3 +1,5 @@
+<?php require_once('helper/images.php'); ?>
+
 <?php function output_classes($categories, $trainers, $classes) { ?>
     <main>
         <header>
@@ -71,7 +73,7 @@
 <?php function output_class_card($class) { ?>
     <article class="class-card">
         <div class="thumbnail">
-            <img src="../database/images/classes/<?= $class->image ?>" alt="<?= $class->name ?>">
+            <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
             <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
         </div>
 

@@ -1,3 +1,5 @@
+<?php require_once('helper/images.php'); ?>
+
 <?php function start_html($head_name, $page = '') { ?>
     <?php output_head($head_name); ?>
     <body>
@@ -20,7 +22,7 @@
 	<?php
 		$loggedIn = isset($_SESSION['user_id']);
 		$isRegister = $page === 'register';
-		$isAdmin = isset($_SESSION['adm']) && $_SESSION['adm'] == 1;
+		$isAdmin = isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1;
 	?>
 
 	<header>
@@ -48,7 +50,6 @@
 			</ul>
 
 		<?php if ($loggedIn) { ?>
-            <?php require_once('helper/avatar.php'); ?>
 			<div class="user-card">
 				<a href="profile.php?user_id=<?= $_SESSION['user_id'] ?>" class="link">
 					<img src="<?= getAvatar($_SESSION['user_id']) ?>" 

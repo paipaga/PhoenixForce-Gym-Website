@@ -12,6 +12,11 @@
     $db = getDatabaseConnection();
     $user_id = $_POST['user_id'];
 
+    if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
+        header('Location: ../profile.php?user_id=' . $user_id);
+        exit;
+    }
+
     if (isset($_FILES['profilepic']) && $_FILES['profilepic']['error'] === 0) {
         $tempFile = $_FILES['profilepic']['tmp_name'];
         $img = @imagecreatefromjpeg($tempFile)

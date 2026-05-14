@@ -9,17 +9,17 @@ class Trainer extends User {
 
     public function __construct(
         string $id, string $username, string $name, string $birthday,
-        string $email, string $phone, string $password, int $adm,
+        string $email, string $phone, string $password, int $isAdmin,
         string $bio
     ) {
-        parent::__construct($id, $username, $name, $birthday, $email, $phone, $password, $adm);
+        parent::__construct($id, $username, $name, $birthday, $email, $phone, $password, $isAdmin);
         $this->bio = $bio;
     }
 
     private static function fromRow(array $row): self {
         return new self(
             $row['id'], $row['username'], $row['name'], $row['birthday'],
-            $row['email'], $row['phone'], $row['password'], (int) $row['adm'],
+            $row['email'], $row['phone'], $row['password'], (int) $row['is_admin'],
             $row['bio']
         );
     }

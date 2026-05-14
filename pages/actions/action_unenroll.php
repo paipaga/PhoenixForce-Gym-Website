@@ -18,6 +18,6 @@
 
     Enrollment::unenroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
     $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
-    echo json_encode(['success' => true, 'spots_left' => $spots]);
+    echo json_encode(['success' => true, 'available_spots' => $spots]);
     exit;
 ?>

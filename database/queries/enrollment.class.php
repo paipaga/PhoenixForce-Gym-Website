@@ -19,10 +19,10 @@ class Enrollment {
 
     static function enroll(PDO $db, string $userId, int $instanceId): bool {
         $db->beginTransaction();
-        $stmt = $db->prepare('SELECT spots_left FROM class_instances WHERE id = ?');
+        $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
         $stmt->execute([$instanceId]);
         $row = $stmt->fetch();
-        if (!$row || $row['spots_left'] <= 0) {
+        if (!$row || $row['available_spots'] <= 0) {
             $db->rollBack();
             return false;
         }

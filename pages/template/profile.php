@@ -1,3 +1,5 @@
+<?php require_once('helper/images.php'); ?>
+
 <?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories) { ?>
     <main>
         <header>
@@ -22,7 +24,6 @@
 <?php } ?>
 
 <?php function output_profile_info($user) { ?>
-    <?php require_once('helper/avatar.php'); ?>
     <div class="info-box">
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
         <div class="info">
@@ -127,7 +128,7 @@
                 <?php foreach ($classes as $class) { ?>
                     <article class="class-card">
                         <div class="thumbnail">
-                            <img src="../database/images/classes/<?= $class->image ?>" alt="<?= $class->name ?>">
+                            <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
                             <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
                         </div>
                         <div class="body">

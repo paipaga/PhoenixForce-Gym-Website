@@ -8,6 +8,11 @@
         exit;
     }
 
+    if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
+        header('Location: ../register.php?error=invalid_username');
+        exit;
+    }
+
     $db = getDatabaseConnection();
 
     try {
