@@ -4,14 +4,13 @@
     <main>
         <a href="members.php" class="return-btn">&larr;</a>
         
-        <header>
-            <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
-            <?php if ($isOwner || $isAdmin) { ?>
-                <button class="btn secondary" id="edit-toggle">Edit Profile</button>
-            <?php } ?>
-        </header>
-
         <section class="profile">
+            <header>
+                <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
+                <?php if ($isOwner || $isAdmin) { ?>
+                    <button class="btn secondary" id="edit-toggle">Edit Profile</button>
+                <?php } ?>
+            </header>
             <?php output_profile_info($user, $db); ?>
 
             <?php if ($isOwner || $isAdmin) { ?>
@@ -30,19 +29,27 @@
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
         <div class="info">
             <h2><?= $user->name ?></h2>
-            <p><?= $user->username ?></p>
-            <p><?= $user->email ?></p>
-            <p><?= $user->phone ?></p>
+
+            <div class="section">
+                <p><i class="ti ti-hash"></i> <?= $user->username ?></p>
+                <p><i class="ti ti-mail"></i> <?= $user->email ?></p>
+                <p><i class="ti ti-phone"></i> <?= $user->phone ?></p>
+            </div>
+
             <?php if ($user instanceof Trainer) { ?>
-                <div class="specializations">
-                    <?php foreach ($user->getSpecializations($db) as $spec) { ?>
-                        <p><span><?= ucfirst($spec->name) ?></span><p>
-                    <?php } ?>
+                <div class="section">
+                    <div class="specializations">
+                        <?php foreach ($user->getSpecializations($db) as $spec) { ?>
+                            <span class="badge intermediate"><?= ucfirst($spec->name) ?></span>
+                        <?php } ?>
+                    </div>
                 </div>
-                <p><?= $user->bio ?></p>
+
+                <div class="section bio">
+                    <p><?= $user->bio ?></p>
+                </div>
             <?php } ?>
         </div>
-        
     </div>
 <?php } ?>
 
@@ -105,8 +112,9 @@
                         foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"
-                                       value="<?= $category->name ?>"
-                                       <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>>
+                                    value="<?= $category->name ?>"
+                                    <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>
+                                >
                                 <?= ucfirst($category->name) ?>
                             </label>
                         <?php } ?>
@@ -122,7 +130,7 @@
 
 <?php function output_trainer_classes($classes) { ?>
     <div class="classes">
-        <h2>Classes</h2>
+        <h1>Classes</h1>
         <?php if (empty($classes)) { ?>
             <p>This trainer has no classes yet.</p>
         <?php } else { ?>

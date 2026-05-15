@@ -1,3 +1,17 @@
+DROP TABLE IF EXISTS enrollments;
+DROP TABLE IF EXISTS class_instances;
+DROP TABLE IF EXISTS class_schedule;
+DROP TABLE IF EXISTS class_categories;
+DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS trainer_specializations;
+DROP TABLE IF EXISTS trainers;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS users;
+
+DROP TRIGGER IF EXISTS auto_fill_spots;
+DROP TRIGGER IF EXISTS restore_spot;
+DROP TRIGGER IF EXISTS decrement_spot;
+
 CREATE TABLE users (
     id TEXT PRIMARY KEY,
     username VARCHAR NOT NULL UNIQUE,
@@ -136,7 +150,11 @@ INSERT INTO categories (name) VALUES
     ('cardio'),
     ('strength'),
     ('mindfulness'),
-    ('combat');
+    ('combat'),
+    ('flexibility'),
+    ('recovery'),
+    ('calisthenics'),
+    ('dance');
 
 INSERT INTO trainers (user_id, bio) VALUES
     ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'João has over 10 years of experience in high-intensity training.'),
@@ -156,12 +174,12 @@ INSERT INTO trainer_specializations (user_id, category_name) VALUES
     ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'cardio');
 
 INSERT INTO classes (id, name, trainer_id, duration, capacity, summary, description, difficulty) VALUES
-    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'HIIT Burn',    'c5b22446-519e-46ea-8f4c-e1366517b8c8', 45, 10, 'High-intensity intervals to maximise calorie burn.',        'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
-    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'Morning Yoga', '7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 60, 15, 'Gentle flow to improve flexibility and mental clarity.',    'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
-    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'Power Cycling','2ba703da-f2aa-4e36-b97b-4434afb9ad61', 50, 20, 'Indoor cycling with resistance challenges.',               'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
-    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'Boxing Fit',   'fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 55, 12, 'Bag work to build power, speed and endurance.',            'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
-    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'Core Pilates', '9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 45, 12, 'Low-impact movements targeting core and posture.',         'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
-    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'CrossFit WOD', '5c53f5ab-7f39-4016-9694-f25c4c82673f', 60,  8, 'Daily workout combining weightlifting and cardio.',        'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
+    ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'HIIT Burn',    'c5b22446-519e-46ea-8f4c-e1366517b8c8', 45, 10, 'High-intensity intervals to maximise calorie burn.',     'High-intensity interval training alternates between intense bursts of activity and short periods of rest. This class is designed to push your cardiovascular limits and maximise metabolic rate.', 'advanced'),
+    ('130b225d-402d-49f0-b39e-c4b75e58adf5', 'Morning Yoga', '7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 60, 15, 'Gentle flow to improve flexibility and mental clarity.',  'Start your day with a calming yoga session focused on deep breathing, stretching, and mindful movement to help you feel centered and energized for the day ahead.', 'beginner'),
+    ('d0f06029-c5cc-406b-8963-1caa97e6ca0e', 'Power Cycling', '2ba703da-f2aa-4e36-b97b-4434afb9ad61', 50, 20, 'Indoor cycling with resistance challenges.',              'An intense indoor cycling session set to rhythmic music. You will face varying resistance levels simulating hill climbs, sprints, and interval training to boost endurance.', 'intermediate'),
+    ('40dbe72a-71c4-459a-9124-97454b31d1b9', 'Boxing Fit',   'fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 55, 12, 'Bag work to build power, speed and endurance.',           'A high-energy boxing-inspired class combining bag work and technical combinations. Excellent for stress relief, coordination, and full-body conditioning.', 'intermediate'),
+    ('4f2ac143-f6e0-4182-be4e-a75cb4938ff3', 'Core Pilates', '9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 45, 12, 'Low-impact movements targeting core and posture.',        'Controlled movements that strengthen the deep core muscles, improve posture, and increase body awareness. This session focuses on alignment and stability.', 'beginner'),
+    ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'CrossFit WOD', '5c53f5ab-7f39-4016-9694-f25c4c82673f', 60, 8,  'Daily workout combining weightlifting and cardio.',       'The Workout of the Day combines functional movements from weightlifting, gymnastics, and high-intensity cardio. Every session is different to keep your body constantly challenged.', 'advanced');
 
 INSERT INTO class_categories (class_id, category_name) VALUES
     ('4535076f-8344-4ec7-a0bc-0548fe01f575', 'cardio'),

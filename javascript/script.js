@@ -80,19 +80,17 @@ if (editToggle) {
     const originalSrc = profileImg.src;
 
     editToggle.addEventListener('click', function () {
-        const isEditing = profileEdit.style.display === 'none';
+        const isEditing = profileEdit.style.display !== 'block';
         if (isEditing) {
-            profileInfo.style.display = 'none';
-            profileEdit.style.display = '';
-            if (trainerClasses) trainerClasses.style.display = 'none';
+            profileEdit.style.display = 'block';
+            profileEdit.closest('.profile').classList.add('editing');
             editToggle.textContent = 'Cancel';
         } else {
             profileImg.src = originalSrc;
             avatarLabel.style.backgroundImage = `url(${originalSrc})`;
             profilePic.value = '';
-            profileInfo.style.display = '';
             profileEdit.style.display = 'none';
-            if (trainerClasses) trainerClasses.style.display = '';
+            profileEdit.closest('.profile').classList.remove('editing');
             editToggle.textContent = 'Edit Profile';
         }
     });

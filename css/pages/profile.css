@@ -1,7 +1,162 @@
-.profile .info-box {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 10em;
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "header header"
+        "info edit"
+        "classes classes";
+    gap: 0.5rem 1rem;
+    align-items: start;
 }
 
+.profile > header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0em 1em;
+    margin-top: 1em;
+}
+
+/* Profile Info Box */
+
+.profile .info-box {
+    grid-column: 1 / -1;
+    border-radius: 1rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0rem;
+    height: 100%;
+}
+
+.profile.editing .info-box {
+    grid-column: info;
+}
+
+.profile .info-box > img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.profile .info-box .info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+}
+
+.profile .info-box .info h2 {
+    font-size: 1.8em;
+    margin-bottom: 0.3rem;
+}
+
+.profile .info-box .section {
+    width: 100%;
+    border-top: 1px solid var(--color-border);
+    padding: 0.8rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.profile .info-box .section p {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.9em;
+}
+
+.profile .info-box .section p i {
+    font-size: 1em;
+    color: var(--color-text-muted);
+}
+
+.profile .info-box .section .specializations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.profile .info-box .section.bio p {
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+/* Edit Panel */
+
+.profile .edit {
+    grid-area: edit;
+    background-color: var(--color-bg-card);
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    padding: 1.8rem;
+    font-size: 0.9em;
+}
+
+.profile .edit form {
+    font-size: 1em;
+}
+
+.profile .edit .avatar label {
+    width: 100px;
+    height: 100px;
+}
+
+/* Classes Section */
+
+.profile .classes {
+    grid-area: classes;
+}
+
+.profile .classes > h1 {
+    font-size: 1.8em;
+    padding: 0.3em 0.5em;
+}
+
+.profile .classes .card-grid {
+    margin: 0;
+}
+/* Responsive */
+
+@media (max-width: 52em) {
+    .profile {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "info"
+            "edit"
+            "classes";
+    }
+}
+
+.specializations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.3em;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    width: 1em;
+    height: 1em;
+    cursor: pointer;
+}

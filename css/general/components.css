@@ -269,6 +269,7 @@
 
 .info-box {
     background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
     border-radius: 1rem;
     padding: 1em;
     justify-content: center;
