@@ -39,6 +39,10 @@
         display: block;
     }
 
+    body > header nav .logout.mobile {
+        display: block;
+    }
+
     body > header nav .toggle::before {
         content: "\2630";
     }
@@ -74,7 +78,7 @@
         margin: 0;
     }
 
-    body > header nav ul li {
+    body > header nav ul li{
         text-align: center;
         padding: 0.3em;
         width: 100%;
@@ -86,13 +90,16 @@
         border: none;
     }
 
-    body > header nav ul li a {
+    body > header nav ul li a, body > header nav ul li button {
         display: block;
-        color: var(--color-text-secondary);
         width: 100%;
     }
 
-    body > header nav ul li:hover a {
+    body > header nav ul li button {
+        font-size: 1em;
+    }
+
+    body > header nav ul li button:hover {
         color: var(--color-text-primary);
     }
 }

@@ -46,7 +46,13 @@
 					<li><a href="<?= $isRegister ? 'login.php' : 'register.php' ?>" class="register mobile">
 						<?= $isRegister ? 'Login' : 'Register' ?>
 					</a></li>
-				<?php } ?>
+				<?php } else {?>
+                    <li>
+                        <form action="actions/action_logout.php" method="post">
+                            <button type="submit" class="logout mobile">Logout</button>
+                        </form>
+                    </li>
+                <?php } ?>
 			</ul>
 
 		<?php if ($loggedIn) { ?>

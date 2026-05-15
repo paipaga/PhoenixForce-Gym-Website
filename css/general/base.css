@@ -65,6 +65,14 @@ a {
     text-decoration: none;
     color: var(--color-text-secondary);
 }
+
+button {
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg);
+    font-family: var(--font-body);
+    border: none;
+    cursor: pointer;
+}
  
 ul {
     list-style-type: none;

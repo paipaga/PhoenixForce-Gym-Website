@@ -356,9 +356,7 @@
 .user-card form button.logout {
     background: none;
     border: none;
-    cursor: pointer;
-    font-size: 0.8em;
-    color: var(--color-text-secondary);
+    font-size: 0.9em;
 }
 
 .user-card form button.logout:hover {

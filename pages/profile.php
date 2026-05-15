@@ -19,11 +19,12 @@
         exit;
     }
     
+    $isOwner = $_SESSION['user_id'] === $user->id;
     $isAdmin = $_SESSION['is_admin'] ?? false;
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 
-    start_html($user->name, 'profile');
+    start_html($user->name, 'trainers');
     output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db);
     end_html();
 ?>

@@ -2,6 +2,8 @@
 
 <?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db) { ?>
     <main>
+        <a href="members.php" class="return-btn">&larr;</a>
+        
         <header>
             <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
             <?php if ($isOwner || $isAdmin) { ?>
