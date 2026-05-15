@@ -3,7 +3,7 @@
     require_once('../../database/queries/user.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../login.php');
+        echo json_encode(['success' => false, 'error' => 'invalid_method']);
         exit;
     }
 
@@ -11,12 +11,12 @@
     $user = User::getByLogin($db, $_POST['username']);
 
     if (!$user || $user->password !== sha1($_POST['password'])) {
-        header('Location: ../login.php?error=invalid_credentials');
+        echo json_encode(['success' => false, 'error' => 'invalid_credentials']);
         exit;
     }
 
     $_SESSION['user_id'] = $user->id;
     $_SESSION['is_admin'] = $user->isAdmin;
-    header('Location: ../classes.php');
+    echo json_encode(['success' => true]);
     exit;
 ?>

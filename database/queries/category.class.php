@@ -8,7 +8,7 @@ class Category {
     }
 
     static function getAll(PDO $db): array {
-        $stmt = $db->prepare('SELECT name FROM categories');
+        $stmt = $db->prepare('SELECT name FROM categories ORDER BY name');
         $stmt->execute();
         $categories = [];
         while ($row = $stmt->fetch()) {
@@ -24,7 +24,7 @@ class Category {
     }
 
     static function getByTrainer(PDO $db, string $userId): array {
-        $stmt = $db->prepare('SELECT category_name FROM trainer_specializations WHERE user_id = ?');
+        $stmt = $db->prepare('SELECT category_name FROM trainer_specializations WHERE user_id = ? ORDER BY category_name');
         $stmt->execute([$userId]);
         return array_map(fn($row) => new self($row['category_name']), $stmt->fetchAll());
     }

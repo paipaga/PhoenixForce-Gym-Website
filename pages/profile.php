@@ -18,9 +18,9 @@
         header('Location: classes.php');
         exit;
     }
-    
+
     $isOwner = $_SESSION['user_id'] === $user->id;
-    $isAdmin = $_SESSION['is_admin'] ?? false;
+    $isAdmin = $_SESSION['is_admin'];
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 

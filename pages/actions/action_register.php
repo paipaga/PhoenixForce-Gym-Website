@@ -3,12 +3,17 @@
     require_once('../../database/queries/user.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../register.php');
+        echo json_encode(['success' => false, 'error' => 'invalid_method']);
         exit;
     }
 
     if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
-        header('Location: ../register.php?error=invalid_username');
+        echo json_encode(['success' => false, 'error' => 'invalid_username']);
+        exit;
+    }
+
+    if (str_contains($_POST['password'] ?? '', ' ')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_password']);
         exit;
     }
 
@@ -26,15 +31,15 @@
             if ($img) {
                 $basePath = '../../database/images/users/';
                 if (!is_dir($basePath)) mkdir($basePath, 0777, true);
-                imagejpeg($img, $basePath . $user->id. '.jpg');
+                imagejpeg($img, $basePath . $user->id . '.jpg');
             }
         }
 
         $_SESSION['user_id'] = $user->id;
-        header('Location: ../classes.php');
+        echo json_encode(['success' => true]);
         exit;
     } catch (PDOException $e) {
-        header('Location: ../register.php?error=already_exists');
+        echo json_encode(['success' => false, 'error' => 'already_exists']);
         exit;
     }
 ?>

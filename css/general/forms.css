@@ -98,7 +98,6 @@ form .avatar label .hint {
   font-size: 1em;
   color: var(--color-text-muted);
 }
- 
 
 /*General Form*/
 
@@ -110,7 +109,9 @@ form.col2 {
     width: 30em;
 }
 
-form .group.col2, form button.col2 {
+/*Form Error*/
+
+form .group.col2, form button.col2, form .error.col2 {
     grid-column-end: span 2;
 }
 

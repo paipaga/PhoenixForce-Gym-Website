@@ -36,6 +36,10 @@
     grid-column: info;
 }
 
+.profile .info-box span {
+    color: var(--color-text-secondary)
+}
+
 .profile .info-box > img {
     width: 100px;
     height: 100px;

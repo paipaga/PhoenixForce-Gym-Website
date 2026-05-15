@@ -48,7 +48,7 @@ class User {
     }
 
     static function getAll(PDO $db): array {
-        $stmt = $db->prepare('SELECT * FROM users');
+        $stmt = $db->prepare('SELECT * FROM users ORDER BY name');
         $stmt->execute();
 
         $users = [];

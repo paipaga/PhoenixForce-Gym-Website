@@ -88,7 +88,7 @@ class ClassModel {
                     users.is_admin AS t_adm, trainers.bio AS t_bio
                 FROM classes
                 JOIN trainers ON trainers.user_id = classes.trainer_id
-                JOIN users ON users.id = trainers.user_id' . $where;
+                JOIN users ON users.id = trainers.user_id' . $where . ' ORDER BY classes.name';
 
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
@@ -182,7 +182,7 @@ class ClassModel {
         $trainer = Trainer::getByUserId($db, $trainerId);
         if (!$trainer) return [];
 
-        $stmt = $db->prepare('SELECT * FROM classes WHERE trainer_id = ?');
+        $stmt = $db->prepare('SELECT * FROM classes WHERE trainer_id = ? ORDER BY name');
         $stmt->execute([$trainerId]);
         $classes = [];
         while ($row = $stmt->fetch()) {

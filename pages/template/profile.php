@@ -6,7 +6,7 @@
         
         <section class="profile">
             <header>
-                <h1><?= $isOwner ? 'My Profile' : $user->name ?></h1>
+                <h1 <?= !$isOwner ? 'data-profile-field="title"' : '' ?>><?= $isOwner ? 'My Profile' : $user->name ?></h1>
                 <?php if ($isOwner || $isAdmin) { ?>
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
@@ -28,25 +28,25 @@
     <div class="info-box">
         <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
         <div class="info">
-            <h2><?= $user->name ?></h2>
+            <h2 data-profile-field="name"><?= $user->name ?></h2>
 
             <div class="section">
-                <p><i class="ti ti-hash"></i> <?= $user->username ?></p>
-                <p><i class="ti ti-mail"></i> <?= $user->email ?></p>
-                <p><i class="ti ti-phone"></i> <?= $user->phone ?></p>
+                <p><i class="ti ti-hash"></i> <span data-profile-field="username"><?= $user->username ?></span></p>
+                <p><i class="ti ti-mail"></i> <span data-profile-field="email"><?= $user->email ?></span></p>
+                <p><i class="ti ti-phone"></i> <span data-profile-field="phone"><?= $user->phone ?></span></p>
             </div>
 
             <?php if ($user instanceof Trainer) { ?>
                 <div class="section">
-                    <div class="specializations">
+                    <div class="specializations" data-profile-field="specializations">
                         <?php foreach ($user->getSpecializations($db) as $spec) { ?>
-                            <span class="badge intermediate"><?= ucfirst($spec->name) ?></span>
+                            <p class="badge intermediate"><?= ucfirst($spec->name) ?></p>
                         <?php } ?>
                     </div>
                 </div>
 
                 <div class="section bio">
-                    <p><?= $user->bio ?></p>
+                    <p data-profile-field="bio"><?= $user->bio ?></p>
                 </div>
             <?php } ?>
         </div>
@@ -59,11 +59,8 @@
               method="post" enctype="multipart/form-data">
 
             <div class="avatar group col2">
-                <label for="profilepic" style="
-                    background-image: url('<?= getAvatar($user->id) ?>');
-                    background-size: cover;
-                    background-position: center;">
-                    <span class="placeholder" style="display: none;">📷 Change photo</span>
+                <label for="profilepic">
+                    <span class="placeholder">📷 Change photo</span>
                 </label>
                 <input type="file" id="profilepic" name="profilepic">
             </div>
@@ -121,6 +118,8 @@
                     </div>
                 </div>
             <?php } ?>
+
+            <p class="error col2" style="display: none;"></p>
 
             <input type="hidden" name="user_id" value="<?= $user->id ?>">
             <button type="submit" class="btn primary col2">Save Changes</button>

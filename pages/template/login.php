@@ -21,6 +21,8 @@
             <input type="password" id="password" name="password" placeholder="••••••••" required>
         </div>
 
+        <p class="error col2" style="display: none;"></p>
+
         <button type="submit" class="btn primary col2">Log In</button>
     </form>
 <?php } ?>

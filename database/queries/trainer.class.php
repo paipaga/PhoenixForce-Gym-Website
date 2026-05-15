@@ -33,7 +33,8 @@ class Trainer extends User {
 
     static function getAll(PDO $db): array {
         $stmt = $db->prepare('SELECT users.*, trainers.bio
-                              FROM trainers JOIN users ON users.id = trainers.user_id');
+                              FROM trainers JOIN users ON users.id = trainers.user_id
+                              ORDER BY users.name');
         $stmt->execute();
 
         $trainers = [];
