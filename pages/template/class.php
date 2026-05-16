@@ -21,11 +21,11 @@
         </section>
 
         <?php if ($isAdmin) { ?>
-            <div id="delete-modal" class="modal-overlay" aria-modal="true" role="dialog">
-                <div class="modal">
+            <div id="delete-popUp" class="popUp-overlay" aria-modal="true" role="dialog">
+                <div class="popUp">
                     <h2>Delete Class</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($class->name) ?></strong>, including all its schedules and enrollments. This cannot be undone.</p>
-                    <div class="modal-actions">
+                    <div class="popUp-actions">
                         <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
                         <button type="button" class="btn danger" id="delete-confirm">Delete</button>
                     </div>

@@ -13,7 +13,7 @@
                 <?php if (!$isOwner && $isAdmin) {?>
                     <form method="post" action="actions/action_delete_user.php" id="delete-form">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="submit" class="btn secondary" id="delete-toggle">Delete Profile</button>
+                        <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
                     </form>
                 <?php } ?>
             </header>
