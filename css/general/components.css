@@ -228,7 +228,7 @@
     margin-bottom: 1rem;
 }
 
-.schedule>div {
+.schedule > div {
     background-color: var(--color-bg-card);
     border-radius: 1rem;
 }
@@ -367,7 +367,7 @@
 /*Addiction Component*/
 
 .add-card {
-    border-style: dashed;
+    border-style: none;
     cursor: pointer;
     transition: border-color 0.3s ease, transform 0.3s ease;
 }
@@ -377,7 +377,7 @@
     color: var(--color-primary);
 }
 
-.add-circle {
+.add-card .add-circle {
     width: 200px;
     height: 200px;
     margin-bottom: 1em;

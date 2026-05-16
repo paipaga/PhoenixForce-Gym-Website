@@ -48,6 +48,7 @@
                 <option value="thursday" <?= ($_GET['day'] ?? 'all') === 'thursday' ? 'selected' : '' ?>>Thursday</option>
                 <option value="friday" <?= ($_GET['day'] ?? 'all') === 'friday' ? 'selected' : '' ?>>Friday</option>
                 <option value="saturday" <?= ($_GET['day'] ?? 'all') === 'saturday' ? 'selected' : '' ?>>Saturday</option>
+                <option value="sunday" <?= ($_GET['day'] ?? 'all') === 'sunday' ? 'selected' : '' ?>>Sunday</option>
             </select>
 
             <select id="time" name="time" onchange="this.form.submit()">
