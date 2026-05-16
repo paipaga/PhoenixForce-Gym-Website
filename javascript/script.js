@@ -289,7 +289,7 @@ if (createClassForm) {
 
 const deleteToggle = document.querySelector('#delete-toggle');
 if (deleteToggle) {
-    const deleteModal  = document.querySelector('#delete-modal');
+    const deleteModal  = document.querySelector('#delete-popUp');
     const deleteCancel = document.querySelector('#delete-cancel');
     const deleteConfirm = document.querySelector('#delete-confirm');
     const deleteForm   = document.querySelector('#delete-form');

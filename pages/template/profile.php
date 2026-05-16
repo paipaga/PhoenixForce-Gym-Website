@@ -29,11 +29,11 @@
         </section>
 
         <?php if (!$isOwner && $isAdmin) { ?>
-            <div id="delete-modal" class="modal-overlay" aria-modal="true" role="dialog">
-                <div class="modal">
+            <div id="delete-popUp" class="popUp-overlay">
+                <div class="popUp">
                     <h2>Delete Account</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data. This cannot be undone.</p>
-                    <div class="modal-actions">
+                    <div class="popUp-actions">
                         <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
                         <button type="button" class="btn danger" id="delete-confirm">Delete</button>
                     </div>
