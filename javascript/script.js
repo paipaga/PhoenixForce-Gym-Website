@@ -99,7 +99,7 @@ if (registerForm) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = 'classes.php';
+                    window.location.href = data.redirect ?? 'classes.php';
                 } else {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
@@ -207,6 +207,105 @@ if (editToggle) {
                 }
             });
     });
+}
+
+// Create class page Mister AI
+
+const classPic = document.querySelector('#classpic');
+if (classPic) {
+    const thumbLabel = document.querySelector('.create-thumb-label');
+    classPic.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            thumbLabel.style.backgroundImage = `url(${e.target.result})`;
+            thumbLabel.querySelector('.placeholder').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+const addScheduleBtn = document.querySelector('#add-schedule');
+if (addScheduleBtn) {
+    const scheduleList = document.querySelector('#schedule-list');
+
+    const weekdayOptions = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+        .map(d => `<option value="${d}">${d[0].toUpperCase() + d.slice(1)}</option>`).join('');
+
+    function reindex() {
+        Array.from(scheduleList.children).forEach((entry, i) => {
+            entry.querySelector('select').name         = `schedules[${i}][weekday]`;
+            entry.querySelector('input[type="time"]').name = `schedules[${i}][start_time]`;
+        });
+        const removeButtons = scheduleList.querySelectorAll('.remove-schedule');
+        removeButtons.forEach(btn => btn.disabled = scheduleList.children.length === 1);
+    }
+
+    addScheduleBtn.addEventListener('click', () => {
+        const entry = document.createElement('div');
+        entry.className = 'schedule-entry';
+        entry.innerHTML = `
+            <select required>${weekdayOptions}</select>
+            <input type="time" value="09:00" required>
+            <button type="button" class="btn secondary remove-schedule">✕</button>
+        `;
+        scheduleList.appendChild(entry);
+        reindex();
+    });
+
+    scheduleList.addEventListener('click', e => {
+        if (e.target.classList.contains('remove-schedule')) {
+            e.target.closest('.schedule-entry').remove();
+            reindex();
+        }
+    });
+}
+
+const createClassForm = document.querySelector('.create-class-form');
+if (createClassForm) {
+    createClassForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const errorEl = this.querySelector('.create-error');
+        fetch(this.action, { method: 'POST', body: new FormData(this) })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = 'class.php?class_id=' + data.class_id;
+                } else {
+                    const messages = {
+                        name_taken:   'A class with that name already exists.',
+                        invalid:      'Please fill in all required fields correctly.',
+                        unauthorized: 'You do not have permission to do this.',
+                    };
+                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
+                    errorEl.style.display = '';
+                }
+            });
+    });
+}
+
+// Delete profile (admin only)
+
+const deleteToggle = document.querySelector('#delete-toggle');
+if (deleteToggle) {
+    const deleteModal  = document.querySelector('#delete-modal');
+    const deleteCancel = document.querySelector('#delete-cancel');
+    const deleteConfirm = document.querySelector('#delete-confirm');
+    const deleteForm   = document.querySelector('#delete-form');
+
+    deleteToggle.addEventListener('click', e => {
+        e.preventDefault();
+        deleteModal.classList.add('open');
+    });
+
+    deleteCancel.addEventListener('click', () => deleteModal.classList.remove('open'));
+
+    deleteModal.addEventListener('click', e => {
+        if (e.target === deleteModal) deleteModal.classList.remove('open');
+    });
+
+    deleteConfirm.addEventListener('click', () => deleteForm.submit());
 }
 
 // Class page

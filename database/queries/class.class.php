@@ -178,6 +178,22 @@ class ClassModel {
         return self::fromRow($row);
     }
 
+    static function update(PDO $db, string $id, array $data): void {
+        $stmt = $db->prepare('UPDATE classes SET name = ?, trainer_id = ?, duration = ?, capacity = ?, summary = ?, description = ?, difficulty = ? WHERE id = ?');
+        $stmt->execute([$data['name'], $data['trainer_id'], (int) $data['duration'],
+                        (int) $data['capacity'], $data['summary'], $data['description'],
+                        $data['difficulty'], $id]);
+    }
+
+    static function add(PDO $db, array $data): string {
+        $id = generateUUID();
+        $stmt = $db->prepare('INSERT INTO classes (id, name, trainer_id, duration, capacity, summary, description, difficulty)
+                              VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([$id, $data['name'], $data['trainer_id'], (int) $data['duration'],
+                        (int) $data['capacity'], $data['summary'], $data['description'], $data['difficulty']]);
+        return $id;
+    }
+
     static function getByTrainer(PDO $db, string $trainerId): array {
         $trainer = Trainer::getByUserId($db, $trainerId);
         if (!$trainer) return [];

@@ -24,6 +24,23 @@
     border-color: var(--color-primary);
 }
 
+/*Delete button*/
+
+.class-header-actions {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.2rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.class-header-actions #delete-toggle {
+    background-color: var(--color-bg-advanced);
+    color: var(--color-advanced);
+    border-color: var(--color-advanced);
+}
+
 /*Description*/
 
 .class-description .about {

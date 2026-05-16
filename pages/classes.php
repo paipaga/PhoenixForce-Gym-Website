@@ -18,7 +18,9 @@
         'time'     => $_GET['time']     ?? 'all',
     ]);
 
+    $isAdmin = $_SESSION['is_admin'] ?? 0;
+
     start_html('Classes', 'classes');
-    output_classes($categories, $trainers, $classes, $db);
+    output_classes($categories, $trainers, $classes, $db, $isAdmin);
     end_html();
 ?>

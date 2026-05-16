@@ -35,8 +35,12 @@
             }
         }
 
-        $_SESSION['user_id'] = $user->id;
-        echo json_encode(['success' => true]);
+        if (!isset($_SESSION['user_id'])) {
+            $_SESSION['user_id'] = $user->id;
+            echo json_encode(['success' => true, 'redirect' => 'classes.php']);
+        } else {
+            echo json_encode(['success' => true, 'redirect' => 'members.php']);
+        }
         exit;
     } catch (PDOException $e) {
         echo json_encode(['success' => false, 'error' => 'already_exists']);

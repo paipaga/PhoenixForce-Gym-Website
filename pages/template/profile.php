@@ -10,6 +10,12 @@
                 <?php if ($isOwner || $isAdmin) { ?>
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
+                <?php if (!$isOwner && $isAdmin) {?>
+                    <form method="post" action="actions/action_delete_user.php" id="delete-form">
+                        <input type="hidden" name="user_id" value="<?= $user->id ?>">
+                        <button type="submit" class="btn secondary" id="delete-toggle">Delete Profile</button>
+                    </form>
+                <?php } ?>
             </header>
             <?php output_profile_info($user, $db); ?>
 
@@ -21,6 +27,19 @@
                 <?php output_trainer_classes($classes); ?>
             <?php } ?>
         </section>
+
+        <?php if (!$isOwner && $isAdmin) { ?>
+            <div id="delete-modal" class="modal-overlay" aria-modal="true" role="dialog">
+                <div class="modal">
+                    <h2>Delete Account</h2>
+                    <p>This will permanently delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data. This cannot be undone.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
     </main>
 <?php } ?>
 

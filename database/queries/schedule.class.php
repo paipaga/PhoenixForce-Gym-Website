@@ -14,6 +14,12 @@ class ClassSchedule {
         $this->startTime = $startTime;
     }
 
+    static function getRawByClass(PDO $db, string $classId): array {
+        $stmt = $db->prepare('SELECT id, weekday, start_time FROM class_schedule WHERE class_id = ? ORDER BY weekday, start_time');
+        $stmt->execute([$classId]);
+        return $stmt->fetchAll();
+    }
+
     static function getByClass(PDO $db, string $classId): array {
         $today = date('Y-m-d');
         $now = date('H:i');

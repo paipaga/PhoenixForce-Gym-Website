@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_classes($categories, $trainers, $classes, $db) { ?>
+<?php function output_classes($categories, $trainers, $classes, $db, $isAdmin) { ?>
     <main>
         <header>
             <h1>Available classes</h1>
@@ -8,7 +8,7 @@
         </header>
 
         <?php output_filters($categories, $trainers); ?>
-        <?php output_cards($classes, $db); ?>
+        <?php output_cards($classes, $db, $isAdmin); ?>
     </main>
 <?php } ?>
 
@@ -60,11 +60,19 @@
     </section>
 <?php } ?>
 
-<?php function output_cards($classes, $db) { ?>
+<?php function output_cards($classes, $db, $isAdmin) { ?>
     <section class="card-grid">
         <?php foreach ($classes as $class) {
             output_class_card($class, $db);
         } ?>
+        <?php if ($isAdmin) { ?>
+                <a href="create_class.php" class="info-box add-card">
+                    <div class="add-circle">
+                        <i class="ti ti-plus"></i>
+                    </div>
+                    <h2>Add Class</h2>
+                </a>
+        <?php } ?>
     </section>
 <?php } ?>
 

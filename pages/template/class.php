@@ -1,11 +1,11 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_class($class, $userId, $db) { ?>
+<?php function output_class($class, $userId, $isAdmin, $db) { ?>
     <main>
         <a href="classes.php" class="return-btn">&larr;</a>
 
         <section class="class-description">
-            <?php output_class_header($class); ?>
+            <?php output_class_header($class, $isAdmin); ?>
 
             <h1 class="details-h1">Details</h1>
             <?php output_class_details($class); ?>
@@ -19,13 +19,35 @@
             <h1 class="about-h1">About this class</h1>
             <?php output_class_about($class); ?>
         </section>
+
+        <?php if ($isAdmin) { ?>
+            <div id="delete-modal" class="modal-overlay" aria-modal="true" role="dialog">
+                <div class="modal">
+                    <h2>Delete Class</h2>
+                    <p>This will permanently delete <strong><?= htmlspecialchars($class->name) ?></strong>, including all its schedules and enrollments. This cannot be undone.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
     </main>
 <?php } ?>
 
-<?php function output_class_header($class) { ?>
+<?php function output_class_header($class, $isAdmin) { ?>
     <header>
         <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
         <h2 class="title"><?= $class->name ?></h2>
+        <?php if ($isAdmin) { ?>
+            <div class="class-header-actions">
+                <a href="create_class.php?class_id=<?= $class->id ?>" class="btn secondary">Edit Class</a>
+                <form method="post" action="actions/action_delete_class.php" id="delete-form">
+                    <input type="hidden" name="class_id" value="<?= $class->id ?>">
+                    <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
+                </form>
+            </div>
+        <?php } ?>
     </header>
 <?php } ?>
 

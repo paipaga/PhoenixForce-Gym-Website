@@ -14,9 +14,10 @@
         exit;
     }
 
-    $userId = $_SESSION['user_id'] ?? null;
+    $userId  = $_SESSION['user_id'] ?? null;
+    $isAdmin = $_SESSION['is_admin'] ?? false;
 
     start_html($class->name, 'classes');
-    output_class($class, $userId, $db);
+    output_class($class, $userId, $isAdmin, $db);
     end_html();
 ?>

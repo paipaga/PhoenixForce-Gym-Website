@@ -285,7 +285,7 @@
     margin: 0;
 }
 
-.info-box p > span {
+.info-box p>span {
     color: var(--color-primary);
 }
 
@@ -362,4 +362,31 @@
 
 .user-card form button.logout:hover {
     color: var(--color-text-primary);
+}
+
+/*Addiction Component*/
+
+.add-card {
+    border-style: dashed;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.add-card:hover .add-circle {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.add-circle {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1em;
+    border-radius: 50%;
+    border: 2px dashed var(--color-border-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 3rem;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }

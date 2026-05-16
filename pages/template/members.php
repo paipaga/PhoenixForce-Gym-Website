@@ -25,6 +25,14 @@
                     <?php } ?>
                 </section>
             <?php } ?>
+            <?php if ($isAdmin) { ?>
+                <a href="register.php" class="info-box add-card">
+                    <div class="add-circle">
+                        <i class="ti ti-plus"></i>
+                    </div>
+                    <h2>Add Member</h2>
+                </a>
+            <?php } ?>
         </section>
     </main>
 <?php } ?>
