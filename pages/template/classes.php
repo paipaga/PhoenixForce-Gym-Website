@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_classes($categories, $trainers, $classes, $db, $isAdmin) { ?>
+<?php function output_classes($categories, $trainers, $classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
     <main>
         <header>
             <h1>Available classes</h1>
@@ -8,7 +8,7 @@
         </header>
 
         <?php output_filters($categories, $trainers); ?>
-        <?php output_cards($classes, $db, $isAdmin); ?>
+        <?php output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory); ?>
     </main>
 <?php } ?>
 
@@ -61,13 +61,19 @@
     </section>
 <?php } ?>
 
-<?php function output_cards($classes, $db, $isAdmin) { ?>
+<?php function output_cards($classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
     <section class="card-grid">
         <?php foreach ($classes as $class) {
             output_class_card($class, $db);
         } ?>
-        <?php if ($isAdmin) { ?>
-                <a href="create_class.php" class="info-box add-card">
+        <?php if ($isAdmin) {
+            $filterParams = array_filter([
+                'trainer'  => $filterTrainer  !== 'all' ? $filterTrainer  : null,
+                'category' => $filterCategory !== 'all' ? $filterCategory : null,
+            ]);
+            $createUrl = 'create_class.php' . ($filterParams ? '?' . http_build_query($filterParams) : '');
+        ?>
+                <a href="<?= $createUrl ?>" class="info-box add-card">
                     <div class="add-circle">
                         <i class="ti ti-plus"></i>
                     </div>

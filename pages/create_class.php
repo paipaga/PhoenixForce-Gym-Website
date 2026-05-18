@@ -3,6 +3,7 @@
     require_once('../database/queries/class.class.php');
     require_once('../database/queries/trainer.class.php');
     require_once('../database/queries/schedule.class.php');
+    require_once('../database/queries/category.class.php');
     require_once('template/common.php');
     require_once('template/create_class.php');
 
@@ -14,8 +15,11 @@
     }
 
     $trainers = Trainer::getAll($db);
+    $allCategories = Category::getAll($db);
     $class = null;
     $schedules = [];
+    $classCategories = [];
+    $defaultTrainerId = '';
 
     if (isset($_GET['class_id'])) {
         $class = ClassModel::getById($db, $_GET['class_id']);
@@ -24,10 +28,18 @@
             exit;
         }
         $schedules = ClassSchedule::getRawByClass($db, $class->id);
+        $classCategories = array_map(fn($c) => $c->name, Category::getByClass($db, $class->id));
+    } else {
+        if (isset($_GET['trainer']) && $_GET['trainer'] !== 'all') {
+            $defaultTrainerId = $_GET['trainer'];
+        }
+        if (isset($_GET['category']) && $_GET['category'] !== 'all') {
+            $classCategories = [$_GET['category']];
+        }
     }
 
     $title = $class ? 'Edit ' . $class->name : 'Create Class';
     start_html($title, 'classes');
-    output_create_class($trainers, $class, $schedules);
+    output_create_class($trainers, $allCategories, $class, $schedules, $classCategories, $defaultTrainerId);
     end_html();
 ?>

@@ -1,6 +1,7 @@
 <?php
     require_once('../../database/connection.php');
     require_once('../../database/queries/class.class.php');
+    require_once('../../database/queries/category.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         echo json_encode(['success' => false, 'error' => 'invalid_method']);
@@ -21,6 +22,7 @@
     $summary     = trim($_POST['summary']     ?? '');
     $description = trim($_POST['description'] ?? '');
     $schedules   = $_POST['schedules']   ?? [];
+    $categories  = $_POST['categories']  ?? [];
 
     $validDifficulties = ['beginner', 'intermediate', 'advanced'];
     if (!$name || !$trainerId || $capacity <= 0 || $duration <= 0
@@ -78,6 +80,14 @@
             $startTime = $slot['start_time'] ?? '';
             if (!in_array($weekday, $validDays) || !$startTime) continue;
             $stmt->execute([$classId, $weekday, $startTime]);
+        }
+
+        $validCategoryNames = array_map(fn($c) => $c->name, Category::getAll($db));
+        $categories = array_filter($categories, fn($c) => in_array($c, $validCategoryNames));
+        $db->prepare('DELETE FROM class_categories WHERE class_id = ?')->execute([$classId]);
+        $catStmt = $db->prepare('INSERT INTO class_categories (class_id, category_name) VALUES (?, ?)');
+        foreach ($categories as $cat) {
+            $catStmt->execute([$classId, $cat]);
         }
 
         ClassInstance::generateForAll($db);

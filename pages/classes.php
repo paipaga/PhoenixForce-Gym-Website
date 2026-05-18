@@ -19,8 +19,10 @@
     ]);
 
     $isAdmin = $_SESSION['is_admin'] ?? 0;
+    $filterTrainer  = $_GET['trainer']  ?? 'all';
+    $filterCategory = $_GET['category'] ?? 'all';
 
     start_html('Classes', 'classes');
-    output_classes($categories, $trainers, $classes, $db, $isAdmin);
+    output_classes($categories, $trainers, $classes, $db, $isAdmin, $filterTrainer, $filterCategory);
     end_html();
 ?>

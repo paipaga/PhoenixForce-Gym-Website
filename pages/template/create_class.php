@@ -1,6 +1,6 @@
 <?php require_once('helper/images.php'); ?>
 
-<?php function output_create_class($trainers, $class = null, $schedules = []) {
+<?php function output_create_class($trainers, $allCategories = [], $class = null, $schedules = [], $classCategories = [], $defaultTrainerId = '') {
     $isEdit = $class !== null;
     $imgPath = $isEdit ? '../database/images/classes/' . $class->id . '.jpg' : '';
     $hasImage = $isEdit && file_exists($imgPath);
@@ -31,7 +31,7 @@
                 <div class="group">
                     <label for="name">Class Name</label>
                     <input type="text" id="name" name="name"
-                           value="<?= $isEdit ? htmlspecialchars($class->name) : '' ?>"
+                           value="<?= $isEdit ? $class->name : '' ?>"
                            placeholder="Class Name" required>
                 </div>
 
@@ -41,8 +41,8 @@
                         <option value="">Select a trainer</option>
                         <?php foreach ($trainers as $trainer) { ?>
                             <option value="<?= $trainer->id ?>"
-                                <?= $isEdit && $trainer->id === $class->trainer_id ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($trainer->name) ?>
+                                <?= ($isEdit ? $trainer->id === $class->trainer_id : $trainer->id === $defaultTrainerId) ? 'selected' : '' ?>>
+                                <?= $trainer->name ?>
                             </option>
                         <?php } ?>
                     </select>
@@ -61,6 +61,18 @@
                 </div>
 
                 <div class="group">
+                    <label>Categories</label>
+                    <?php foreach ($allCategories as $category) { ?>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="categories[]"
+                                   value="<?= $category->name ?>"
+                                   <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
+                            <?= ucfirst($category->name) ?>
+                        </label>
+                    <?php } ?>
+                </div>
+
+                <div class="group">
                     <label for="difficulty">Difficulty</label>
                     <select id="difficulty" name="difficulty" required>
                         <option value="" <?= !$isEdit ? '' : 'style="display:none"' ?>>Select difficulty</option>
@@ -73,14 +85,14 @@
                 <div class="group">
                     <label for="summary">Short Description</label>
                     <input type="text" id="summary" name="summary"
-                           value="<?= $isEdit ? htmlspecialchars($class->descriptionShort) : '' ?>"
+                           value="<?= $isEdit ? $class->descriptionShort : '' ?>"
                            placeholder="Brief summary shown on cards" required>
                 </div>
 
                 <div class="group">
                     <label for="description">Full Description</label>
                     <textarea id="description" name="description"
-                              placeholder="Full class description..."><?= $isEdit ? htmlspecialchars($class->descriptionLong) : '' ?></textarea>
+                              placeholder="Full class description..."><?= $isEdit ? $class->descriptionLong : '' ?></textarea>
                 </div>
             </div>
 
