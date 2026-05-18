@@ -20,7 +20,12 @@
     $db = getDatabaseConnection();
 
     try {
+        $isTrainer = isset($_POST['isTrainer']) && $_SESSION['is_admin'];
         $user = User::add($db, $_POST);
+
+        if ($isTrainer) {
+            $db->prepare('INSERT INTO trainers (user_id, bio) VALUES (?, ?)')->execute([$user->id, '']);
+        }
 
         if (isset($_FILES['profilepic']) && $_FILES['profilepic']['error'] === 0) {
             $tempFile = $_FILES['profilepic']['tmp_name'];

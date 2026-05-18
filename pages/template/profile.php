@@ -20,7 +20,7 @@
             <?php output_profile_info($user, $db); ?>
 
             <?php if ($isOwner || $isAdmin) { ?>
-                <?php output_profile_edit($user, $categories, $db); ?>
+                <?php output_profile_edit($user, $categories, $db, $isAdmin); ?>
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
@@ -72,7 +72,7 @@
     </div>
 <?php } ?>
 
-<?php function output_profile_edit($user, $categories, $db) { ?>
+<?php function output_profile_edit($user, $categories, $db, $isAdmin) { ?>
     <div class="edit" style="display: none;">
         <form class="col2" action="actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
@@ -114,18 +114,36 @@
                 <input type="password" id="password" name="password" placeholder="••••••••">
             </div>
 
-            <?php if ($user instanceof Trainer) { ?>
+            <?php if($isAdmin) { ?>
+		        <div class="group col2">
+			        <label class= "checkbox-label" for="isTrainer">
+				        Trainer<input type="checkbox" id="isTrainer" name="isTrainer" <?= ($user instanceof Trainer) ? 'checked' : '' ?>>
+			        </label>
+		        </div>
+		    <?php } ?>
+
+            <?php if($isAdmin) { ?>
+		        <div class="group col2">
+			        <label class= "checkbox-label" for="isAdmin">
+				        Admin<input type="checkbox" id="isAdmin" name="isAdmin" <?= $user->isAdmin ? 'checked' : '' ?>>
+			        </label>
+		        </div>
+		    <?php } ?>
+
+            <?php
+                $isTrainer = $user instanceof Trainer;
+                $selectedNames = $isTrainer ? array_map(fn($s) => $s->name, $user->getSpecializations($db)) : [];
+            ?>
+            <div id="trainer-fields" <?= !$isTrainer ? 'style="display:none"' : '' ?>>
                 <div class="group col2">
                     <label for="bio">Bio</label>
-                    <textarea id="bio" name="bio"><?= $user->bio ?></textarea>
+                    <textarea id="bio" name="bio"><?= $isTrainer ? $user->bio : '' ?></textarea>
                 </div>
 
                 <div class="group col2">
                     <label>Specializations</label>
                     <div class="specializations">
-                        <?php
-                        $selectedNames = array_map(fn($s) => $s->name, $user->getSpecializations($db));
-                        foreach ($categories as $category) { ?>
+                        <?php foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"
                                     value="<?= $category->name ?>"
@@ -136,7 +154,7 @@
                         <?php } ?>
                     </div>
                 </div>
-            <?php } ?>
+            </div>
 
             <p class="error col2" style="display: none;"></p>
 

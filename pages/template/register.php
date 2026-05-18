@@ -1,15 +1,15 @@
-<?php function output_register() { ?>
+<?php function output_register($isAdmin) { ?>
     <main>
 		<header>
 			<h1>Create Account</h1>
-			<p>Join PhoenixForce and start your fitness journey.</p>
+			<p><?= $isAdmin ? 'New gym, new lifestyle new member!' : 'Join PhoenixForce and start your fitness journey.' ?></p>
 		</header>
 
-		<?php output_register_form(); ?>
+		<?php output_register_form($isAdmin); ?>
     </main>
 <?php } ?>
 
-<?php function output_register_form() { ?>
+<?php function output_register_form($isAdmin) { ?>
     <form class="register col2" action="actions/action_register.php" method="post" enctype="multipart/form-data">
 		<div class="avatar group col2">
 			<label for="profilepic">
@@ -41,13 +41,21 @@
 
 		<div class="group col2">
 			<label for="email">Email</label>
-			<input type="email" id="email" name="email" placeholder="ana@example.com" required>
+			<input type="email" id="email" name="email" placeholder="example@phoenixforce.pt" required>
 		</div>
 
 		<div class="group col2">
 			<label for="password">Password</label>
 			<input type="password" id="password" name="password" placeholder="••••••••" required>
 		</div>
+
+		<?php if($isAdmin) { ?>
+		<div class="group col2">
+			<label class= "checkbox-label" for="isTrainer">
+				Trainer<input type="checkbox" id="isTrainer" name="isTrainer">
+			</label>
+		</div>
+		<?php } ?>
 
 		<p class="error col2" style="display: none;"></p>
 

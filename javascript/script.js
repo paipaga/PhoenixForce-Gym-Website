@@ -104,7 +104,7 @@ if (registerForm) {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
-                        already_exists:   'That username or email is already taken.',
+                        already_exists: 'That username or email is already taken.',
                     };
                     errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
                     errorEl.style.display = '';
@@ -162,6 +162,10 @@ if (editToggle) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
+                    if (document.querySelector('#isTrainer')) {
+                        location.reload();
+                        return;
+                    }
                     document.querySelector('[data-profile-field="name"]').textContent = data.name;
                     document.querySelector('[data-profile-field="username"]').textContent = data.username;
                     document.querySelector('[data-profile-field="email"]').textContent = data.email;
@@ -209,6 +213,14 @@ if (editToggle) {
     });
 }
 
+const isTrainerCheckbox = document.querySelector('#isTrainer');
+if (isTrainerCheckbox) {
+    const trainerFields = document.querySelector('#trainer-fields');
+    isTrainerCheckbox.addEventListener('change', () => {
+        trainerFields.style.display = isTrainerCheckbox.checked ? '' : 'none';
+    });
+}
+
 // Create class page Mister AI
 
 const classPic = document.querySelector('#classpic');
@@ -230,12 +242,12 @@ const addScheduleBtn = document.querySelector('#add-schedule');
 if (addScheduleBtn) {
     const scheduleList = document.querySelector('#schedule-list');
 
-    const weekdayOptions = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+    const weekdayOptions = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
         .map(d => `<option value="${d}">${d[0].toUpperCase() + d.slice(1)}</option>`).join('');
 
     function reindex() {
         Array.from(scheduleList.children).forEach((entry, i) => {
-            entry.querySelector('select').name         = `schedules[${i}][weekday]`;
+            entry.querySelector('select').name = `schedules[${i}][weekday]`;
             entry.querySelector('input[type="time"]').name = `schedules[${i}][start_time]`;
         });
         const removeButtons = scheduleList.querySelectorAll('.remove-schedule');
@@ -274,8 +286,8 @@ if (createClassForm) {
                     window.location.href = 'class.php?class_id=' + data.class_id;
                 } else {
                     const messages = {
-                        name_taken:   'A class with that name already exists.',
-                        invalid:      'Please fill in all required fields correctly.',
+                        name_taken: 'A class with that name already exists.',
+                        invalid: 'Please fill in all required fields correctly.',
                         unauthorized: 'You do not have permission to do this.',
                     };
                     errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
@@ -289,10 +301,10 @@ if (createClassForm) {
 
 const deleteToggle = document.querySelector('#delete-toggle');
 if (deleteToggle) {
-    const deleteModal  = document.querySelector('#delete-popUp');
+    const deleteModal = document.querySelector('#delete-popUp');
     const deleteCancel = document.querySelector('#delete-cancel');
     const deleteConfirm = document.querySelector('#delete-confirm');
-    const deleteForm   = document.querySelector('#delete-form');
+    const deleteForm = document.querySelector('#delete-form');
 
     deleteToggle.addEventListener('click', e => {
         e.preventDefault();

@@ -115,6 +115,10 @@
     font-size: 1em;
 }
 
+#trainer-fields {
+    display: contents;
+}
+
 .profile .edit .avatar label {
     width: 100px;
     height: 100px;

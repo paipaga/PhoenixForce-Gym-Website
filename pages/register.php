@@ -8,7 +8,9 @@
         exit;
     }
 
+    $isAdmin = $_SESSION['is_admin'];
+
     start_html('Create an Account', 'register');
-    output_register();
+    output_register($isAdmin);
     end_html();
 ?>

@@ -81,5 +81,9 @@ class User {
         $stmt = $db->prepare('UPDATE users SET password = ? WHERE id = ?');
         $stmt->execute([sha1($password), $id]);
     }
+
+    function isAdmin() {
+        return this->isAdmin == 1;
+    }
 }
 ?>
