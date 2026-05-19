@@ -1,5 +1,6 @@
 <?php
     require_once('../../database/connection.php');
+    require_once('../../database/queries/user.class.php');
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/class.class.php');
 
@@ -21,6 +22,12 @@
 
     try {
         $db = getDatabaseConnection();
+
+        $targetUser = User::getById($db, $targetId);
+        if ($targetUser && $targetUser->isAdmin) {
+            header('Location: ../pages/profile.php?user_id=' . urlencode($targetId));
+            exit;
+        }
 
         $trainer = Trainer::getByUserId($db, $targetId);
         $classIds = [];

@@ -297,6 +297,15 @@
     flex-direction: column;
     gap: 0.4em;
     font-size: 1em;
+    position: relative;
+}
+
+.admin-crown {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.7rem;
+    color: var(--color-primary);
+    font-size: 1.2rem;
 }
 
 .info-box h2 {

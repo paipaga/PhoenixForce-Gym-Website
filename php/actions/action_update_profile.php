@@ -16,6 +16,12 @@
         exit;
     }
 
+    $targetUser = User::getById($db, $user_id);
+    if ($targetUser && $targetUser->isAdmin && $_SESSION['user_id'] !== $user_id) {
+        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        exit;
+    }
+
     $_POST['username'] = trim($_POST['username'] ?? '');
     if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
         echo json_encode(['success' => false, 'error' => 'invalid_username']);
@@ -78,9 +84,6 @@
         }
         if ($makeAdmin) {
             User::setAdmin($db, $user_id, true);
-        }
-        if (!$makeAdmin && $_SESSION['is_admin']) {
-            User::setAdmin($db, $user_id, false);
         }
     } catch (PDOException $e) {
         $error = str_contains($e->getMessage(), 'users.email') ? 'email_taken' : 'username_taken';

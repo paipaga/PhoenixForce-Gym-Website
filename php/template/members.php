@@ -19,7 +19,7 @@
 <?php function output_members_grid($users, $isAdmin) { ?>
     <section class="card-grid">
         <?php foreach ($users as $user) { ?>
-            <?php output_member_card($user); ?>
+            <?php output_member_card($user, $isAdmin); ?>
         <?php } ?>
         <?php if ($isAdmin) { ?>
             <a href="register.php" class="info-box add-card">
@@ -32,8 +32,11 @@
     </section>
 <?php } ?>
 
-<?php function output_member_card($user) { ?>
+<?php function output_member_card($user, $isAdmin = false) { ?>
     <section class="info-box">
+        <?php if ($isAdmin && $user->isAdmin) { ?>
+            <i class="ti ti-crown admin-crown"></i>
+        <?php } ?>
         <a href="profile.php?user_id=<?= urlencode($user->id) ?>">
             <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
         </a>
