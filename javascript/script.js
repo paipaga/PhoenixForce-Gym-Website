@@ -1,4 +1,4 @@
-// Header toggle
+// Hamburguer toggle
 
 document.querySelectorAll('button[data-hamburguer]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -316,6 +316,20 @@ if (createClassForm) {
             });
     });
 }
+
+// Password visibility toggle
+
+document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const input = btn.closest('.password-wrapper').querySelector('input');
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+
+        btn.querySelector('.eye-icon').style.display = isHidden ? 'none' : '';
+        btn.querySelector('.eye-off-icon').style.display = isHidden ? '' : 'none';
+        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+});
 
 // Delete profile (admin only)
 

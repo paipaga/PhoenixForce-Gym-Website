@@ -31,7 +31,7 @@
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 
-    start_html($user->name, 'trainers');
+    start_html($user->name, 'members');
     output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db);
     end_html();
 ?>

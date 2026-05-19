@@ -46,7 +46,13 @@
 
 		<div class="group col2">
 			<label for="password">Password</label>
-			<input type="password" id="password" name="password" placeholder="••••••••" required>
+			<div class="password-wrapper">
+				<input type="password" id="password" name="password" placeholder="••••••••" required>
+				<button type="button" class="toggle-password" aria-label="Show password">
+					<i class="ti ti-eye eye-icon"></i>
+					<i class="ti ti-eye-off eye-off-icon" style="display:none"></i>
+				</button>
+			</div>
 		</div>
 
 		<?php if($isAdmin) { ?>
