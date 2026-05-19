@@ -190,9 +190,6 @@ if (editToggle) {
                     avatarLabel.querySelector('.placeholder').style.display = '';
                     profileErrorEl.style.display = 'none';
 
-                    const titleEl = document.querySelector('[data-profile-field="title"]');
-                    if (titleEl) titleEl.textContent = data.name;
-
                     const bioEl = document.querySelector('[data-profile-field="bio"]');
                     if (bioEl) bioEl.textContent = data.bio;
 
@@ -299,6 +296,22 @@ if (createClassForm) {
     createClassForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const errorEl = this.querySelector('.create-error');
+
+        const scheduleEntries = Array.from(document.querySelectorAll('#schedule-list .schedule-entry'));
+        const seen = new Set();
+        for (const entry of scheduleEntries) {
+            const weekday = entry.querySelector('select').value;
+            const time = entry.querySelector('input[type="time"]').value;
+            
+            const key = `${weekday}|${time}`;
+            if (seen.has(key)) {
+                errorEl.textContent = 'Two schedule slots cannot have the same day and time.';
+                errorEl.style.display = '';
+                return;
+            }
+            seen.add(key);
+        }
+
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {

@@ -6,7 +6,7 @@
         
         <section class="profile">
             <header>
-                <h1 <?= !$isOwner ? 'data-profile-field="title"' : '' ?>><?= $isOwner ? 'My Profile' : htmlspecialchars($user->name) ?></h1>
+                <h1><?= $isOwner ? 'My Profile' : 'Profile' ?></h1>
                 <?php if ($isOwner || $isAdmin) { ?>
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
@@ -187,7 +187,7 @@
                             <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
                             <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
                             <footer>
-                                <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
+                                <a href="class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Details</a>
                             </footer>
                         </div>
                     </article>

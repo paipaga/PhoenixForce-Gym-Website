@@ -1,5 +1,4 @@
 <?php
-    session_start();
     require_once('../../database/connection.php');
     require_once('../../database/queries/user.class.php');
     require_once('../../database/queries/trainer.class.php');

@@ -102,7 +102,7 @@
 
             <footer>
                 <span class="spots"><?= ($class->getSchedules($db)[0]->instances[0] ?? null)?->spotsLeft ?? '' ?></span>
-                <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
+                <a href="class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Details</a>
             </footer>
         </div>
     </article>

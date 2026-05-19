@@ -12,27 +12,35 @@
             <?php } ?>
         </header>
 
-        <section class="card-grid">
-            <?php foreach ($users as $user) { ?>
-                <section class="info-box">
-                    <a href="profile.php?user_id=<?= $user->id ?>">
-                        <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
-                    </a>
-                    <h2><?= htmlspecialchars($user->name) ?></h2>
-                    <?php if ($user instanceof Trainer) { ?>
-                        <p class="role">Trainer</p>
-                        <p class="description"><?= htmlspecialchars($user->bio) ?></p>
-                    <?php } ?>
-                </section>
-            <?php } ?>
-            <?php if ($isAdmin) { ?>
-                <a href="register.php" class="info-box add-card">
-                    <div class="add-circle">
-                        <i class="ti ti-plus"></i>
-                    </div>
-                    <h2>Add Member</h2>
-                </a>
-            <?php } ?>
-        </section>
+        <?php output_members_grid($users, $isAdmin); ?>
     </main>
+<?php } ?>
+
+<?php function output_members_grid($users, $isAdmin) { ?>
+    <section class="card-grid">
+        <?php foreach ($users as $user) { ?>
+            <?php output_member_card($user); ?>
+        <?php } ?>
+        <?php if ($isAdmin) { ?>
+            <a href="register.php" class="info-box add-card">
+                <div class="add-circle">
+                    <i class="ti ti-plus"></i>
+                </div>
+                <h2>Add Member</h2>
+            </a>
+        <?php } ?>
+    </section>
+<?php } ?>
+
+<?php function output_member_card($user) { ?>
+    <section class="info-box">
+        <a href="profile.php?user_id=<?= urlencode($user->id) ?>">
+            <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
+        </a>
+        <h2><?= htmlspecialchars($user->name) ?></h2>
+        <?php if ($user instanceof Trainer) { ?>
+            <p class="role">Trainer</p>
+            <p class="description"><?= htmlspecialchars($user->bio) ?></p>
+        <?php } ?>
+    </section>
 <?php } ?>

@@ -13,13 +13,13 @@
     $trainers = Trainer::getAll($db);
     $classes = ClassModel::getAll($db, [
         'category' => $_GET['category'] ?? 'all',
-        'trainer'  => $_GET['trainer']  ?? 'all',
-        'day'      => $_GET['day']      ?? 'all',
-        'time'     => $_GET['time']     ?? 'all',
+        'trainer' => $_GET['trainer'] ?? 'all',
+        'day' => $_GET['day'] ?? 'all',
+        'time' => $_GET['time'] ?? 'all',
     ]);
 
     $isAdmin = $_SESSION['is_admin'] ?? 0;
-    $filterTrainer  = $_GET['trainer']  ?? 'all';
+    $filterTrainer = $_GET['trainer'] ?? 'all';
     $filterCategory = $_GET['category'] ?? 'all';
 
     start_html('Classes', 'classes');

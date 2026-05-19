@@ -14,13 +14,16 @@
     }
 
     $classId = $_POST['class_id'] ?? '';
-    $name = trim($_POST['name'] ?? '');
     $trainerId = $_POST['trainer_id'] ?? '';
+    $difficulty = $_POST['difficulty'] ?? '';
+    
     $capacity = (int) ($_POST['capacity'] ?? 0);
     $duration = (int) ($_POST['duration'] ?? 0);
-    $difficulty = $_POST['difficulty'] ?? '';
+    
+    $name = trim($_POST['name'] ?? '');
     $summary = trim($_POST['summary'] ?? '');
     $description = trim($_POST['description'] ?? '');
+
     $schedules = $_POST['schedules'] ?? [];
     $categories = $_POST['categories'] ?? [];
 
