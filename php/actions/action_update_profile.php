@@ -1,5 +1,4 @@
 <?php
-    session_start();
     require_once('../../database/connection.php');
     require_once('../../database/queries/user.class.php');
     require_once('../../database/queries/trainer.class.php');
@@ -13,6 +12,12 @@
     $user_id = $_POST['user_id'];
 
     if (!$_SESSION['is_admin'] && $_SESSION['user_id'] !== $user_id) {
+        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        exit;
+    }
+
+    $targetUser = User::getById($db, $user_id);
+    if ($targetUser && $targetUser->isAdmin && $_SESSION['user_id'] !== $user_id) {
         echo json_encode(['success' => false, 'error' => 'unauthorized']);
         exit;
     }
@@ -80,9 +85,6 @@
         if ($makeAdmin) {
             User::setAdmin($db, $user_id, true);
         }
-        if (!$makeAdmin && $_SESSION['is_admin']) {
-            User::setAdmin($db, $user_id, false);
-        }
     } catch (PDOException $e) {
         $error = str_contains($e->getMessage(), 'users.email') ? 'email_taken' : 'username_taken';
         echo json_encode(['success' => false, 'error' => $error]);
@@ -102,14 +104,6 @@
         Trainer::updateSpecializations($db, $user_id, $_POST['specializations'] ?? []);
     }
 
-    echo json_encode([
-        'success'         => true,
-        'name'            => $_POST['name'],
-        'username'        => $_POST['username'],
-        'email'           => $_POST['email'],
-        'phone'           => $_POST['phone'],
-        'bio'             => $_POST['bio'] ?? '',
-        'specializations' => $_POST['specializations'] ?? [],
-    ]);
+    echo json_encode(['success' => true]);
     exit;
 ?>

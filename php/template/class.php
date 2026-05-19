@@ -41,7 +41,7 @@
         <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
         <?php if ($isAdmin) { ?>
             <div class="class-header-actions">
-                <a href="create_class.php?class_id=<?= $class->id ?>" class="btn secondary">Edit Class</a>
+                <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Edit Class</a>
                 <form method="post" action="../actions/action_delete_class.php" id="delete-form">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>">
                     <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
@@ -76,7 +76,7 @@
 
     <div class="trainer">
         <section class="trainer-card info-box">
-            <a href="profile.php?user_id=<?= $class->getTrainer($db)->id ?>">
+            <a href="profile.php?user_id=<?= urlencode($class->getTrainer($db)->id) ?>">
                 <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= htmlspecialchars($class->getTrainer($db)->name) ?>">
             </a>
             <h2><?= htmlspecialchars($class->getTrainer($db)->name) ?></h2>

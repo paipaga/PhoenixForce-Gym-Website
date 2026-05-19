@@ -10,12 +10,13 @@
     $db = getDatabaseConnection();
 
     if (!isset($_SESSION['user_id']) || !($_SESSION['is_admin'] ?? false)) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 
     $trainers = Trainer::getAll($db);
     $allCategories = Category::getAll($db);
+
     $class = null;
     $schedules = [];
     $classCategories = [];
@@ -23,16 +24,19 @@
 
     if (isset($_GET['class_id'])) {
         $class = ClassModel::getById($db, $_GET['class_id']);
+
         if (!$class) {
-            header('Location: classes.php');
+            header('Location: main.php');
             exit;
         }
+
         $schedules = ClassSchedule::getRawByClass($db, $class->id);
         $classCategories = array_map(fn($c) => $c->name, Category::getByClass($db, $class->id));
     } else {
         if (isset($_GET['trainer']) && $_GET['trainer'] !== 'all') {
             $defaultTrainerId = $_GET['trainer'];
         }
+
         if (isset($_GET['category']) && $_GET['category'] !== 'all') {
             $classCategories = [$_GET['category']];
         }

@@ -4,13 +4,18 @@
     require_once('../template/common.php');
     require_once('../template/class.php');
 
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: login.php');
+        exit;
+    }
+
     $db = getDatabaseConnection();
     ClassInstance::generateForAll($db);
 
     $class = ClassModel::getById($db, $_GET['class_id'] ?? '');
 
     if (!$class) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 

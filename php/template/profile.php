@@ -6,29 +6,29 @@
         
         <section class="profile">
             <header>
-                <h1 <?= !$isOwner ? 'data-profile-field="title"' : '' ?>><?= $isOwner ? 'My Profile' : htmlspecialchars($user->name) ?></h1>
-                <?php if ($isOwner || $isAdmin) { ?>
+                <h1><?= $isOwner ? 'My Profile' : 'Profile' ?></h1>
+                <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
-                <?php if (!$isOwner && $isAdmin) {?>
+                <?php if (!$isOwner && $isAdmin && !$user->isAdmin) {?>
                     <form method="post" action="../actions/action_delete_user.php" id="delete-form">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
                         <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
                     </form>
                 <?php } ?>
             </header>
-            <?php output_profile_info($user, $db); ?>
+            <?php output_profile_info($user, $db, $isAdmin); ?>
 
-            <?php if ($isOwner || $isAdmin) { ?>
-                <?php output_profile_edit($user, $categories, $db, $isAdmin); ?>
+            <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
+                <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
-                <?php output_trainer_classes($classes); ?>
+                <?php output_trainer_classes($classes, $user->id, $isAdmin); ?>
             <?php } ?>
         </section>
 
-        <?php if (!$isOwner && $isAdmin) { ?>
+        <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
             <div id="delete-popUp" class="popUp-overlay">
                 <div class="popUp">
                     <h2>Delete Account</h2>
@@ -43,8 +43,11 @@
     </main>
 <?php } ?>
 
-<?php function output_profile_info($user, $db) { ?>
+<?php function output_profile_info($user, $db, $isAdmin = false) { ?>
     <div class="info-box">
+        <?php if ($isAdmin && $user->isAdmin) { ?>
+            <i class="ti ti-crown admin-crown"></i>
+        <?php } ?>
         <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
         <div class="info">
             <h2 data-profile-field="name"><?= htmlspecialchars($user->name) ?></h2>
@@ -72,7 +75,7 @@
     </div>
 <?php } ?>
 
-<?php function output_profile_edit($user, $categories, $db, $isAdmin) { ?>
+<?php function output_profile_edit($user, $categories, $db, $isAdmin, $isOwner) { ?>
     <div class="edit" style="display: none;">
         <form class="col2" action="../actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
@@ -128,7 +131,7 @@
 		        </div>
 		    <?php } ?>
 
-            <?php if($isAdmin) { ?>
+            <?php if($isAdmin && !$isOwner) { ?>
 		        <div class="group col2">
 			        <label class= "checkbox-label" for="isAdmin">
 				        Admin<input type="checkbox" id="isAdmin" name="isAdmin" <?= $user->isAdmin ? 'checked' : '' ?>>
@@ -170,10 +173,10 @@
     </div>
 <?php } ?>
 
-<?php function output_trainer_classes($classes) { ?>
+<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false) { ?>
     <div class="classes">
         <h1>Classes</h1>
-        <?php if (empty($classes)) { ?>
+        <?php if (empty($classes) && !$canCreate) { ?>
             <p>This trainer has no classes yet.</p>
         <?php } else { ?>
             <section class="card-grid">
@@ -187,10 +190,18 @@
                             <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
                             <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
                             <footer>
-                                <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
+                                <a href="class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Details</a>
                             </footer>
                         </div>
                     </article>
+                <?php } ?>
+                <?php if ($canCreate) { ?>
+                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="info-box add-card">
+                        <div class="add-circle">
+                            <i class="ti ti-plus"></i>
+                        </div>
+                        <h2>Add Class</h2>
+                    </a>
                 <?php } ?>
             </section>
         <?php } ?>

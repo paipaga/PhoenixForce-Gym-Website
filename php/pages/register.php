@@ -4,7 +4,7 @@
     require_once('../template/register.php');
 
     if (isset($_SESSION['user_id']) && !$_SESSION['is_admin']) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 

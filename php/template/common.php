@@ -58,7 +58,7 @@
 
 		<?php if ($loggedIn) { ?>
 			<div class="user-card" data-user-id="<?= $_SESSION['user_id'] ?>">
-				<a href="profile.php?user_id=<?= $_SESSION['user_id'] ?>" class="link">
+				<a href="profile.php?user_id=<?= urlencode($_SESSION['user_id']) ?>" class="link">
 					<img src="<?= getAvatar($_SESSION['user_id']) ?>"
 						alt="My Profile">
 				</a>
