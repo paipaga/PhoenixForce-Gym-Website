@@ -4,18 +4,18 @@
     require_once('../../database/queries/class.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../members.php');
+        header('Location: ../pages/members.php');
         exit;
     }
 
     if (!isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
-        header('Location: ../login.php');
+        header('Location: ../pages/login.php');
         exit;
     }
 
     $targetId = $_POST['user_id'] ?? '';
     if (!$targetId || $targetId === $_SESSION['user_id']) {
-        header('Location: ../members.php');
+        header('Location: ../pages/members.php');
         exit;
     }
 
@@ -39,10 +39,10 @@
             if (file_exists($classImg)) unlink($classImg);
         }
     } catch (PDOException $e) {
-        header('Location: ../profile.php?user_id=' . urlencode($targetId));
+        header('Location: ../pages/profile.php?user_id=' . urlencode($targetId));
         exit;
     }
 
-    header('Location: ../members.php');
+    header('Location: ../pages/members.php');
     exit;
 ?>

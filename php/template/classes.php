@@ -73,7 +73,7 @@
             ]);
             $createUrl = 'create_class.php' . ($filterParams ? '?' . http_build_query($filterParams) : '');
         ?>
-                <a href="<?= $createUrl ?>" class="info-box add-card">
+                <a href="<?= htmlspecialchars($createUrl) ?>" class="info-box add-card">
                     <div class="add-circle">
                         <i class="ti ti-plus"></i>
                     </div>

@@ -99,7 +99,7 @@ if (registerForm) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = data.redirect ?? 'classes.php';
+                    window.location.href = 'classes.php';
                 } else {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
@@ -107,7 +107,9 @@ if (registerForm) {
                         invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
                         invalid_email: 'Please enter a valid email address.',
                         invalid_birthday: 'Please enter a valid date of birth.',
-                        already_exists: 'That username or email is already taken.',
+                        invalid_phone: 'Please enter a valid phone number.',
+                        username_taken: 'That username is already taken.',
+                        email_taken: 'That email is already in use by another account.',
                     };
                     errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
                     errorEl.style.display = '';
@@ -209,12 +211,18 @@ if (editToggle) {
                     profileEdit.closest('.profile').classList.remove('editing');
                     editToggle.textContent = 'Edit Profile';
                 } else {
+                    if (data.error === 'unauthorized') {
+                        window.location.href = '.php';
+                        return;
+                    }
+                    
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
                         invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
                         invalid_email: 'Please enter a valid email address.',
                         invalid_birthday: 'Please enter a valid date of birth.',
+                        invalid_phone: 'Please enter a valid phone number.',
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
@@ -348,7 +356,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                 if (!data) return;
                 if (!data.success) {
                     if (data.error === 'Not logged in') {
-                        document.location.assign('../pages/login.php');
+                        window.location.href = 'login.php';
                     } else {
                         const warning = document.createElement('p');
                         warning.className = 'enroll-warning';
@@ -389,6 +397,6 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     }
                 }
             })
-            .catch(() => { document.location.assign('../pages/classes.php'); });
+            .catch(() => { window.location.href = 'classes.php'; });
     });
 });

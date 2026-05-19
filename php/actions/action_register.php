@@ -32,7 +32,11 @@
     }
     $_POST['email'] = $email;
 
-    $_POST['phone'] = preg_replace("/[^\d\s\+\-\(\)]/", '', trim($_POST['phone'] ?? ''));
+    $_POST['phone'] = trim($_POST['phone'] ?? '');
+    if ($_POST['phone'] !== '' && !preg_match("/^[\d\s\+\-\(\)]+$/", $_POST['phone'])) {
+        echo json_encode(['success' => false, 'error' => 'invalid_phone']);
+        exit;
+    }
 
     $birthday = $_POST['birthday'] ?? '';
     $parsedDate = DateTime::createFromFormat('Y-m-d', $birthday);
@@ -72,7 +76,8 @@
         }
         exit;
     } catch (PDOException $e) {
-        echo json_encode(['success' => false, 'error' => 'already_exists']);
+        $error = str_contains($e->getMessage(), 'users.email') ? 'email_taken' : 'username_taken';
+        echo json_encode(['success' => false, 'error' => $error]);
         exit;
     }
 ?>

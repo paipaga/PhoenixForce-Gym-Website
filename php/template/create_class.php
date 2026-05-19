@@ -115,7 +115,7 @@
                                 <?php } ?>
                             </select>
                             <input type="time" name="schedules[<?= $i ?>][start_time]"
-                                   value="<?= substr($slot['start_time'] ?? '09:00', 0, 5) ?>" required>
+                                   value="<?= htmlspecialchars(substr($slot['start_time'] ?? '09:00', 0, 5)) ?>" required>
                             <button type="button" class="btn secondary remove-schedule"
                                 <?= count($slots) === 1 ? 'disabled' : '' ?>>✕</button>
                         </div>
