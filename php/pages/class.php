@@ -1,8 +1,8 @@
 <?php
-    require_once('../database/connection.php');
-    require_once('../database/queries/class.class.php');
-    require_once('template/common.php');
-    require_once('template/class.php');
+    require_once('../../database/connection.php');
+    require_once('../../database/queries/class.class.php');
+    require_once('../template/common.php');
+    require_once('../template/class.php');
 
     $db = getDatabaseConnection();
     ClassInstance::generateForAll($db);

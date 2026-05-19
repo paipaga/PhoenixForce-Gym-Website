@@ -1,11 +1,11 @@
 <?php
-    require_once('../database/connection.php');
-    require_once('../database/queries/class.class.php');
-    require_once('../database/queries/trainer.class.php');
-    require_once('../database/queries/schedule.class.php');
-    require_once('../database/queries/category.class.php');
-    require_once('template/common.php');
-    require_once('template/create_class.php');
+    require_once('../../database/connection.php');
+    require_once('../../database/queries/class.class.php');
+    require_once('../../database/queries/trainer.class.php');
+    require_once('../../database/queries/schedule.class.php');
+    require_once('../../database/queries/category.class.php');
+    require_once('../template/common.php');
+    require_once('../template/create_class.php');
 
     $db = getDatabaseConnection();
 

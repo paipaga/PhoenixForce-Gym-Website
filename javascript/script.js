@@ -1,4 +1,4 @@
-// Header toggle
+// Hamburguer toggle
 
 document.querySelectorAll('button[data-hamburguer]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -99,12 +99,17 @@ if (registerForm) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = data.redirect ?? 'classes.php';
+                    window.location.href = 'classes.php';
                 } else {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
-                        already_exists: 'That username or email is already taken.',
+                        invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
+                        invalid_email: 'Please enter a valid email address.',
+                        invalid_birthday: 'Please enter a valid date of birth.',
+                        invalid_phone: 'Please enter a valid phone number.',
+                        username_taken: 'That username is already taken.',
+                        email_taken: 'That email is already in use by another account.',
                     };
                     errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
                     errorEl.style.display = '';
@@ -192,17 +197,32 @@ if (editToggle) {
                     if (bioEl) bioEl.textContent = data.bio;
 
                     const specEl = document.querySelector('[data-profile-field="specializations"]');
-                    if (specEl) specEl.innerHTML = (data.specializations ?? [])
-                        .map(s => `<p class="badge intermediate">${s[0].toUpperCase() + s.slice(1)}</p>`)
-                        .join('');
+                    if (specEl) {
+                        specEl.innerHTML = '';
+                        (data.specializations ?? []).forEach(s => {
+                            const p = document.createElement('p');
+                            p.className = 'badge intermediate';
+                            p.textContent = s[0].toUpperCase() + s.slice(1);
+                            specEl.appendChild(p);
+                        });
+                    }
 
                     profileEdit.style.display = 'none';
                     profileEdit.closest('.profile').classList.remove('editing');
                     editToggle.textContent = 'Edit Profile';
                 } else {
+                    if (data.error === 'unauthorized') {
+                        window.location.href = '.php';
+                        return;
+                    }
+                    
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
+                        invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
+                        invalid_email: 'Please enter a valid email address.',
+                        invalid_birthday: 'Please enter a valid date of birth.',
+                        invalid_phone: 'Please enter a valid phone number.',
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
@@ -297,6 +317,20 @@ if (createClassForm) {
     });
 }
 
+// Password visibility toggle
+
+document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const input = btn.closest('.password-wrapper').querySelector('input');
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+
+        btn.querySelector('.eye-icon').style.display = isHidden ? 'none' : '';
+        btn.querySelector('.eye-off-icon').style.display = isHidden ? '' : 'none';
+        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+});
+
 // Delete profile (admin only)
 
 const deleteToggle = document.querySelector('#delete-toggle');
@@ -336,7 +370,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                 if (!data) return;
                 if (!data.success) {
                     if (data.error === 'Not logged in') {
-                        document.location.assign('../pages/login.php');
+                        window.location.href = 'login.php';
                     } else {
                         const warning = document.createElement('p');
                         warning.className = 'enroll-warning';
@@ -377,6 +411,6 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     }
                 }
             })
-            .catch(() => { document.location.assign('../pages/classes.php'); });
+            .catch(() => { window.location.href = 'classes.php'; });
     });
 });

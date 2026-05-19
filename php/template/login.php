@@ -10,7 +10,7 @@
 <?php } ?>
 
 <?php function output_login_form() { ?>
-    <form class="login col2" action="actions/action_login.php" method="post">
+    <form class="login col2" action="../actions/action_login.php" method="post">
         <div class="group col2">
             <label for="username">Username</label>
             <input type="text" id="username" name="username" placeholder="anacastro" required>
@@ -18,7 +18,13 @@
 
         <div class="group col2">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="••••••••" required>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                <button type="button" class="toggle-password" aria-label="Show password">
+                    <i class="ti ti-eye eye-icon"></i>
+                    <i class="ti ti-eye-off eye-off-icon" style="display:none"></i>
+                </button>
+            </div>
         </div>
 
         <p class="error col2" style="display: none;"></p>

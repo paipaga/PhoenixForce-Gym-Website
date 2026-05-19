@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_members($users, $isAdmin) { ?>
     <main>
@@ -16,12 +16,12 @@
             <?php foreach ($users as $user) { ?>
                 <section class="info-box">
                     <a href="profile.php?user_id=<?= $user->id ?>">
-                        <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
+                        <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
                     </a>
-                    <h2><?= $user->name ?></h2>
+                    <h2><?= htmlspecialchars($user->name) ?></h2>
                     <?php if ($user instanceof Trainer) { ?>
                         <p class="role">Trainer</p>
-                        <p class="description"><?= $user->bio ?></p>
+                        <p class="description"><?= htmlspecialchars($user->bio) ?></p>
                     <?php } ?>
                 </section>
             <?php } ?>

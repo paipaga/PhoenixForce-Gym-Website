@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_classes($categories, $trainers, $classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
     <main>
@@ -23,9 +23,9 @@
             <select id="category" name="category" onchange="this.form.submit()">
                 <option value="all">Any Category</option>
                 <?php foreach ($categories as $category) { ?>
-                    <option value="<?= $category->name ?>"
+                    <option value="<?= htmlspecialchars($category->name) ?>"
                         <?= ($_GET['category'] ?? 'all') === $category->name ? 'selected' : '' ?>>
-                        <?= ucfirst($category->name) ?>
+                        <?= htmlspecialchars(ucfirst($category->name)) ?>
                     </option>
                 <?php } ?>
             </select>
@@ -33,9 +33,9 @@
             <select id="trainer" name="trainer" onchange="this.form.submit()">
                 <option value="all">Any Trainer</option>
                 <?php foreach ($trainers as $trainer) { ?>
-                    <option value="<?= $trainer->id ?>"
+                    <option value="<?= htmlspecialchars($trainer->id) ?>"
                         <?= ($_GET['trainer'] ?? 'all') === $trainer->id ? 'selected' : '' ?>>
-                        <?= $trainer->name ?>
+                        <?= htmlspecialchars($trainer->name) ?>
                     </option>
                 <?php } ?>
             </select>
@@ -73,7 +73,7 @@
             ]);
             $createUrl = 'create_class.php' . ($filterParams ? '?' . http_build_query($filterParams) : '');
         ?>
-                <a href="<?= $createUrl ?>" class="info-box add-card">
+                <a href="<?= htmlspecialchars($createUrl) ?>" class="info-box add-card">
                     <div class="add-circle">
                         <i class="ti ti-plus"></i>
                     </div>
@@ -86,19 +86,19 @@
 <?php function output_class_card($class, $db) { ?>
     <article class="class-card">
         <div class="thumbnail">
-            <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
-            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
+            <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
+            <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
         </div>
 
         <div class="body">
-            <h2 class="title"><?= $class->name ?></h2>
+            <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
 
             <ul class="info">
                 <li><?= $class->duration ?></li>
-                <li><?= $class->getTrainer($db)->name ?></li>
+                <li><?= htmlspecialchars($class->getTrainer($db)->name) ?></li>
             </ul>
 
-            <p class="description"><?= $class->descriptionShort ?></p>
+            <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
 
             <footer>
                 <span class="spots"><?= ($class->getSchedules($db)[0]->instances[0] ?? null)?->spotsLeft ?? '' ?></span>

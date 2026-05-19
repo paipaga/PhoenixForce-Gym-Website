@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_class($class, $userId, $isAdmin, $db) { ?>
     <main>
@@ -37,12 +37,12 @@
 
 <?php function output_class_header($class, $isAdmin) { ?>
     <header>
-        <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
-        <h2 class="title"><?= $class->name ?></h2>
+        <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
+        <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
         <?php if ($isAdmin) { ?>
             <div class="class-header-actions">
                 <a href="create_class.php?class_id=<?= $class->id ?>" class="btn secondary">Edit Class</a>
-                <form method="post" action="actions/action_delete_class.php" id="delete-form">
+                <form method="post" action="../actions/action_delete_class.php" id="delete-form">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>">
                     <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
                 </form>
@@ -65,7 +65,7 @@
 
         <div class="info-box difficulty">
             <h2>Difficulty</h2>
-            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
+            <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
         </div>
 
         <a href="#" class="btn secondary">Enroll now</a>
@@ -77,10 +77,10 @@
     <div class="trainer">
         <section class="trainer-card info-box">
             <a href="profile.php?user_id=<?= $class->getTrainer($db)->id ?>">
-                <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= $class->getTrainer($db)->name ?>">
+                <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= htmlspecialchars($class->getTrainer($db)->name) ?>">
             </a>
-            <h2><?= $class->getTrainer($db)->name ?></h2>
-            <p class="description"><?= $class->getTrainer($db)->bio ?></p>
+            <h2><?= htmlspecialchars($class->getTrainer($db)->name) ?></h2>
+            <p class="description"><?= htmlspecialchars($class->getTrainer($db)->bio) ?></p>
         </section>
     </div>
 <?php } ?>
@@ -108,18 +108,18 @@
                 <section class="lesson">
                     <div>
                         <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                        <span class="time"><?= $schedule->startTime ?></span>
+                        <span class="time"><?= htmlspecialchars($schedule->startTime) ?></span>
                     </div>
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
                         <?php if ($isEnrolled) { ?>
-                            <form action="actions/action_unenroll.php" method="post"
+                            <form action="../actions/action_unenroll.php" method="post"
                                 class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Unenroll</button>
                             </form>
                         <?php } elseif ($slot->spotsLeft > 0) { ?>
-                            <form action="actions/action_enroll.php" method="post"
+                            <form action="../actions/action_enroll.php" method="post"
                                 class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Enroll</button>
@@ -136,6 +136,6 @@
 
 <?php function output_class_about($class) { ?>
     <div class="about">
-        <p><?= $class->descriptionLong ?></p>
+        <p><?= htmlspecialchars($class->descriptionLong) ?></p>
     </div>
 <?php } ?>

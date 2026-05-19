@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db) { ?>
     <main>
@@ -6,12 +6,12 @@
         
         <section class="profile">
             <header>
-                <h1 <?= !$isOwner ? 'data-profile-field="title"' : '' ?>><?= $isOwner ? 'My Profile' : $user->name ?></h1>
+                <h1 <?= !$isOwner ? 'data-profile-field="title"' : '' ?>><?= $isOwner ? 'My Profile' : htmlspecialchars($user->name) ?></h1>
                 <?php if ($isOwner || $isAdmin) { ?>
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
                 <?php if (!$isOwner && $isAdmin) {?>
-                    <form method="post" action="actions/action_delete_user.php" id="delete-form">
+                    <form method="post" action="../actions/action_delete_user.php" id="delete-form">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
                         <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
                     </form>
@@ -45,27 +45,27 @@
 
 <?php function output_profile_info($user, $db) { ?>
     <div class="info-box">
-        <img src="<?= getAvatar($user->id) ?>" alt="<?= $user->name ?>">
+        <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
         <div class="info">
-            <h2 data-profile-field="name"><?= $user->name ?></h2>
+            <h2 data-profile-field="name"><?= htmlspecialchars($user->name) ?></h2>
 
             <div class="section">
-                <p><i class="ti ti-hash"></i> <span data-profile-field="username"><?= $user->username ?></span></p>
-                <p><i class="ti ti-mail"></i> <span data-profile-field="email"><?= $user->email ?></span></p>
-                <p><i class="ti ti-phone"></i> <span data-profile-field="phone"><?= $user->phone ?></span></p>
+                <p><i class="ti ti-hash"></i> <span data-profile-field="username"><?= htmlspecialchars($user->username) ?></span></p>
+                <p><i class="ti ti-mail"></i> <span data-profile-field="email"><?= htmlspecialchars($user->email) ?></span></p>
+                <p><i class="ti ti-phone"></i> <span data-profile-field="phone"><?= htmlspecialchars($user->phone) ?></span></p>
             </div>
 
             <?php if ($user instanceof Trainer) { ?>
                 <div class="section">
                     <div class="specializations" data-profile-field="specializations">
                         <?php foreach ($user->getSpecializations($db) as $spec) { ?>
-                            <p class="badge intermediate"><?= ucfirst($spec->name) ?></p>
+                            <p class="badge intermediate"><?= htmlspecialchars(ucfirst($spec->name)) ?></p>
                         <?php } ?>
                     </div>
                 </div>
 
                 <div class="section bio">
-                    <p data-profile-field="bio"><?= $user->bio ?></p>
+                    <p data-profile-field="bio"><?= htmlspecialchars($user->bio) ?></p>
                 </div>
             <?php } ?>
         </div>
@@ -74,7 +74,7 @@
 
 <?php function output_profile_edit($user, $categories, $db, $isAdmin) { ?>
     <div class="edit" style="display: none;">
-        <form class="col2" action="actions/action_update_profile.php"
+        <form class="col2" action="../actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
 
             <div class="avatar group col2">
@@ -86,32 +86,38 @@
 
             <div class="group">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" value="<?= $user->username ?>" required>
+                <input type="text" id="username" name="username" value="<?= htmlspecialchars($user->username) ?>" required>
             </div>
 
             <div class="group">
                 <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" value="<?= $user->name ?>" required>
+                <input type="text" id="name" name="name" value="<?= htmlspecialchars($user->name) ?>" required>
             </div>
 
             <div class="group">
                 <label for="birthday">Date of Birth</label>
-                <input type="date" id="birthday" name="birthday" value="<?= $user->birthday ?>">
+                <input type="date" id="birthday" name="birthday" value="<?= htmlspecialchars($user->birthday) ?>">
             </div>
 
             <div class="group">
                 <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" value="<?= $user->phone ?>">
+                <input type="tel" id="phone" name="phone" value="<?= htmlspecialchars($user->phone) ?>">
             </div>
 
             <div class="group col2">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?= $user->email ?>">
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($user->email) ?>">
             </div>
 
             <div class="group col2">
                 <label for="password">New Password <span>(leave blank to keep current)</span></label>
-                <input type="password" id="password" name="password" placeholder="••••••••">
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                    <button type="button" class="toggle-password" aria-label="Show password">
+                        <i class="ti ti-eye eye-icon"></i>
+                        <i class="ti ti-eye-off eye-off-icon" style="display:none"></i>
+                    </button>
+                </div>
             </div>
 
             <?php if($isAdmin) { ?>
@@ -137,7 +143,7 @@
             <div id="trainer-fields" <?= !$isTrainer ? 'style="display:none"' : '' ?>>
                 <div class="group col2">
                     <label for="bio">Bio</label>
-                    <textarea id="bio" name="bio"><?= $isTrainer ? $user->bio : '' ?></textarea>
+                    <textarea id="bio" name="bio"><?= $isTrainer ? htmlspecialchars($user->bio) : '' ?></textarea>
                 </div>
 
                 <div class="group col2">
@@ -146,10 +152,10 @@
                         <?php foreach ($categories as $category) { ?>
                             <label class="checkbox-label">
                                 <input type="checkbox" name="specializations[]"
-                                    value="<?= $category->name ?>"
+                                    value="<?= htmlspecialchars($category->name) ?>"
                                     <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>
                                 >
-                                <?= ucfirst($category->name) ?>
+                                <?= htmlspecialchars(ucfirst($category->name)) ?>
                             </label>
                         <?php } ?>
                     </div>
@@ -174,12 +180,12 @@
                 <?php foreach ($classes as $class) { ?>
                     <article class="class-card">
                         <div class="thumbnail">
-                            <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
-                            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
+                            <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
+                            <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
                         </div>
                         <div class="body">
-                            <h2 class="title"><?= $class->name ?></h2>
-                            <p class="description"><?= $class->descriptionShort ?></p>
+                            <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
+                            <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
                             <footer>
                                 <a href="class.php?class_id=<?= $class->id ?>" class="btn secondary">Details</a>
                             </footer>

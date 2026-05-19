@@ -1,6 +1,6 @@
 <?php
 
-require_once(__DIR__ . '/../../pages/helper/uuid.php');
+require_once(__DIR__ . '/../../php/utils/uuid.php');
 
 class User {
     public string $id;

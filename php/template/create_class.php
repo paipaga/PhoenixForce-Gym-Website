@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_create_class($trainers, $allCategories = [], $class = null, $schedules = [], $classCategories = [], $defaultTrainerId = '') {
     $isEdit = $class !== null;
@@ -8,7 +8,7 @@
     <main>
         <a href="<?= $isEdit ? 'class.php?class_id=' . $class->id : 'classes.php' ?>" class="return-btn">&larr;</a>
 
-        <form class="create-class-form" action="actions/action_create_class.php"
+        <form class="create-class-form" action="../actions/action_create_class.php"
               method="post" enctype="multipart/form-data">
 
             <?php if ($isEdit) { ?>
@@ -31,7 +31,7 @@
                 <div class="group">
                     <label for="name">Class Name</label>
                     <input type="text" id="name" name="name"
-                           value="<?= $isEdit ? $class->name : '' ?>"
+                           value="<?= $isEdit ? htmlspecialchars($class->name) : '' ?>"
                            placeholder="Class Name" required>
                 </div>
 
@@ -42,7 +42,7 @@
                         <?php foreach ($trainers as $trainer) { ?>
                             <option value="<?= $trainer->id ?>"
                                 <?= ($isEdit ? $trainer->id === $class->trainer_id : $trainer->id === $defaultTrainerId) ? 'selected' : '' ?>>
-                                <?= $trainer->name ?>
+                                <?= htmlspecialchars($trainer->name) ?>
                             </option>
                         <?php } ?>
                     </select>
@@ -65,9 +65,9 @@
                     <?php foreach ($allCategories as $category) { ?>
                         <label class="checkbox-label">
                             <input type="checkbox" name="categories[]"
-                                   value="<?= $category->name ?>"
+                                   value="<?= htmlspecialchars($category->name) ?>"
                                    <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
-                            <?= ucfirst($category->name) ?>
+                            <?= htmlspecialchars(ucfirst($category->name)) ?>
                         </label>
                     <?php } ?>
                 </div>
@@ -85,14 +85,14 @@
                 <div class="group">
                     <label for="summary">Short Description</label>
                     <input type="text" id="summary" name="summary"
-                           value="<?= $isEdit ? $class->descriptionShort : '' ?>"
+                           value="<?= $isEdit ? htmlspecialchars($class->descriptionShort) : '' ?>"
                            placeholder="Brief summary shown on cards" required>
                 </div>
 
                 <div class="group">
                     <label for="description">Full Description</label>
                     <textarea id="description" name="description"
-                              placeholder="Full class description..."><?= $isEdit ? $class->descriptionLong : '' ?></textarea>
+                              placeholder="Full class description..."><?= $isEdit ? htmlspecialchars($class->descriptionLong) : '' ?></textarea>
                 </div>
             </div>
 
@@ -115,7 +115,7 @@
                                 <?php } ?>
                             </select>
                             <input type="time" name="schedules[<?= $i ?>][start_time]"
-                                   value="<?= substr($slot['start_time'] ?? '09:00', 0, 5) ?>" required>
+                                   value="<?= htmlspecialchars(substr($slot['start_time'] ?? '09:00', 0, 5)) ?>" required>
                             <button type="button" class="btn secondary remove-schedule"
                                 <?= count($slots) === 1 ? 'disabled' : '' ?>>✕</button>
                         </div>

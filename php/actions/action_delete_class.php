@@ -3,18 +3,18 @@
     require_once('../../database/queries/class.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../classes.php');
+        header('Location: ../pages/classes.php');
         exit;
     }
 
     if (!isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
-        header('Location: ../login.php');
+        header('Location: ../pages/login.php');
         exit;
     }
 
     $classId = $_POST['class_id'] ?? '';
     if (!$classId) {
-        header('Location: ../classes.php');
+        header('Location: ../pages/classes.php');
         exit;
     }
 
@@ -26,10 +26,10 @@
         $classImg = __DIR__ . '/../../database/images/classes/' . $classId . '.jpg';
         if (file_exists($classImg)) unlink($classImg);
     } catch (PDOException $e) {
-        header('Location: ../class.php?class_id=' . urlencode($classId));
+        header('Location: ../pages/class.php?class_id=' . urlencode($classId));
         exit;
     }
 
-    header('Location: ../classes.php');
+    header('Location: ../pages/classes.php');
     exit;
 ?>

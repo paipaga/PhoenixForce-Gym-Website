@@ -13,16 +13,16 @@
         exit;
     }
 
-    $classId = $_POST['class_id']    ?? '';
-    $name = trim($_POST['name']   ?? '');
-    $trainerId = $_POST['trainer_id']  ?? '';
-    $capacity = (int) ($_POST['capacity']  ?? 0);
-    $duration = (int) ($_POST['duration']  ?? 0);
-    $difficulty = $_POST['difficulty']  ?? '';
-    $summary = trim($_POST['summary']     ?? '');
+    $classId = $_POST['class_id'] ?? '';
+    $name = trim($_POST['name'] ?? '');
+    $trainerId = $_POST['trainer_id'] ?? '';
+    $capacity = (int) ($_POST['capacity'] ?? 0);
+    $duration = (int) ($_POST['duration'] ?? 0);
+    $difficulty = $_POST['difficulty'] ?? '';
+    $summary = trim($_POST['summary'] ?? '');
     $description = trim($_POST['description'] ?? '');
-    $schedules = $_POST['schedules']   ?? [];
-    $categories = $_POST['categories']  ?? [];
+    $schedules = $_POST['schedules'] ?? [];
+    $categories = $_POST['categories'] ?? [];
 
     $validDifficulties = ['beginner', 'intermediate', 'advanced'];
     if (!$name || !$trainerId || $capacity <= 0 || $duration <= 0
@@ -42,12 +42,12 @@
         $db = getDatabaseConnection();
 
         $fields = [
-            'name'        => $name,
-            'trainer_id'  => $trainerId,
-            'capacity'    => $capacity,
-            'duration'    => $duration,
-            'difficulty'  => $difficulty,
-            'summary'     => $summary,
+            'name' => $name,
+            'trainer_id' => $trainerId,
+            'capacity' => $capacity,
+            'duration' => $duration,
+            'difficulty' => $difficulty,
+            'summary' => $summary,
             'description' => $description,
         ];
 
@@ -77,7 +77,7 @@
         foreach ($schedules as $slot) {
             $weekday   = $slot['weekday']    ?? '';
             $startTime = $slot['start_time'] ?? '';
-            if (!in_array($weekday, $validDays) || !$startTime) continue;
+            if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
             ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
         }
 

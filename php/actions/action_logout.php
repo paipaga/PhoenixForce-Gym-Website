@@ -2,7 +2,7 @@
     require_once('../../database/connection.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../classes.php');
+        header('Location: ../pages/classes.php');
         exit;
     }
     
