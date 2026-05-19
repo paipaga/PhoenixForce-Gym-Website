@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_members($users, $isAdmin) { ?>
     <main>

@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db) { ?>
     <main>
@@ -11,7 +11,7 @@
                     <button class="btn secondary" id="edit-toggle">Edit Profile</button>
                 <?php } ?>
                 <?php if (!$isOwner && $isAdmin) {?>
-                    <form method="post" action="actions/action_delete_user.php" id="delete-form">
+                    <form method="post" action="../actions/action_delete_user.php" id="delete-form">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
                         <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
                     </form>
@@ -74,7 +74,7 @@
 
 <?php function output_profile_edit($user, $categories, $db, $isAdmin) { ?>
     <div class="edit" style="display: none;">
-        <form class="col2" action="actions/action_update_profile.php"
+        <form class="col2" action="../actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
 
             <div class="avatar group col2">

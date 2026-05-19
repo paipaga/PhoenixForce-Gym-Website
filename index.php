@@ -1,4 +1,4 @@
 <?php
-    header("Location: pages/main.php");
+    header("Location: php/pages/main.php");
     exit;
 ?>

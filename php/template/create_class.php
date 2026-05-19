@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_create_class($trainers, $allCategories = [], $class = null, $schedules = [], $classCategories = [], $defaultTrainerId = '') {
     $isEdit = $class !== null;
@@ -8,7 +8,7 @@
     <main>
         <a href="<?= $isEdit ? 'class.php?class_id=' . $class->id : 'classes.php' ?>" class="return-btn">&larr;</a>
 
-        <form class="create-class-form" action="actions/action_create_class.php"
+        <form class="create-class-form" action="../actions/action_create_class.php"
               method="post" enctype="multipart/form-data">
 
             <?php if ($isEdit) { ?>

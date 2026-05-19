@@ -34,7 +34,7 @@
             <section class="card-grid">
                 <article class="class-card">
                     <div class="thumbnail">
-                        <img src="../database/images/zones/booty.jpg" alt="picture">
+                        <img src="../../database/images/zones/booty.jpg" alt="picture">
                     </div>
                     <div class="body">
                         <h2 class="title">Booty</h2>
@@ -56,7 +56,7 @@
                 </article>
                 <article class="class-card">
                     <div class="thumbnail">
-                        <img src="../database/images/zones/core.jpg" alt="picture">
+                        <img src="../../database/images/zones/core.jpg" alt="picture">
                     </div>
                     <div class="body">
                         <h2 class="title">Core</h2>
@@ -75,7 +75,7 @@
                 </article>
                 <article class="class-card">
                     <div class="thumbnail">
-                        <img src="../database/images/zones/power.jpg" alt="picture">
+                        <img src="../../database/images/zones/power.jpg" alt="picture">
                     </div>
                     <div class="body">
                         <h2 class="title">Power</h2>
@@ -91,7 +91,7 @@
                 </article>
                 <article class="class-card">
                     <div class="thumbnail">
-                        <img src="../database/images/zones/cables.jpg" alt="picture">
+                        <img src="../../database/images/zones/cables.jpg" alt="picture">
                     </div>
                     <div class="body">
                         <h2 class="title">Cables</h2>
@@ -107,7 +107,7 @@
                 </article>
                 <article class="class-card">
                     <div class="thumbnail">
-                        <img src="../database/images/zones/cardio.jpg" alt="picture">
+                        <img src="../../database/images/zones/cardio.jpg" alt="picture">
                     </div>
                     <div class="body">
                         <h2 class="title">Cardio</h2>
@@ -133,10 +133,10 @@
         <h1>Our spaces</h1>
         <p>PHOENIXFORCE give you the tools to success!</p>
         <ul>
-            <li id="cardio"><img src="../database/images/equipment/cardio.jpg" alt="picture"></li>
-            <li id="muscle"><img src="../database/images/equipment/muscle.jpg" alt="picture"></li>
-            <li id="free-weight"><img src="../database/images/equipment/free-weight.jpg" alt="picture"></li>
-            <li id="carpet"><img src="../database/images/equipment/carpet.jpg" alt="picture"></li>
+            <li id="cardio"><img src="../../database/images/equipment/cardio.jpg" alt="picture"></li>
+            <li id="muscle"><img src="../../database/images/equipment/muscle.jpg" alt="picture"></li>
+            <li id="free-weight"><img src="../../database/images/equipment/free-weight.jpg" alt="picture"></li>
+            <li id="carpet"><img src="../../database/images/equipment/carpet.jpg" alt="picture"></li>
         </ul>
     </div>
 <?php } ?>

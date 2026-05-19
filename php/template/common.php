@@ -1,6 +1,6 @@
 <?php 
-    require_once('helper/images.php'); 
-    require_once('../database/queries/user.class.php')
+    require_once('../utils/images.php'); 
+    require_once('../../database/queries/user.class.php')
 ?>
 
 <?php function start_html($head_name, $page = '') { ?>
@@ -17,8 +17,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?= $head_name ?></title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-        <link rel="stylesheet" href="../css/style.css">
-        <script src="../javascript/script.js" defer></script>
+        <link rel="stylesheet" href="../../css/style.css">
+        <script src="../../javascript/script.js" defer></script>
     </head>
 <?php } ?>
 
@@ -49,7 +49,7 @@
 					</a></li>
 				<?php } else {?>
                     <li>
-                        <form action="actions/action_logout.php" method="post">
+                        <form action="../actions/action_logout.php" method="post">
                             <button type="submit" class="logout mobile">Logout</button>
                         </form>
                     </li>
@@ -62,7 +62,7 @@
 					<img src="<?= getAvatar($_SESSION['user_id']) ?>"
 						alt="My Profile">
 				</a>
-				<form action="actions/action_logout.php" method="post">
+				<form action="../actions/action_logout.php" method="post">
                     <button type="submit" class="logout">Logout</button>
                 </form>
 			</div>

@@ -1,4 +1,4 @@
-<?php require_once('helper/images.php'); ?>
+<?php require_once('../utils/images.php'); ?>
 
 <?php function output_class($class, $userId, $isAdmin, $db) { ?>
     <main>
@@ -42,7 +42,7 @@
         <?php if ($isAdmin) { ?>
             <div class="class-header-actions">
                 <a href="create_class.php?class_id=<?= $class->id ?>" class="btn secondary">Edit Class</a>
-                <form method="post" action="actions/action_delete_class.php" id="delete-form">
+                <form method="post" action="../actions/action_delete_class.php" id="delete-form">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>">
                     <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
                 </form>
@@ -113,13 +113,13 @@
                     <div>
                         <span class="badge <?= $badge ?>"><?= $label ?></span>
                         <?php if ($isEnrolled) { ?>
-                            <form action="actions/action_unenroll.php" method="post"
+                            <form action="../actions/action_unenroll.php" method="post"
                                 class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Unenroll</button>
                             </form>
                         <?php } elseif ($slot->spotsLeft > 0) { ?>
-                            <form action="actions/action_enroll.php" method="post"
+                            <form action="../actions/action_enroll.php" method="post"
                                 class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
                                 <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                 <button type="submit" class="btn secondary">Enroll</button>
