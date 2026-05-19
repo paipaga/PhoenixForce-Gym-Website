@@ -104,6 +104,9 @@ if (registerForm) {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
+                        invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
+                        invalid_email: 'Please enter a valid email address.',
+                        invalid_birthday: 'Please enter a valid date of birth.',
                         already_exists: 'That username or email is already taken.',
                     };
                     errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
@@ -192,9 +195,15 @@ if (editToggle) {
                     if (bioEl) bioEl.textContent = data.bio;
 
                     const specEl = document.querySelector('[data-profile-field="specializations"]');
-                    if (specEl) specEl.innerHTML = (data.specializations ?? [])
-                        .map(s => `<p class="badge intermediate">${s[0].toUpperCase() + s.slice(1)}</p>`)
-                        .join('');
+                    if (specEl) {
+                        specEl.innerHTML = '';
+                        (data.specializations ?? []).forEach(s => {
+                            const p = document.createElement('p');
+                            p.className = 'badge intermediate';
+                            p.textContent = s[0].toUpperCase() + s.slice(1);
+                            specEl.appendChild(p);
+                        });
+                    }
 
                     profileEdit.style.display = 'none';
                     profileEdit.closest('.profile').classList.remove('editing');
@@ -203,6 +212,9 @@ if (editToggle) {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
+                        invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
+                        invalid_email: 'Please enter a valid email address.',
+                        invalid_birthday: 'Please enter a valid date of birth.',
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };

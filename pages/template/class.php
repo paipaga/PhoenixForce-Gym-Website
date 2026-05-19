@@ -37,8 +37,8 @@
 
 <?php function output_class_header($class, $isAdmin) { ?>
     <header>
-        <img src="<?= getClassImage($class->id) ?>" alt="<?= $class->name ?>">
-        <h2 class="title"><?= $class->name ?></h2>
+        <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
+        <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
         <?php if ($isAdmin) { ?>
             <div class="class-header-actions">
                 <a href="create_class.php?class_id=<?= $class->id ?>" class="btn secondary">Edit Class</a>
@@ -65,7 +65,7 @@
 
         <div class="info-box difficulty">
             <h2>Difficulty</h2>
-            <span class="badge <?= $class->difficulty ?>"><?= ucfirst($class->difficulty) ?></span>
+            <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
         </div>
 
         <a href="#" class="btn secondary">Enroll now</a>
@@ -77,10 +77,10 @@
     <div class="trainer">
         <section class="trainer-card info-box">
             <a href="profile.php?user_id=<?= $class->getTrainer($db)->id ?>">
-                <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= $class->getTrainer($db)->name ?>">
+                <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= htmlspecialchars($class->getTrainer($db)->name) ?>">
             </a>
-            <h2><?= $class->getTrainer($db)->name ?></h2>
-            <p class="description"><?= $class->getTrainer($db)->bio ?></p>
+            <h2><?= htmlspecialchars($class->getTrainer($db)->name) ?></h2>
+            <p class="description"><?= htmlspecialchars($class->getTrainer($db)->bio) ?></p>
         </section>
     </div>
 <?php } ?>
@@ -136,6 +136,6 @@
 
 <?php function output_class_about($class) { ?>
     <div class="about">
-        <p><?= $class->descriptionLong ?></p>
+        <p><?= htmlspecialchars($class->descriptionLong) ?></p>
     </div>
 <?php } ?>

@@ -77,7 +77,7 @@
         foreach ($schedules as $slot) {
             $weekday   = $slot['weekday']    ?? '';
             $startTime = $slot['start_time'] ?? '';
-            if (!in_array($weekday, $validDays) || !$startTime) continue;
+            if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
             ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
         }
 
