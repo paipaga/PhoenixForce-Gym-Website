@@ -1,5 +1,6 @@
 <?php
     require_once('../../database/connection.php');
+    require_once('../../database/queries/class.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Location: ../classes.php');
@@ -20,8 +21,7 @@
     try {
         $db = getDatabaseConnection();
 
-        $stmt = $db->prepare('DELETE FROM classes WHERE id = ?');
-        $stmt->execute([$classId]);
+        ClassModel::delete($db, $classId);
 
         $classImg = __DIR__ . '/../../database/images/classes/' . $classId . '.jpg';
         if (file_exists($classImg)) unlink($classImg);

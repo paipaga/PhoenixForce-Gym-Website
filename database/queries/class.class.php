@@ -178,6 +178,10 @@ class ClassModel {
         return self::fromRow($row);
     }
 
+    static function delete(PDO $db, string $id): void {
+        $db->prepare('DELETE FROM classes WHERE id = ?')->execute([$id]);
+    }
+
     static function update(PDO $db, string $id, array $data): void {
         $stmt = $db->prepare('UPDATE classes SET name = ?, trainer_id = ?, duration = ?, capacity = ?, summary = ?, description = ?, difficulty = ? WHERE id = ?');
         $stmt->execute([$data['name'], $data['trainer_id'], (int) $data['duration'],

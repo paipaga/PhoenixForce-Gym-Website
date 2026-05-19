@@ -54,6 +54,26 @@ class Trainer extends User {
         return self::fromRow($row);
     }
 
+    static function getByInstanceId(PDO $db, int $instanceId): ?self {
+        $stmt = $db->prepare('SELECT users.*, trainers.bio FROM class_instances
+            JOIN class_schedule ON class_schedule.id = class_instances.schedule_id
+            JOIN classes ON classes.id = class_schedule.class_id
+            JOIN trainers ON trainers.user_id = classes.trainer_id
+            JOIN users ON users.id = trainers.user_id
+            WHERE class_instances.id = ?');
+        $stmt->execute([$instanceId]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
+    static function create(PDO $db, string $userId): void {
+        $db->prepare('INSERT INTO trainers (user_id, bio) VALUES (?, ?)')->execute([$userId, '']);
+    }
+
+    static function delete(PDO $db, string $userId): void {
+        $db->prepare('DELETE FROM trainers WHERE user_id = ?')->execute([$userId]);
+    }
+
     static function updateBio(PDO $db, string $userId, string $bio): void {
         $stmt = $db->prepare('UPDATE trainers SET bio = ? WHERE user_id = ?');
         $stmt->execute([$bio, $userId]);

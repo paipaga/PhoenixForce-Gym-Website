@@ -29,8 +29,7 @@
             $classIds = array_map(fn($c) => $c->id, $classes);
         }
 
-        $stmt = $db->prepare('DELETE FROM users WHERE id = ?');
-        $stmt->execute([$targetId]);
+        User::delete($db, $targetId);
 
         $userImg = __DIR__ . '/../../database/images/users/' . $targetId . '.jpg';
         if (file_exists($userImg)) unlink($userImg);

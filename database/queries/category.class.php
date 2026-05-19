@@ -23,6 +23,14 @@ class Category {
         return array_map(fn($row) => new self($row['category_name']), $stmt->fetchAll());
     }
 
+    static function deleteByClass(PDO $db, string $classId): void {
+        $db->prepare('DELETE FROM class_categories WHERE class_id = ?')->execute([$classId]);
+    }
+
+    static function addToClass(PDO $db, string $classId, string $categoryName): void {
+        $db->prepare('INSERT INTO class_categories (class_id, category_name) VALUES (?, ?)')->execute([$classId, $categoryName]);
+    }
+
     static function getByTrainer(PDO $db, string $userId): array {
         $stmt = $db->prepare('SELECT category_name FROM trainer_specializations WHERE user_id = ? ORDER BY category_name');
         $stmt->execute([$userId]);

@@ -14,6 +14,14 @@ class ClassSchedule {
         $this->startTime = $startTime;
     }
 
+    static function deleteByClass(PDO $db, string $classId): void {
+        $db->prepare('DELETE FROM class_schedule WHERE class_id = ?')->execute([$classId]);
+    }
+
+    static function addSlot(PDO $db, string $classId, string $weekday, string $startTime): void {
+        $db->prepare('INSERT INTO class_schedule (class_id, weekday, start_time) VALUES (?, ?, ?)')->execute([$classId, $weekday, $startTime]);
+    }
+
     static function getRawByClass(PDO $db, string $classId): array {
         $stmt = $db->prepare('SELECT id, weekday, start_time FROM class_schedule WHERE class_id = ? ORDER BY weekday, start_time');
         $stmt->execute([$classId]);

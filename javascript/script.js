@@ -334,7 +334,18 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
             .then(res => { if (res.ok) return res.json(); })
             .then(data => {
                 if (!data) return;
-                if (!data.success) { document.location.assign('../pages/login.php'); return; }
+                if (!data.success) {
+                    if (data.error === 'Not logged in') {
+                        document.location.assign('../pages/login.php');
+                    } else {
+                        const warning = document.createElement('p');
+                        warning.className = 'enroll-warning';
+                        warning.textContent = data.error;
+                        document.body.appendChild(warning);
+                        setTimeout(() => warning.remove(), 3500);
+                    }
+                    return;
+                }
 
                 const badge = currentForm.closest('.lesson').querySelector('.badge');
                 const spots = data.available_spots;

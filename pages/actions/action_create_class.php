@@ -13,16 +13,16 @@
         exit;
     }
 
-    $classId     = $_POST['class_id']    ?? '';
-    $name        = trim($_POST['name']   ?? '');
-    $trainerId   = $_POST['trainer_id']  ?? '';
-    $capacity    = (int) ($_POST['capacity']  ?? 0);
-    $duration    = (int) ($_POST['duration']  ?? 0);
-    $difficulty  = $_POST['difficulty']  ?? '';
-    $summary     = trim($_POST['summary']     ?? '');
+    $classId = $_POST['class_id']    ?? '';
+    $name = trim($_POST['name']   ?? '');
+    $trainerId = $_POST['trainer_id']  ?? '';
+    $capacity = (int) ($_POST['capacity']  ?? 0);
+    $duration = (int) ($_POST['duration']  ?? 0);
+    $difficulty = $_POST['difficulty']  ?? '';
+    $summary = trim($_POST['summary']     ?? '');
     $description = trim($_POST['description'] ?? '');
-    $schedules   = $_POST['schedules']   ?? [];
-    $categories  = $_POST['categories']  ?? [];
+    $schedules = $_POST['schedules']   ?? [];
+    $categories = $_POST['categories']  ?? [];
 
     $validDifficulties = ['beginner', 'intermediate', 'advanced'];
     if (!$name || !$trainerId || $capacity <= 0 || $duration <= 0
@@ -70,24 +70,23 @@
         }
 
         if ($isEdit) {
-            $db->prepare('DELETE FROM class_schedule WHERE class_id = ?')->execute([$classId]);
+            ClassSchedule::deleteByClass($db, $classId);
         }
 
         $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-        $stmt = $db->prepare('INSERT INTO class_schedule (class_id, weekday, start_time) VALUES (?, ?, ?)');
         foreach ($schedules as $slot) {
             $weekday   = $slot['weekday']    ?? '';
             $startTime = $slot['start_time'] ?? '';
             if (!in_array($weekday, $validDays) || !$startTime) continue;
-            $stmt->execute([$classId, $weekday, $startTime]);
+            ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
         }
 
         $validCategoryNames = array_map(fn($c) => $c->name, Category::getAll($db));
         $categories = array_filter($categories, fn($c) => in_array($c, $validCategoryNames));
-        $db->prepare('DELETE FROM class_categories WHERE class_id = ?')->execute([$classId]);
-        $catStmt = $db->prepare('INSERT INTO class_categories (class_id, category_name) VALUES (?, ?)');
+
+        Category::deleteByClass($db, $classId);
         foreach ($categories as $cat) {
-            $catStmt->execute([$classId, $cat]);
+            Category::addToClass($db, $classId, $cat);
         }
 
         ClassInstance::generateForAll($db);

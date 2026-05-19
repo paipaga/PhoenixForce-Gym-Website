@@ -21,6 +21,13 @@
 
     $isOwner = $_SESSION['user_id'] === $user->id;
     $isAdmin = $_SESSION['is_admin'];
+    $isTrainer = Trainer::getByUserId($db, $_SESSION['user_id']) !== null;
+
+    if (!$isOwner && !$isAdmin && !$isTrainer && !($user instanceof Trainer)) {
+        header('Location: classes.php');
+        exit;
+    }
+
     $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 

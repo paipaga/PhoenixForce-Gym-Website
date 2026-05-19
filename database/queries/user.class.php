@@ -77,6 +77,14 @@ class User {
         $stmt->execute([$data['username'], $data['name'], $data['email'], $data['phone'], $data['birthday'], $id]);
     }
 
+    static function delete(PDO $db, string $id): void {
+        $db->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+    }
+
+    static function setAdmin(PDO $db, string $id, bool $isAdmin): void {
+        $db->prepare('UPDATE users SET is_admin = ? WHERE id = ?')->execute([$isAdmin ? 1 : 0, $id]);
+    }
+
     static function updatePassword(PDO $db, string $id, string $password): void {
         $stmt = $db->prepare('UPDATE users SET password = ? WHERE id = ?');
         $stmt->execute([sha1($password), $id]);

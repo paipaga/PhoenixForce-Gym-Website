@@ -2,6 +2,7 @@
     require_once('../../database/connection.php');
     require_once('../../database/queries/instance.class.php');
     require_once('../../database/queries/enrollment.class.php');
+    require_once('../../database/queries/trainer.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         echo json_encode(['success' => false, 'error' => 'Invalid method']);
@@ -15,6 +16,13 @@
 
     try {
         $db = getDatabaseConnection();
+
+        $trainer = Trainer::getByInstanceId($db, (int) $_POST['instance_id']);
+        if ($trainer && $trainer->id === $_SESSION['user_id']) {
+            echo json_encode(['success' => false, 'error' => 'Trainers cannot enroll in their own classes']);
+            exit;
+        }
+
         $enrolled = Enrollment::enroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
         
         if (!$enrolled) {

@@ -40,16 +40,16 @@
         $makeAdmin = isset($_POST['isAdmin']) && $_SESSION['is_admin'];
         User::update($db, $user_id, $_POST);
         if ($isTrainer && !Trainer::getByUserId($db, $user_id)) {
-            $db->prepare('INSERT INTO trainers (user_id, bio) VALUES (?, ?)')->execute([$user_id, '']);
+            Trainer::create($db, $user_id);
         }
         if ($_SESSION['is_admin'] && !$isTrainer) {
-            $db->prepare('DELETE FROM trainers WHERE user_id = ?')->execute([$user_id]);
+            Trainer::delete($db, $user_id);
         }
         if ($makeAdmin) {
-            $db->prepare('UPDATE users SET is_admin = 1 WHERE id = ?')->execute([$user_id]);
+            User::setAdmin($db, $user_id, true);
         }
         if (!$makeAdmin && $_SESSION['is_admin']) {
-            $db->prepare('UPDATE users SET is_admin = 0 WHERE id = ?')->execute([$user_id]);
+            User::setAdmin($db, $user_id, false);
         }
     } catch (PDOException $e) {
         $error = str_contains($e->getMessage(), 'users.email') ? 'email_taken' : 'username_taken';
