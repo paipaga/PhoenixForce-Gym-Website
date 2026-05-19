@@ -17,6 +17,6 @@
 
     $_SESSION['user_id'] = $user->id;
     $_SESSION['is_admin'] = $user->isAdmin;
-    echo json_encode(['success' => true]);
+    echo json_encode(['success' => true, 'redirect' => 'classes.php']);
     exit;
 ?>

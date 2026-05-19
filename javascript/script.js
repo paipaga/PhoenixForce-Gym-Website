@@ -71,7 +71,7 @@ if (loginForm) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = 'classes.php';
+                    window.location.href = data.redirect ?? 'main.php';
                 } else {
                     const messages = {
                         invalid_credentials: 'Invalid username or password.',
@@ -99,7 +99,7 @@ if (registerForm) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = 'classes.php';
+                    window.location.href = data.redirect ?? 'main.php';
                 } else {
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
@@ -128,7 +128,6 @@ if (editToggle) {
     const avatarLabel = profileEdit.querySelector('.avatar label');
     const profilePic = document.querySelector('#profilepic');
     let originalSrc = profileImg.src;
-    let pendingAvatarSrc = null;
 
     if (profileEdit.style.display !== 'none') {
         profileEdit.style.display = 'block';
@@ -147,7 +146,6 @@ if (editToggle) {
             avatarLabel.style.backgroundImage = '';
             avatarLabel.querySelector('.placeholder').style.display = '';
             profilePic.value = '';
-            pendingAvatarSrc = null;
             profileEdit.style.display = 'none';
             profileEdit.closest('.profile').classList.remove('editing');
             editToggle.textContent = 'Edit Profile';
@@ -155,7 +153,7 @@ if (editToggle) {
     });
 
     if (profilePic) {
-        setupAvatarPreview(profilePic, avatarLabel, src => { pendingAvatarSrc = src; });
+        setupAvatarPreview(profilePic, avatarLabel);
     }
 
     const profileForm = profileEdit.querySelector('form');
@@ -167,52 +165,12 @@ if (editToggle) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    if (document.querySelector('#isTrainer')) {
-                        location.reload();
-                        return;
-                    }
-                    document.querySelector('[data-profile-field="name"]').textContent = data.name;
-                    document.querySelector('[data-profile-field="username"]').textContent = data.username;
-                    document.querySelector('[data-profile-field="email"]').textContent = data.email;
-                    document.querySelector('[data-profile-field="phone"]').textContent = data.phone;
-                    if (pendingAvatarSrc) {
-                        profileImg.src = pendingAvatarSrc;
-                        originalSrc = pendingAvatarSrc;
-                        const userCard = document.querySelector('.user-card');
-                        const savedUserId = profileForm.querySelector('input[name="user_id"]').value;
-                        if (userCard && userCard.dataset.userId === savedUserId) {
-                            userCard.querySelector('img').src = pendingAvatarSrc;
-                        }
-                        pendingAvatarSrc = null;
-                    }
-                    profilePic.value = '';
-                    avatarLabel.style.backgroundImage = '';
-                    avatarLabel.querySelector('.placeholder').style.display = '';
-                    profileErrorEl.style.display = 'none';
-
-                    const bioEl = document.querySelector('[data-profile-field="bio"]');
-                    if (bioEl) bioEl.textContent = data.bio;
-
-                    const specEl = document.querySelector('[data-profile-field="specializations"]');
-                    if (specEl) {
-                        specEl.innerHTML = '';
-                        (data.specializations ?? []).forEach(s => {
-                            const p = document.createElement('p');
-                            p.className = 'badge intermediate';
-                            p.textContent = s[0].toUpperCase() + s.slice(1);
-                            specEl.appendChild(p);
-                        });
-                    }
-
-                    profileEdit.style.display = 'none';
-                    profileEdit.closest('.profile').classList.remove('editing');
-                    editToggle.textContent = 'Edit Profile';
+                    location.reload();
                 } else {
                     if (data.error === 'unauthorized') {
-                        window.location.href = '.php';
+                        window.location.href = 'main.php';
                         return;
                     }
-                    
                     const messages = {
                         invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
                         invalid_password: 'Password cannot contain spaces.',
@@ -424,6 +382,6 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     }
                 }
             })
-            .catch(() => { window.location.href = 'classes.php'; });
+            .catch(() => { window.location.href = 'main.php'; });
     });
 });

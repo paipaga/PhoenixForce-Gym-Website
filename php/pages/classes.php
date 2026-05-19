@@ -6,6 +6,11 @@
     require_once('../template/common.php');
     require_once('../template/classes.php');
 
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: login.php');
+        exit;
+    }
+
     $db = getDatabaseConnection();
     ClassInstance::generateForAll($db);
 

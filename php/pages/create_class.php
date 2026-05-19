@@ -10,7 +10,7 @@
     $db = getDatabaseConnection();
 
     if (!isset($_SESSION['user_id']) || !($_SESSION['is_admin'] ?? false)) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 
@@ -26,7 +26,7 @@
         $class = ClassModel::getById($db, $_GET['class_id']);
 
         if (!$class) {
-            header('Location: classes.php');
+            header('Location: main.php');
             exit;
         }
 

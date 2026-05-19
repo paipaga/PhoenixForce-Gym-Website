@@ -5,6 +5,11 @@
     require_once('../template/common.php');
     require_once('../template/members.php');
 
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: login.php');
+        exit;
+    }
+
     $db = getDatabaseConnection();
     $isAdmin = $_SESSION['is_admin'] ?? false;
 

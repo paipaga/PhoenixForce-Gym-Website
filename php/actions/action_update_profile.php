@@ -104,14 +104,6 @@
         Trainer::updateSpecializations($db, $user_id, $_POST['specializations'] ?? []);
     }
 
-    echo json_encode([
-        'success'         => true,
-        'name'            => $_POST['name'],
-        'username'        => $_POST['username'],
-        'email'           => $_POST['email'],
-        'phone'           => $_POST['phone'],
-        'bio'             => $_POST['bio'] ?? '',
-        'specializations' => $_POST['specializations'] ?? [],
-    ]);
+    echo json_encode(['success' => true]);
     exit;
 ?>

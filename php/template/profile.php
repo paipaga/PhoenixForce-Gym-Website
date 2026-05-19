@@ -24,7 +24,7 @@
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
-                <?php output_trainer_classes($classes); ?>
+                <?php output_trainer_classes($classes, $user->id, $isAdmin); ?>
             <?php } ?>
         </section>
 
@@ -173,10 +173,10 @@
     </div>
 <?php } ?>
 
-<?php function output_trainer_classes($classes) { ?>
+<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false) { ?>
     <div class="classes">
         <h1>Classes</h1>
-        <?php if (empty($classes)) { ?>
+        <?php if (empty($classes) && !$canCreate) { ?>
             <p>This trainer has no classes yet.</p>
         <?php } else { ?>
             <section class="card-grid">
@@ -194,6 +194,14 @@
                             </footer>
                         </div>
                     </article>
+                <?php } ?>
+                <?php if ($canCreate) { ?>
+                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="info-box add-card">
+                        <div class="add-circle">
+                            <i class="ti ti-plus"></i>
+                        </div>
+                        <h2>Add Class</h2>
+                    </a>
                 <?php } ?>
             </section>
         <?php } ?>

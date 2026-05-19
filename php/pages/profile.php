@@ -15,7 +15,7 @@
 
     $user = Trainer::getByUserId($db, $_GET['user_id']) ?? User::getById($db, $_GET['user_id']);
     if (!$user) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 
@@ -24,7 +24,7 @@
     $isTrainer = Trainer::getByUserId($db, $_SESSION['user_id']) !== null;
 
     if (!$isOwner && !$isAdmin && !$isTrainer && !($user instanceof Trainer)) {
-        header('Location: classes.php');
+        header('Location: main.php');
         exit;
     }
 
