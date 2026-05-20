@@ -13,7 +13,7 @@
                 <?php if (!$isOwner && $isAdmin && !$user->isAdmin) {?>
                     <form method="post" action="../actions/action_delete_user.php" id="delete-form">
                         <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
+                        <button type="button" class="btn danger popUp-toggle">Delete Profile</button>
                     </form>
                 <?php } ?>
             </header>
@@ -29,13 +29,13 @@
         </section>
 
         <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-            <div id="delete-popUp" class="popUp-overlay">
-                <div class="popUp">
+            <div class="delete popUp">
+                <div class="body">
                     <h2>Delete Account</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data. This cannot be undone.</p>
-                    <div class="popUp-actions">
-                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    <div class="actions">
+                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="confirm">Delete</button>
                     </div>
                 </div>
             </div>

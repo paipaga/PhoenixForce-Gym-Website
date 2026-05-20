@@ -308,27 +308,25 @@ document.querySelectorAll('.toggle-password').forEach(btn => {
     });
 });
 
-// Delete profile (admin only)
+// PopUp handling
 
-const deleteToggle = document.querySelector('#delete-toggle');
-if (deleteToggle) {
-    const deleteModal = document.querySelector('#delete-popUp');
-    const deleteCancel = document.querySelector('#delete-cancel');
-    const deleteConfirm = document.querySelector('#delete-confirm');
+const popUp = document.querySelector('.delete.popUp');
+const popUpToggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
+
+if (popUp && popUpToggle) {
+    const cancel = popUp.querySelector('#cancel');
+    const confirm = popUp.querySelector('#confirm');
     const deleteForm = document.querySelector('#delete-form');
 
-    deleteToggle.addEventListener('click', e => {
-        e.preventDefault();
-        deleteModal.classList.add('open');
-    });
+    const openPopUp = () => popUp.classList.add('open');
+    const closePopUp = () => popUp.classList.remove('open');
 
-    deleteCancel.addEventListener('click', () => deleteModal.classList.remove('open'));
+    popUpToggle.addEventListener('click', openPopUp);
+    if (cancel) cancel.addEventListener('click', closePopUp);
+    popUp.addEventListener('click', e => { if (e.target === popUp) closePopUp(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopUp(); });
 
-    deleteModal.addEventListener('click', e => {
-        if (e.target === deleteModal) deleteModal.classList.remove('open');
-    });
-
-    deleteConfirm.addEventListener('click', () => deleteForm.submit());
+    if (confirm && deleteForm) confirm.addEventListener('click', () => deleteForm.submit());
 }
 
 // Class page

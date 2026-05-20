@@ -35,12 +35,6 @@
     align-items: center;
 }
 
-.class-header-actions #delete-toggle {
-    background-color: var(--color-bg-advanced);
-    color: var(--color-advanced);
-    border-color: var(--color-advanced);
-}
-
 /*Description*/
 
 .class-description .about {

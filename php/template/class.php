@@ -21,13 +21,13 @@
         </section>
 
         <?php if ($isAdmin) { ?>
-            <div id="delete-popUp" class="popUp-overlay" aria-modal="true" role="dialog">
-                <div class="popUp">
+            <div class="delete popUp">
+                <div class="body">
                     <h2>Delete Class</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($class->name) ?></strong>, including all its schedules and enrollments. This cannot be undone.</p>
-                    <div class="popUp-actions">
-                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    <div class="actions">
+                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="confirm">Delete</button>
                     </div>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                 <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Edit Class</a>
                 <form method="post" action="../actions/action_delete_class.php" id="delete-form">
                     <input type="hidden" name="class_id" value="<?= $class->id ?>">
-                    <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
+                    <button type="button" class="btn danger" id="delete-toggle">Delete Class</button>
                 </form>
             </div>
         <?php } ?>

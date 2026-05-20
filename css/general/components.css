@@ -60,6 +60,12 @@
     transition: transform 0.2s ease, background-color 0.7s ease;
 }
 
+.btn.danger {
+    background-color: var(--color-bg-danger);
+    color: var(--color-danger-muted);
+    border-color: var(--color-danger-muted);
+}
+
 .btn:hover {
     color: var(--color-text-primary);
 }
@@ -75,6 +81,11 @@
 .btn.terciary:hover {
     transform: translateY(-1px);
     background-color: var(--color-primary);
+}
+
+.btn.danger:hover {
+    background-color: var(--color-bg-danger-muted);
+    color: var(--color-danger);
 }
 
 /*Return Button*/
@@ -451,7 +462,7 @@
     min-height: 26em;
     border-radius: 1em;
     border: 1px solid transparent;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
     display: flex;
     flex-direction: column;
     background-color: var(--color-bg-card);
@@ -510,4 +521,47 @@
     position: absolute;
     top: 0.6rem;
     left: 0.7rem;
+}
+
+/* PopUp Component */
+
+.popUp {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 0.3s ease;
+}
+
+.popUp.open {
+    display: flex;
+}
+
+.popUp .body {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 26rem;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.popUp .body h2 {
+    color: var(--color-advanced);
+}
+
+.popUp .body p strong {
+    color: var(--color-text-primary);
+}
+
+.popUp .body .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
 }
