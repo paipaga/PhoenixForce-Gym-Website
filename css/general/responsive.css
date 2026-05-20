@@ -168,6 +168,16 @@
 }
 
 @media (max-width: 40em) {
+    .class-description header .kebab {
+        bottom: auto;
+        top: 1rem;
+    }
+
+    .class-description header .kebab .menu {
+        bottom: auto;
+        top: calc(100% + 0.5rem);
+    }
+
     .class-description .details {
         grid-area: details;
         display: flex;
@@ -181,7 +191,7 @@
     }
 }
 
-/*Responsice hero*/
+/*Responsive hero*/
 
 @media (max-width: 46.5em) {
     .hero {

@@ -1,12 +1,13 @@
 // Hamburguer toggle
 
-document.querySelectorAll('button[data-hamburguer]').forEach(btn => {
-    btn.addEventListener('click', () => {
+document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-hamburguer]');
+    if (btn) {
         const target = btn.nextElementSibling;
         if (!target) return;
         target.classList.toggle('open');
         btn.classList.toggle('open');
-    });
+    }
 });
 
 // Main page

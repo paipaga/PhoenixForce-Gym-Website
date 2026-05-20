@@ -2,7 +2,7 @@
     <main>
 		<header>
 			<h1>Create Account</h1>
-			<p><?= $isAdmin ? 'New gym, new lifestyle new member!' : 'Join PhoenixForce and start your fitness journey.' ?></p>
+			<p><?= $isAdmin ? 'New gym, new lifestyle, new member!' : 'Join PhoenixForce and start your fitness journey.' ?></p>
 		</header>
 
 		<?php output_register_form($isAdmin); ?>

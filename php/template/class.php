@@ -40,12 +40,22 @@
         <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
         <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
         <?php if ($isAdmin) { ?>
-            <div class="class-header-actions">
-                <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Edit Class</a>
-                <form method="post" action="../actions/action_delete_class.php" id="delete-form">
-                    <input type="hidden" name="class_id" value="<?= $class->id ?>">
-                    <button type="button" class="btn danger" id="delete-toggle">Delete Class</button>
-                </form>
+            <div class="actions kebab">
+                <button type="button" class="toggle btn secondary" data-hamburguer>
+                    <i class="ti ti-dots-vertical"></i>
+                    <i class="ti ti-x"></i>
+                </button>
+                <div class="menu">
+                    <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="item">
+                        <i class="ti ti-pencil"></i> Edit Class
+                    </a>
+                    <form method="post" action="../actions/action_delete_class.php" id="delete-form">
+                        <input type="hidden" name="class_id" value="<?= $class->id ?>">
+                        <button type="button" class="item danger" id="delete-toggle">
+                            <i class="ti ti-trash"></i> Delete Class
+                        </button>
+                    </form>
+                </div>
             </div>
         <?php } ?>
     </header>
