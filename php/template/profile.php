@@ -7,35 +7,29 @@
         <section class="profile">
             <header>
                 <h1><?= $isOwner ? 'My Profile' : 'Profile' ?></h1>
-                <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
-                    <button class="btn secondary" id="edit-toggle">Edit Profile</button>
-                <?php } ?>
-                <?php if (!$isOwner && $isAdmin && !$user->isAdmin) {?>
-                    <form method="post" action="../actions/action_delete_user.php" id="delete-form">
-                        <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="button" class="btn secondary" id="delete-toggle">Delete Profile</button>
-                    </form>
-                <?php } ?>
             </header>
-            <?php output_profile_info($user, $db, $isAdmin); ?>
+            <div class="panel">
+                <?php output_profile_info($user, $db, $isAdmin); ?>
 
-            <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
-                <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
-            <?php } ?>
+                <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
+                    <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
+                    <?php output_kebab_menu($user, $db, $isAdmin, $isOwner); ?>
+                <?php } ?>
+            </div>
 
             <?php if ($user instanceof Trainer) { ?>
-                <?php output_trainer_classes($classes, $user->id, $isAdmin); ?>
+                <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
             <?php } ?>
         </section>
 
         <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-            <div id="delete-popUp" class="popUp-overlay">
-                <div class="popUp">
+            <div class="delete popUp">
+                <div class="body">
                     <h2>Delete Account</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data. This cannot be undone.</p>
-                    <div class="popUp-actions">
-                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    <div class="actions">
+                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="confirm">Delete</button>
                     </div>
                 </div>
             </div>
@@ -43,7 +37,7 @@
     </main>
 <?php } ?>
 
-<?php function output_profile_info($user, $db, $isAdmin = false) { ?>
+<?php function output_profile_info($user, $db, $isAdmin) { ?>
     <div class="info-box">
         <?php if ($isAdmin && $user->isAdmin) { ?>
             <i class="ti ti-crown admin-crown"></i>
@@ -125,7 +119,7 @@
 
             <?php if($isAdmin) { ?>
 		        <div class="group col2">
-			        <label class= "checkbox-label" for="isTrainer">
+			        <label class="toggle-label" for="isTrainer">
 				        Trainer<input type="checkbox" id="isTrainer" name="isTrainer" <?= ($user instanceof Trainer) ? 'checked' : '' ?>>
 			        </label>
 		        </div>
@@ -133,7 +127,7 @@
 
             <?php if($isAdmin && !$isOwner) { ?>
 		        <div class="group col2">
-			        <label class= "checkbox-label" for="isAdmin">
+			        <label class="toggle-label" for="isAdmin">
 				        Admin<input type="checkbox" id="isAdmin" name="isAdmin" <?= $user->isAdmin ? 'checked' : '' ?>>
 			        </label>
 		        </div>
@@ -153,7 +147,7 @@
                     <label>Specializations</label>
                     <div class="specializations">
                         <?php foreach ($categories as $category) { ?>
-                            <label class="checkbox-label">
+                            <label>
                                 <input type="checkbox" name="specializations[]"
                                     value="<?= htmlspecialchars($category->name) ?>"
                                     <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>
@@ -165,15 +159,13 @@
                 </div>
             </div>
 
-            <p class="error col2" style="display: none;"></p>
-
             <input type="hidden" name="user_id" value="<?= $user->id ?>">
             <button type="submit" class="btn primary col2">Save Changes</button>
         </form>
     </div>
 <?php } ?>
 
-<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false) { ?>
+<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false, $db) { ?>
     <div class="classes">
         <h1>Classes</h1>
         <?php if (empty($classes) && !$canCreate) { ?>
@@ -188,22 +180,46 @@
                         </div>
                         <div class="body">
                             <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
+
                             <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
                             <footer>
+                                <span class="spots"><?= ($class->getSchedules($db)[0]->instances[0] ?? null)?->spotsLeft ?? '' ?></span>
                                 <a href="class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Details</a>
                             </footer>
                         </div>
                     </article>
                 <?php } ?>
                 <?php if ($canCreate) { ?>
-                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="info-box add-card">
-                        <div class="add-circle">
+                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="add-card">
+                        <div class="circle">
                             <i class="ti ti-plus"></i>
                         </div>
-                        <h2>Add Class</h2>
+                        <h2>Create Class</h2>
                     </a>
                 <?php } ?>
             </section>
         <?php } ?>
+    </div>
+<?php } ?>
+
+<?php function output_kebab_menu($user, $db, $isAdmin, $isOwner) { ?>
+    <div class="actions kebab">
+        <button type="button" class="toggle btn secondary" data-hamburguer>
+            <i class="ti ti-dots-vertical"></i>
+            <i class="ti ti-x"></i>
+        </button>
+        <div class="menu">
+            <button type="button" class="item" id="edit-toggle">
+                <i class="ti ti-pencil"></i> <span>Edit Profile</span>
+            </button>
+            <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
+                <form method="post" action="../actions/action_delete_user.php" id="delete-form">
+                    <input type="hidden" name="user_id" value="<?= $user->id ?>">
+                    <button type="button" class="item danger" id="delete-toggle">
+                        <i class="ti ti-trash"></i> Delete Profile
+                    </button>
+                </form>
+            <?php } ?>
+        </div>
     </div>
 <?php } ?>

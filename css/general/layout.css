@@ -23,7 +23,7 @@ body > header nav .register.desktop {
     justify-self: end;
 }
 
-body > header nav .user-card {
+body > header nav .account-card {
     justify-self: end;
 }
 
@@ -69,7 +69,7 @@ main > header {
     margin-top: 1.5rem;
 }
 
-/*Card Description Layout*/
+/*Class Description Layout*/
 
 .class-description h1 {
     margin: 0.5em 0 0 0.7em;
@@ -106,6 +106,12 @@ main > header {
     display: block;
 }
 
+.class-description header .kebab {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.2rem;
+}
+
 .class-description header .title {
     position: absolute;
     left: auto;
@@ -136,7 +142,7 @@ main > header {
     grid-template-rows: 1fr 1fr;
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "duration difficulty"
-        "capacity enroll";
+        "capacity categories";
     gap: 1rem;
     height: 100%;
 }
@@ -153,14 +159,18 @@ main > header {
     grid-area: difficulty;
 }
 
-.class-description .details .btn {
-    grid-area: enroll;
-    text-align: center;
-    align-content: center;
+.class-description .details .categories {
+    grid-area: categories;
 }
 
-.class-description .details .info-box,
-.class-description .details .btn {
+.class-description .details .categories .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+}
+
+.class-description .details .info-box {
     height: 100%;
 }
 
@@ -251,7 +261,6 @@ main > header {
     padding: 1rem 0;
     scroll-padding: 1rem;
     margin: 0 auto;
-
 }
 
 .training-zones .card-grid::-webkit-scrollbar {
@@ -297,4 +306,129 @@ main > header {
 
 .gym-room ul li.active {
     opacity: 1;
+}
+
+/*Profile Layout*/
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.profile > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0em 1em;
+    margin-top: 1em;
+}
+
+.profile .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    position: relative;
+}
+
+.profile .panel > .kebab {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.profile .panel > .kebab .menu {
+    top: unset;
+    bottom: calc(100% + 0.5rem);
+}
+
+.profile .info-box {
+    grid-column: 1 / -1;
+    border-radius: 1rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0rem;
+    height: 100%;
+}
+
+.profile.editing .info-box {
+    grid-column: 1;
+}
+
+.profile .info-box > img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.profile .info-box .info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+}
+
+.profile .info-box .info h2 {
+    margin-bottom: 0.3rem;
+}
+
+.profile .info-box .section {
+    width: 100%;
+    padding: 0.8rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.profile .info-box .section p {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.profile .info-box .specializations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.profile .edit {
+    padding: 1.8rem;
+}
+
+.profile #trainer-fields {
+    display: contents;
+}
+
+.profile .edit .avatar label {
+    width: 100px;
+    height: 100px;
+}
+
+.profile .edit .specializations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.3em;
+}
+
+.profile .classes {
+    grid-area: classes;
+}
+
+.profile .classes > h1 {
+    padding: 0.3em 0.5em;
+}
+
+.profile .classes .card-grid {
+    margin: 0;
 }

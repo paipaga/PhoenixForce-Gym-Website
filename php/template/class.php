@@ -8,10 +8,10 @@
             <?php output_class_header($class, $isAdmin); ?>
 
             <h1 class="details-h1">Details</h1>
-            <?php output_class_details($class); ?>
+            <?php output_class_details($class, $db); ?>
 
             <h1 class="trainer-h1">Trainer</h1>
-            <?php output_class_trainer($class, $db); ?>
+            <?php output_class_trainer($class, $isAdmin, $db); ?>
 
             <h1 class="schedule-h1">Weekly Schedule</h1>
             <?php output_class_schedule($class, $userId, $db); ?>
@@ -21,13 +21,13 @@
         </section>
 
         <?php if ($isAdmin) { ?>
-            <div id="delete-popUp" class="popUp-overlay" aria-modal="true" role="dialog">
-                <div class="popUp">
+            <div class="delete popUp">
+                <div class="body">
                     <h2>Delete Class</h2>
                     <p>This will permanently delete <strong><?= htmlspecialchars($class->name) ?></strong>, including all its schedules and enrollments. This cannot be undone.</p>
-                    <div class="popUp-actions">
-                        <button type="button" class="btn secondary" id="delete-cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="delete-confirm">Delete</button>
+                    <div class="actions">
+                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="confirm">Delete</button>
                     </div>
                 </div>
             </div>
@@ -40,18 +40,28 @@
         <img src="<?= getClassImage($class->id) ?>" alt="<?= htmlspecialchars($class->name) ?>">
         <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
         <?php if ($isAdmin) { ?>
-            <div class="class-header-actions">
-                <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Edit Class</a>
-                <form method="post" action="../actions/action_delete_class.php" id="delete-form">
-                    <input type="hidden" name="class_id" value="<?= $class->id ?>">
-                    <button type="button" class="btn secondary" id="delete-toggle">Delete Class</button>
-                </form>
+            <div class="actions kebab">
+                <button type="button" class="toggle btn secondary" data-hamburguer>
+                    <i class="ti ti-dots-vertical"></i>
+                    <i class="ti ti-x"></i>
+                </button>
+                <div class="menu">
+                    <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="item">
+                        <i class="ti ti-pencil"></i> Edit Class
+                    </a>
+                    <form method="post" action="../actions/action_delete_class.php" id="delete-form">
+                        <input type="hidden" name="class_id" value="<?= $class->id ?>">
+                        <button type="button" class="item danger" id="delete-toggle">
+                            <i class="ti ti-trash"></i> Delete Class
+                        </button>
+                    </form>
+                </div>
             </div>
         <?php } ?>
     </header>
 <?php } ?>
 
-<?php function output_class_details($class) { ?>
+<?php function output_class_details($class, $db) { ?>
     <div class="details">
         <div class="info-box duration">
             <h2>Duration</h2>
@@ -68,14 +78,24 @@
             <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
         </div>
 
-        <a href="#" class="btn secondary">Enroll now</a>
+        <div class="info-box categories">
+            <h2>Categories</h2>
+            <div class="tags">
+                <?php foreach ($class->getCategories($db) as $category) { ?>
+                    <span class="badge intermediate"><?= htmlspecialchars(ucfirst($category->name)) ?></span>
+                <?php } ?>
+            </div>
+        </div>
     </div>
 <?php } ?>
 
-<?php function output_class_trainer($class, $db) { ?>
+<?php function output_class_trainer($class, $isAdmin, $db) { ?>
 
     <div class="trainer">
         <section class="trainer-card info-box">
+            <?php if ($isAdmin && $class->getTrainer($db)->isAdmin) { ?>
+                <i class="ti ti-crown admin-crown"></i>
+            <?php } ?>
             <a href="profile.php?user_id=<?= urlencode($class->getTrainer($db)->id) ?>">
                 <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= htmlspecialchars($class->getTrainer($db)->name) ?>">
             </a>

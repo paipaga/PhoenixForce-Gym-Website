@@ -2,7 +2,7 @@
     <main>
 		<header>
 			<h1>Create Account</h1>
-			<p><?= $isAdmin ? 'New gym, new lifestyle new member!' : 'Join PhoenixForce and start your fitness journey.' ?></p>
+			<p><?= $isAdmin ? 'New gym, new lifestyle, new member!' : 'Join PhoenixForce and start your fitness journey.' ?></p>
 		</header>
 
 		<?php output_register_form($isAdmin); ?>
@@ -54,16 +54,6 @@
 				</button>
 			</div>
 		</div>
-
-		<?php if($isAdmin) { ?>
-		<div class="group col2">
-			<label class= "checkbox-label" for="isTrainer">
-				Trainer<input type="checkbox" id="isTrainer" name="isTrainer">
-			</label>
-		</div>
-		<?php } ?>
-
-		<p class="error col2" style="display: none;"></p>
 
 		<button type="submit" class="btn primary col2">Create Account</button>
     </form>

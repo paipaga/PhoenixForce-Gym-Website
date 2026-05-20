@@ -13,12 +13,12 @@
         justify-self: center;
     }
 
-    body > header nav .user-card {
+    body > header nav .account-card {
         grid-column: 3;
         grid-row: 1;
     }
 
-    body > header nav .user-card button.logout {
+    body > header nav .account-card button.logout {
         display: none;
     }
 
@@ -168,6 +168,16 @@
 }
 
 @media (max-width: 40em) {
+    .class-description header .kebab {
+        bottom: auto;
+        top: 1rem;
+    }
+
+    .class-description header .kebab .menu {
+        bottom: auto;
+        top: calc(100% + 0.5rem);
+    }
+
     .class-description .details {
         grid-area: details;
         display: flex;
@@ -181,7 +191,7 @@
     }
 }
 
-/*Responsice hero*/
+/*Responsive hero*/
 
 @media (max-width: 46.5em) {
     .hero {
@@ -234,5 +244,13 @@
         min-width: 18rem;
         max-width: 18rem;
         width: 18rem;
+    }
+}
+
+/*Responsive Profile*/
+
+@media (max-width: 52em) {
+    .profile .panel {
+        grid-template-columns: 1fr;
     }
 }

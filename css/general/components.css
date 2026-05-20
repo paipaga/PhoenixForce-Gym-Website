@@ -1,20 +1,20 @@
-/*Enroll warning toast*/
+/*Warning*/
 
-.enroll-warning {
+.warning {
     position: fixed;
     bottom: 2rem;
     left: 50%;
     transform: translateX(-50%);
+    width: fit-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1.5rem;
+    white-space: normal;
+    text-align: center;
     background-color: var(--color-bg-advanced);
     color: var(--color-advanced);
     border: 1px solid var(--color-advanced);
     border-radius: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    margin: 0;
-    font-size: 0.95em;
     z-index: 1000;
-    white-space: nowrap;
-    animation: fade-in 0.4s ease forwards;
 }
 
 /*Logo*/
@@ -22,6 +22,13 @@
 .logo {
     font-family: var(--font-heading);
     color: var(--color-primary);
+}
+
+/*Admin Crown*/
+
+.admin-crown {
+    color: var(--color-primary);
+    font-size: 1.2rem;
 }
 
 /*Buttons*/
@@ -53,6 +60,12 @@
     transition: transform 0.2s ease, background-color 0.7s ease;
 }
 
+.btn.danger {
+    background-color: var(--color-bg-danger);
+    color: var(--color-danger-muted);
+    border-color: var(--color-danger-muted);
+}
+
 .btn:hover {
     color: var(--color-text-primary);
 }
@@ -68,6 +81,11 @@
 .btn.terciary:hover {
     transform: translateY(-1px);
     background-color: var(--color-primary);
+}
+
+.btn.danger:hover {
+    background-color: var(--color-bg-danger-muted);
+    color: var(--color-danger);
 }
 
 /*Return Button*/
@@ -153,7 +171,7 @@
 }
 
 .class-card .thumbnail {
-    background-color: #2E2E1A;
+    background-color: var(--color-thumb);
     border-radius: 1em 1em 0 0;
     height: 12em;
     padding: 0;
@@ -234,7 +252,6 @@
     content: " left";
 }
 
-
 /*Class Weekly Schedule*/
 
 .schedule {
@@ -300,12 +317,10 @@
     position: relative;
 }
 
-.admin-crown {
+.info-box .admin-crown {
     position: absolute;
     top: 0.6rem;
     left: 0.7rem;
-    color: var(--color-primary);
-    font-size: 1.2rem;
 }
 
 .info-box h2 {
@@ -339,6 +354,12 @@
     height: auto;
 }
 
+.trainer-card .admin-crown {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.7rem;
+}
+
 .trainer-card a {
     grid-area: img;
 }
@@ -365,12 +386,14 @@
     align-self: flex-start;
 }
 
-.user-card {
+/*Account Card (top right when logged in)*/
+
+.account-card {
     align-items: center;
     display: flex;
 }
 
-.user-card .link img {
+.account-card .link img {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -378,34 +401,50 @@
     border: 1px solid transparent;
 }
 
-.user-card .link img:hover {
-    border-color: var(--color-text-primary);
+.account-card .link img:hover {
+    border-color: var(--color-primary);
 }
 
-.user-card form button.logout {
+.account-card form button.logout {
     background: none;
     border: none;
     font-size: 0.9em;
 }
 
-.user-card form button.logout:hover {
+.account-card form button.logout:hover {
     color: var(--color-text-primary);
 }
 
-/*Addiction Component*/
+/*Add Card*/
 
 .add-card {
-    border-style: none;
-    cursor: pointer;
-    transition: border-color 0.3s ease, transform 0.3s ease;
+    width: 100%;
+    margin: 0;
+    max-width: 20em;
+    min-height: 26em;
+    border-radius: 1em;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1em;
+    justify-content: center;
+    align-items: center;
 }
 
-.add-card:hover .add-circle {
+.add-card:hover {
+    transform: translateY(-5px);
+}
+
+.add-card:hover .circle {
     border-color: var(--color-primary);
     color: var(--color-primary);
 }
 
-.add-card .add-circle {
+.add-card .circle {
     width: 200px;
     height: 200px;
     margin-bottom: 1em;
@@ -417,4 +456,186 @@
     color: var(--color-text-muted);
     font-size: 3rem;
     transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+/*User Card*/
+
+.user-card {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    max-width: 20em;
+    min-height: 26em;
+    border-radius: 1em;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1.5em 1em;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.25em;
+}
+
+.user-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+}
+
+.user-card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-card h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    text-align: center;
+    width: 100%;
+    padding-top: 0.75em;
+    border-top: 1px solid var(--color-border);
+    margin-top: 0.5em;
+}
+
+.user-card .role {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    padding: 0.2em 0.75em;
+    margin: 0;
+}
+
+.user-card .description {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin: 0;
+    width: 100%;
+    padding-top: 0.6em;
+    border-top: 1px solid var(--color-border);
+    margin-top: 0.4em;
+}
+
+.user-card .admin-crown {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.7rem;
+}
+
+/* PopUp Component */
+
+.popUp {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 0.3s ease;
+}
+
+.popUp.open {
+    display: flex;
+}
+
+.popUp .body {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 26rem;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.popUp .body h2 {
+    color: var(--color-advanced);
+}
+
+.popUp .body p strong {
+    color: var(--color-text-primary);
+}
+
+.popUp .body .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/*Kebab Menu*/
+
+.kebab {
+    position: relative;
+}
+
+.kebab .toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.kebab .toggle:hover {
+    background: var(--color-bg);
+}
+
+.kebab .toggle .ti-dots-vertical { display: block; }
+.kebab .toggle .ti-x { display: none; }
+
+.kebab .toggle.open .ti-dots-vertical { display: none; }
+.kebab .toggle.open .ti-x { display: block; }
+
+.kebab .menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 10rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.kebab .menu.open {
+    display: block;
+}
+
+.kebab .item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: none;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: 0.9em;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.kebab .item:hover {
+    background: var(--color-border);
+}
+
+.kebab .item.danger {
+    color: var(--color-danger);
 }

@@ -1,12 +1,13 @@
 // Hamburguer toggle
 
-document.querySelectorAll('button[data-hamburguer]').forEach(btn => {
-    btn.addEventListener('click', () => {
+document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-hamburguer]');
+    if (btn) {
         const target = btn.nextElementSibling;
         if (!target) return;
         target.classList.toggle('open');
         btn.classList.toggle('open');
-    });
+    }
 });
 
 // Main page
@@ -36,6 +37,21 @@ if (slides.length) {
     }, 5000);
 }
 
+// Error Warning
+
+let warningTimer = null;
+function showWarning(message) {
+    const existing = document.querySelector('.warning');
+    if (existing) existing.remove();
+    clearTimeout(warningTimer);
+
+    const warning = document.createElement('p');
+    warning.className = 'warning';
+    warning.textContent = message;
+    document.body.appendChild(warning);
+    warningTimer = setTimeout(() => warning.remove(), 5000);
+}
+
 // Avatar file-input preview
 
 function setupAvatarPreview(input, label, onLoad) {
@@ -43,7 +59,7 @@ function setupAvatarPreview(input, label, onLoad) {
         const file = this.files[0];
         if (!file) return;
         if (!file.type.startsWith('image/')) {
-            alert('Please select an image file.');
+            showWarning('Please select an image file.');
             this.value = '';
             return;
         }
@@ -66,7 +82,6 @@ const loginForm = document.querySelector('form.login');
 if (loginForm) {
     loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.error');
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {
@@ -76,8 +91,7 @@ if (loginForm) {
                     const messages = {
                         invalid_credentials: 'Invalid username or password.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -94,7 +108,6 @@ const registerForm = document.querySelector('form.register');
 if (registerForm) {
     registerForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.error');
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {
@@ -111,8 +124,7 @@ if (registerForm) {
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -127,12 +139,13 @@ if (editToggle) {
     const profileImg = profileInfo.querySelector('img');
     const avatarLabel = profileEdit.querySelector('.avatar label');
     const profilePic = document.querySelector('#profilepic');
+    const editToggleLabel = editToggle.querySelector('span');
     let originalSrc = profileImg.src;
 
     if (profileEdit.style.display !== 'none') {
         profileEdit.style.display = 'block';
         profileEdit.closest('.profile').classList.add('editing');
-        editToggle.textContent = 'Cancel';
+        editToggleLabel.textContent = 'Cancel';
     }
 
     editToggle.addEventListener('click', function () {
@@ -140,7 +153,7 @@ if (editToggle) {
         if (isEditing) {
             profileEdit.style.display = 'block';
             profileEdit.closest('.profile').classList.add('editing');
-            editToggle.textContent = 'Cancel';
+            editToggleLabel.textContent = 'Cancel';
         } else {
             profileImg.src = originalSrc;
             avatarLabel.style.backgroundImage = '';
@@ -148,7 +161,7 @@ if (editToggle) {
             profilePic.value = '';
             profileEdit.style.display = 'none';
             profileEdit.closest('.profile').classList.remove('editing');
-            editToggle.textContent = 'Edit Profile';
+            editToggleLabel.textContent = 'Edit Profile';
         }
     });
 
@@ -157,7 +170,6 @@ if (editToggle) {
     }
 
     const profileForm = profileEdit.querySelector('form');
-    const profileErrorEl = profileEdit.querySelector('.error');
 
     profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -181,8 +193,7 @@ if (editToggle) {
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
-                    profileErrorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    profileErrorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -207,6 +218,8 @@ if (classPic) {
         const reader = new FileReader();
         reader.onload = e => {
             thumbLabel.style.backgroundImage = `url(${e.target.result})`;
+            thumbLabel.style.backgroundSize = 'cover';
+            thumbLabel.style.backgroundPosition = 'center';
             thumbLabel.querySelector('.placeholder').style.display = 'none';
         };
         reader.readAsDataURL(file);
@@ -253,18 +266,16 @@ const createClassForm = document.querySelector('.create-class-form');
 if (createClassForm) {
     createClassForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.create-error');
 
         const scheduleEntries = Array.from(document.querySelectorAll('#schedule-list .schedule-entry'));
         const seen = new Set();
         for (const entry of scheduleEntries) {
             const weekday = entry.querySelector('select').value;
             const time = entry.querySelector('input[type="time"]').value;
-            
+
             const key = `${weekday}|${time}`;
             if (seen.has(key)) {
-                errorEl.textContent = 'Two schedule slots cannot have the same day and time.';
-                errorEl.style.display = '';
+                showWarning('Two schedule slots cannot have the same day and time.');
                 return;
             }
             seen.add(key);
@@ -281,8 +292,7 @@ if (createClassForm) {
                         invalid: 'Please fill in all required fields correctly.',
                         unauthorized: 'You do not have permission to do this.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -302,27 +312,25 @@ document.querySelectorAll('.toggle-password').forEach(btn => {
     });
 });
 
-// Delete profile (admin only)
+// PopUp handling
 
-const deleteToggle = document.querySelector('#delete-toggle');
-if (deleteToggle) {
-    const deleteModal = document.querySelector('#delete-popUp');
-    const deleteCancel = document.querySelector('#delete-cancel');
-    const deleteConfirm = document.querySelector('#delete-confirm');
+const popUp = document.querySelector('.delete.popUp');
+const popUpToggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
+
+if (popUp && popUpToggle) {
+    const cancel = popUp.querySelector('#cancel');
+    const confirm = popUp.querySelector('#confirm');
     const deleteForm = document.querySelector('#delete-form');
 
-    deleteToggle.addEventListener('click', e => {
-        e.preventDefault();
-        deleteModal.classList.add('open');
-    });
+    const openPopUp = () => popUp.classList.add('open');
+    const closePopUp = () => popUp.classList.remove('open');
 
-    deleteCancel.addEventListener('click', () => deleteModal.classList.remove('open'));
+    popUpToggle.addEventListener('click', openPopUp);
+    if (cancel) cancel.addEventListener('click', closePopUp);
+    popUp.addEventListener('click', e => { if (e.target === popUp) closePopUp(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopUp(); });
 
-    deleteModal.addEventListener('click', e => {
-        if (e.target === deleteModal) deleteModal.classList.remove('open');
-    });
-
-    deleteConfirm.addEventListener('click', () => deleteForm.submit());
+    if (confirm && deleteForm) confirm.addEventListener('click', () => deleteForm.submit());
 }
 
 // Class page
@@ -343,11 +351,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     if (data.error === 'Not logged in') {
                         window.location.href = 'login.php';
                     } else {
-                        const warning = document.createElement('p');
-                        warning.className = 'enroll-warning';
-                        warning.textContent = data.error;
-                        document.body.appendChild(warning);
-                        setTimeout(() => warning.remove(), 3500);
+                        showWarning(data.error);
                     }
                     return;
                 }

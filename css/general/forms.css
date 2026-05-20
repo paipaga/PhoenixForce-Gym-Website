@@ -52,6 +52,75 @@ form .group textarea {
     min-height: 6em;
 }
 
+form .group input[type="checkbox"] {
+    display: none;
+}
+
+/*Pill Checkboxes*/
+
+form .group label:has(input[type="checkbox"]):not(.toggle-label) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35em 1em;
+    border: 1.5px solid var(--color-border-input);
+    border-radius: 2em;
+    background-color: var(--color-bg-card);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: 0.9em;
+    user-select: none;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+form .group label:has(input[type="checkbox"]):not(.toggle-label):hover {
+    border-color: var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+form .group label:has(input[type="checkbox"]:checked):not(.toggle-label) {
+    background-color: var(--color-bg-intermediate);
+    border-color: var(--color-bg-intermediate);
+    color: var(--color-intermediate);
+    font-weight: 600;
+}
+
+/*Toggle Checkboxes*/
+
+form .group:has(.toggle-label) {
+    align-items: start;
+}
+
+form .group .toggle-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-size: 0.95em;
+    user-select: none;
+    transition: color 0.15s;
+}
+
+form .group .toggle-label::after {
+    content: '';
+    flex-shrink: 0;
+    width: 2.8em;
+    height: 1.5em;
+    border-radius: 1em;
+    background-color: var(--color-border-input);
+    background-image: radial-gradient(circle, var(--color-bg) 42%, transparent 44%);
+    background-size: 1.3em 1.3em;
+    background-repeat: no-repeat;
+    background-position: 0.15em center;
+    transition: background-color 0.15s ease, background-position 0.15s ease;
+}
+
+form .group .toggle-label:has(input[type="checkbox"]:checked)::after {
+    background-color: var(--color-primary);
+    background-position: calc(100% - 0.15em) center;
+}
+
 form .group input:focus, form .group textarea:focus  {
     outline: none;
     border-color: var(--color-primary);
@@ -89,7 +158,6 @@ form .group .password-wrapper .toggle-password:hover {
 form .group .password-wrapper .toggle-password i {
     font-size: 1.2em;
 }
-
 
 /*Photo Input*/
 

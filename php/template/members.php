@@ -22,28 +22,29 @@
             <?php output_member_card($user, $isAdmin); ?>
         <?php } ?>
         <?php if ($isAdmin) { ?>
-            <a href="register.php" class="info-box add-card">
-                <div class="add-circle">
+            <a href="register.php" class="add-card">
+                <div class="circle">
                     <i class="ti ti-plus"></i>
                 </div>
-                <h2>Add Member</h2>
+                <h2>Create Member</h2>
             </a>
         <?php } ?>
     </section>
 <?php } ?>
 
 <?php function output_member_card($user, $isAdmin = false) { ?>
-    <section class="info-box">
+    <a href="profile.php?user_id=<?= urlencode($user->id) ?>" class="user-card">
         <?php if ($isAdmin && $user->isAdmin) { ?>
             <i class="ti ti-crown admin-crown"></i>
         <?php } ?>
-        <a href="profile.php?user_id=<?= urlencode($user->id) ?>">
-            <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
-        </a>
+
+        <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
+
         <h2><?= htmlspecialchars($user->name) ?></h2>
+        
+        <p class="role"><?= $user instanceof Trainer ? 'Trainer' : 'Member' ?></p> 
         <?php if ($user instanceof Trainer) { ?>
-            <p class="role">Trainer</p>
             <p class="description"><?= htmlspecialchars($user->bio) ?></p>
         <?php } ?>
-    </section>
+    </a>
 <?php } ?>
