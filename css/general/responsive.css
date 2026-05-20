@@ -246,3 +246,16 @@
         width: 18rem;
     }
 }
+
+/*Responsive Profile*/
+
+@media (max-width: 52em) {
+    .profile {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "info"
+            "edit"
+            "classes";
+    }
+}

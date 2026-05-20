@@ -125,7 +125,7 @@
 
             <?php if($isAdmin) { ?>
 		        <div class="group col2">
-			        <label class= "checkbox-label" for="isTrainer">
+			        <label class="toggle-label" for="isTrainer">
 				        Trainer<input type="checkbox" id="isTrainer" name="isTrainer" <?= ($user instanceof Trainer) ? 'checked' : '' ?>>
 			        </label>
 		        </div>
@@ -133,7 +133,7 @@
 
             <?php if($isAdmin && !$isOwner) { ?>
 		        <div class="group col2">
-			        <label class= "checkbox-label" for="isAdmin">
+			        <label class="toggle-label" for="isAdmin">
 				        Admin<input type="checkbox" id="isAdmin" name="isAdmin" <?= $user->isAdmin ? 'checked' : '' ?>>
 			        </label>
 		        </div>
@@ -153,7 +153,7 @@
                     <label>Specializations</label>
                     <div class="specializations">
                         <?php foreach ($categories as $category) { ?>
-                            <label class="checkbox-label">
+                            <label>
                                 <input type="checkbox" name="specializations[]"
                                     value="<?= htmlspecialchars($category->name) ?>"
                                     <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>

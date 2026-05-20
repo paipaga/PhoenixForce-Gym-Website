@@ -15,14 +15,6 @@
     font-size: 4em;
 }
 
-/*Kebab Menu*/
-
-.class-description header .kebab {
-    position: absolute;
-    bottom: 1rem;
-    right: 1.2rem;
-}
-
 /*Description*/
 
 .class-description .about {
