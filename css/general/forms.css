@@ -73,7 +73,7 @@ form .group label:has(input[type="checkbox"]):not(.toggle-label) {
 }
 
 form .group label:has(input[type="checkbox"]):not(.toggle-label):hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-border-input);
     color: var(--color-text-primary);
 }
 
