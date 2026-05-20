@@ -218,6 +218,8 @@ if (classPic) {
         const reader = new FileReader();
         reader.onload = e => {
             thumbLabel.style.backgroundImage = `url(${e.target.result})`;
+            thumbLabel.style.backgroundSize = 'cover';
+            thumbLabel.style.backgroundPosition = 'center';
             thumbLabel.querySelector('.placeholder').style.display = 'none';
         };
         reader.readAsDataURL(file);
