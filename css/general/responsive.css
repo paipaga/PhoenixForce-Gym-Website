@@ -250,12 +250,7 @@
 /*Responsive Profile*/
 
 @media (max-width: 52em) {
-    .profile {
+    .profile .panel {
         grid-template-columns: 1fr;
-        grid-template-areas:
-            "header"
-            "info"
-            "edit"
-            "classes";
     }
 }

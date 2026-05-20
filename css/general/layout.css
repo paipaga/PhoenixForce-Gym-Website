@@ -311,23 +311,35 @@ main > header {
 /*Profile Layout*/
 
 .profile {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-        "header header"
-        "info edit"
-        "classes classes";
-    gap: 0.5rem 1rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .profile > header {
-    grid-area: header;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0em 1em;
     margin-top: 1em;
+}
+
+.profile .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    position: relative;
+}
+
+.profile .panel > .kebab {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.profile .panel > .kebab .menu {
+    top: unset;
+    bottom: calc(100% + 0.5rem);
 }
 
 .profile .info-box {
@@ -343,7 +355,7 @@ main > header {
 }
 
 .profile.editing .info-box {
-    grid-column: info;
+    grid-column: 1;
 }
 
 .profile .info-box > img {
@@ -389,7 +401,6 @@ main > header {
 }
 
 .profile .edit {
-    grid-area: edit;
     padding: 1.8rem;
 }
 

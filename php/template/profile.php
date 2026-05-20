@@ -7,21 +7,15 @@
         <section class="profile">
             <header>
                 <h1><?= $isOwner ? 'My Profile' : 'Profile' ?></h1>
-                <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
-                    <button class="btn secondary" id="edit-toggle">Edit Profile</button>
-                <?php } ?>
-                <?php if (!$isOwner && $isAdmin && !$user->isAdmin) {?>
-                    <form method="post" action="../actions/action_delete_user.php" id="delete-form">
-                        <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                        <button type="button" class="btn danger popUp-toggle">Delete Profile</button>
-                    </form>
-                <?php } ?>
             </header>
-            <?php output_profile_info($user, $db, $isAdmin); ?>
+            <div class="panel">
+                <?php output_profile_info($user, $db, $isAdmin); ?>
 
-            <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
-                <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
-            <?php } ?>
+                <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
+                    <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
+                    <?php output_kebab_menu($user, $db, $isAdmin, $isOwner); ?>
+                <?php } ?>
+            </div>
 
             <?php if ($user instanceof Trainer) { ?>
                 <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
@@ -43,7 +37,7 @@
     </main>
 <?php } ?>
 
-<?php function output_profile_info($user, $db, $isAdmin = false) { ?>
+<?php function output_profile_info($user, $db, $isAdmin) { ?>
     <div class="info-box">
         <?php if ($isAdmin && $user->isAdmin) { ?>
             <i class="ti ti-crown admin-crown"></i>
@@ -205,5 +199,27 @@
                 <?php } ?>
             </section>
         <?php } ?>
+    </div>
+<?php } ?>
+
+<?php function output_kebab_menu($user, $db, $isAdmin, $isOwner) { ?>
+    <div class="actions kebab">
+        <button type="button" class="toggle btn secondary" data-hamburguer>
+            <i class="ti ti-dots-vertical"></i>
+            <i class="ti ti-x"></i>
+        </button>
+        <div class="menu">
+            <button type="button" class="item" id="edit-toggle">
+                <i class="ti ti-pencil"></i> <span>Edit Profile</span>
+            </button>
+            <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
+                <form method="post" action="../actions/action_delete_user.php" id="delete-form">
+                    <input type="hidden" name="user_id" value="<?= $user->id ?>">
+                    <button type="button" class="item danger" id="delete-toggle">
+                        <i class="ti ti-trash"></i> Delete Profile
+                    </button>
+                </form>
+            <?php } ?>
+        </div>
     </div>
 <?php } ?>

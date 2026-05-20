@@ -574,9 +574,14 @@
 
 /*Kebab Menu*/
 
+.kebab {
+    position: relative;
+}
+
 .kebab .toggle {
     width: 2.4rem;
     height: 2.4rem;
+    padding: 0;
     border-radius: 50%;
     border: none;
     font-size: 1.2em;

@@ -139,12 +139,13 @@ if (editToggle) {
     const profileImg = profileInfo.querySelector('img');
     const avatarLabel = profileEdit.querySelector('.avatar label');
     const profilePic = document.querySelector('#profilepic');
+    const editToggleLabel = editToggle.querySelector('span');
     let originalSrc = profileImg.src;
 
     if (profileEdit.style.display !== 'none') {
         profileEdit.style.display = 'block';
         profileEdit.closest('.profile').classList.add('editing');
-        editToggle.textContent = 'Cancel';
+        editToggleLabel.textContent = 'Cancel';
     }
 
     editToggle.addEventListener('click', function () {
@@ -152,7 +153,7 @@ if (editToggle) {
         if (isEditing) {
             profileEdit.style.display = 'block';
             profileEdit.closest('.profile').classList.add('editing');
-            editToggle.textContent = 'Cancel';
+            editToggleLabel.textContent = 'Cancel';
         } else {
             profileImg.src = originalSrc;
             avatarLabel.style.backgroundImage = '';
@@ -160,7 +161,7 @@ if (editToggle) {
             profilePic.value = '';
             profileEdit.style.display = 'none';
             profileEdit.closest('.profile').classList.remove('editing');
-            editToggle.textContent = 'Edit Profile';
+            editToggleLabel.textContent = 'Edit Profile';
         }
     });
 
