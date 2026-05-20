@@ -8,7 +8,7 @@
             <?php output_class_header($class, $isAdmin); ?>
 
             <h1 class="details-h1">Details</h1>
-            <?php output_class_details($class); ?>
+            <?php output_class_details($class, $db); ?>
 
             <h1 class="trainer-h1">Trainer</h1>
             <?php output_class_trainer($class, $isAdmin, $db); ?>
@@ -61,7 +61,7 @@
     </header>
 <?php } ?>
 
-<?php function output_class_details($class) { ?>
+<?php function output_class_details($class, $db) { ?>
     <div class="details">
         <div class="info-box duration">
             <h2>Duration</h2>
@@ -78,7 +78,14 @@
             <span class="badge <?= htmlspecialchars($class->difficulty) ?>"><?= htmlspecialchars(ucfirst($class->difficulty)) ?></span>
         </div>
 
-        <a href="#" class="btn secondary">Enroll now</a>
+        <div class="info-box categories">
+            <h2>Categories</h2>
+            <div class="tags">
+                <?php foreach ($class->getCategories($db) as $category) { ?>
+                    <span class="badge intermediate"><?= htmlspecialchars(ucfirst($category->name)) ?></span>
+                <?php } ?>
+            </div>
+        </div>
     </div>
 <?php } ?>
 

@@ -136,7 +136,7 @@ main > header {
     grid-template-rows: 1fr 1fr;
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "duration difficulty"
-        "capacity enroll";
+        "capacity categories";
     gap: 1rem;
     height: 100%;
 }
@@ -153,14 +153,18 @@ main > header {
     grid-area: difficulty;
 }
 
-.class-description .details .btn {
-    grid-area: enroll;
-    text-align: center;
-    align-content: center;
+.class-description .details .categories {
+    grid-area: categories;
 }
 
-.class-description .details .info-box,
-.class-description .details .btn {
+.class-description .details .categories .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: space-evenly;
+}
+
+.class-description .details .info-box {
     height: 100%;
 }
 
