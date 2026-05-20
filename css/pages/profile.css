@@ -9,7 +9,7 @@
     align-items: start;
 }
 
-.profile>header {
+.profile > header {
     grid-area: header;
     display: flex;
     align-items: center;
@@ -18,7 +18,7 @@
     margin-top: 1em;
 }
 
-.profile>header #delete-toggle {
+.profile > header #delete-toggle {
     background-color: var(--color-bg-advanced);
     color: var(--color-advanced)
 }
@@ -128,6 +128,10 @@
 
 .profile .classes {
     grid-area: classes;
+}
+
+.profile .card-grid .add-card {
+    grid-column: unset;
 }
 
 .profile .classes>h1 {

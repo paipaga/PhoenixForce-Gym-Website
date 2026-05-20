@@ -17,7 +17,6 @@
             <?php output_class_info($trainers, $allCategories, $class, $classCategories, $defaultTrainerId); ?>
             <?php output_class_schedule($schedules); ?>
 
-            <p class="error create-error" style="display: none;"></p>
             <button type="submit" class="btn primary create-submit">
                 <?= $isEdit ? 'Save Changes' : 'Create Class' ?>
             </button>

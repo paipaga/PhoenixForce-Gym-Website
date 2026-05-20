@@ -13,12 +13,12 @@
         justify-self: center;
     }
 
-    body > header nav .user-card {
+    body > header nav .account-card {
         grid-column: 3;
         grid-row: 1;
     }
 
-    body > header nav .user-card button.logout {
+    body > header nav .account-card button.logout {
         display: none;
     }
 

@@ -55,16 +55,6 @@
 			</div>
 		</div>
 
-		<?php if($isAdmin) { ?>
-		<div class="group col2">
-			<label class= "checkbox-label" for="isTrainer">
-				Trainer<input type="checkbox" id="isTrainer" name="isTrainer">
-			</label>
-		</div>
-		<?php } ?>
-
-		<p class="error col2" style="display: none;"></p>
-
 		<button type="submit" class="btn primary col2">Create Account</button>
     </form>
 <?php } ?>

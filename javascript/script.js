@@ -36,6 +36,21 @@ if (slides.length) {
     }, 5000);
 }
 
+// Error Warning
+
+let warningTimer = null;
+function showWarning(message) {
+    const existing = document.querySelector('.warning');
+    if (existing) existing.remove();
+    clearTimeout(warningTimer);
+
+    const warning = document.createElement('p');
+    warning.className = 'warning';
+    warning.textContent = message;
+    document.body.appendChild(warning);
+    warningTimer = setTimeout(() => warning.remove(), 5000);
+}
+
 // Avatar file-input preview
 
 function setupAvatarPreview(input, label, onLoad) {
@@ -43,7 +58,7 @@ function setupAvatarPreview(input, label, onLoad) {
         const file = this.files[0];
         if (!file) return;
         if (!file.type.startsWith('image/')) {
-            alert('Please select an image file.');
+            showWarning('Please select an image file.');
             this.value = '';
             return;
         }
@@ -66,7 +81,6 @@ const loginForm = document.querySelector('form.login');
 if (loginForm) {
     loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.error');
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {
@@ -76,8 +90,7 @@ if (loginForm) {
                     const messages = {
                         invalid_credentials: 'Invalid username or password.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -94,7 +107,6 @@ const registerForm = document.querySelector('form.register');
 if (registerForm) {
     registerForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.error');
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {
@@ -111,8 +123,7 @@ if (registerForm) {
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -157,7 +168,6 @@ if (editToggle) {
     }
 
     const profileForm = profileEdit.querySelector('form');
-    const profileErrorEl = profileEdit.querySelector('.error');
 
     profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -181,8 +191,7 @@ if (editToggle) {
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
                     };
-                    profileErrorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    profileErrorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -253,18 +262,16 @@ const createClassForm = document.querySelector('.create-class-form');
 if (createClassForm) {
     createClassForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const errorEl = this.querySelector('.create-error');
 
         const scheduleEntries = Array.from(document.querySelectorAll('#schedule-list .schedule-entry'));
         const seen = new Set();
         for (const entry of scheduleEntries) {
             const weekday = entry.querySelector('select').value;
             const time = entry.querySelector('input[type="time"]').value;
-            
+
             const key = `${weekday}|${time}`;
             if (seen.has(key)) {
-                errorEl.textContent = 'Two schedule slots cannot have the same day and time.';
-                errorEl.style.display = '';
+                showWarning('Two schedule slots cannot have the same day and time.');
                 return;
             }
             seen.add(key);
@@ -281,8 +288,7 @@ if (createClassForm) {
                         invalid: 'Please fill in all required fields correctly.',
                         unauthorized: 'You do not have permission to do this.',
                     };
-                    errorEl.textContent = messages[data.error] ?? 'Something went wrong. Please try again.';
-                    errorEl.style.display = '';
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -343,11 +349,7 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     if (data.error === 'Not logged in') {
                         window.location.href = 'login.php';
                     } else {
-                        const warning = document.createElement('p');
-                        warning.className = 'enroll-warning';
-                        warning.textContent = data.error;
-                        document.body.appendChild(warning);
-                        setTimeout(() => warning.remove(), 3500);
+                        showWarning(data.error);
                     }
                     return;
                 }

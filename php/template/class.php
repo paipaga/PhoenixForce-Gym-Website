@@ -11,7 +11,7 @@
             <?php output_class_details($class); ?>
 
             <h1 class="trainer-h1">Trainer</h1>
-            <?php output_class_trainer($class, $db); ?>
+            <?php output_class_trainer($class, $isAdmin, $db); ?>
 
             <h1 class="schedule-h1">Weekly Schedule</h1>
             <?php output_class_schedule($class, $userId, $db); ?>
@@ -72,10 +72,13 @@
     </div>
 <?php } ?>
 
-<?php function output_class_trainer($class, $db) { ?>
+<?php function output_class_trainer($class, $isAdmin, $db) { ?>
 
     <div class="trainer">
         <section class="trainer-card info-box">
+            <?php if ($isAdmin && $class->getTrainer($db)->isAdmin) { ?>
+                <i class="ti ti-crown admin-crown"></i>
+            <?php } ?>
             <a href="profile.php?user_id=<?= urlencode($class->getTrainer($db)->id) ?>">
                 <img src="<?= getAvatar($class->getTrainer($db)->id) ?>" alt="<?= htmlspecialchars($class->getTrainer($db)->name) ?>">
             </a>

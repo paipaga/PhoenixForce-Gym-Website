@@ -24,7 +24,7 @@
             <?php } ?>
 
             <?php if ($user instanceof Trainer) { ?>
-                <?php output_trainer_classes($classes, $user->id, $isAdmin); ?>
+                <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
             <?php } ?>
         </section>
 
@@ -165,15 +165,13 @@
                 </div>
             </div>
 
-            <p class="error col2" style="display: none;"></p>
-
             <input type="hidden" name="user_id" value="<?= $user->id ?>">
             <button type="submit" class="btn primary col2">Save Changes</button>
         </form>
     </div>
 <?php } ?>
 
-<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false) { ?>
+<?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false, $db) { ?>
     <div class="classes">
         <h1>Classes</h1>
         <?php if (empty($classes) && !$canCreate) { ?>
@@ -188,19 +186,21 @@
                         </div>
                         <div class="body">
                             <h2 class="title"><?= htmlspecialchars($class->name) ?></h2>
+
                             <p class="description"><?= htmlspecialchars($class->descriptionShort) ?></p>
                             <footer>
+                                <span class="spots"><?= ($class->getSchedules($db)[0]->instances[0] ?? null)?->spotsLeft ?? '' ?></span>
                                 <a href="class.php?class_id=<?= urlencode($class->id) ?>" class="btn secondary">Details</a>
                             </footer>
                         </div>
                     </article>
                 <?php } ?>
                 <?php if ($canCreate) { ?>
-                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="info-box add-card">
-                        <div class="add-circle">
+                    <a href="create_class.php?trainer=<?= urlencode($trainerId) ?>" class="add-card">
+                        <div class="circle">
                             <i class="ti ti-plus"></i>
                         </div>
-                        <h2>Add Class</h2>
+                        <h2>Create Class</h2>
                     </a>
                 <?php } ?>
             </section>
