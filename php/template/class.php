@@ -128,7 +128,7 @@
                         $label = $slot->spotsLeft . ' spots';
                     }
             ?>
-                <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>">
+                <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>" data-capacity="<?= $class->capacity ?>">
                     <div class="lesson-main">
                         <div>
                             <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
@@ -142,34 +142,68 @@
                                     <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                     <button type="submit" class="btn secondary">Unenroll</button>
                                 </form>
-                            <?php } elseif ($slot->spotsLeft > 0 && !$isOwnTrainer && !$isAdmin) { ?>
+                            <?php } elseif ($slot->spotsLeft > 0 && !$isOwnTrainer) { ?>
                                 <form action="../actions/action_enroll.php" method="post"
                                     class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
                                     <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
                                     <button type="submit" class="btn secondary">Enroll</button>
                                 </form>
-                            <?php } elseif (!$isOwnTrainer && !$isAdmin) { ?>
+                            <?php } elseif (!$isOwnTrainer) { ?>
                                 <button class="btn secondary" disabled>Full</button>
                             <?php } ?>
                         </div>
                     </div>
                     <?php if ($canSeeAttendees) {
                         $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
+                        $trainerId = $class->getTrainer($db)->id;
                     ?>
-                        <details class="attendees">
+                        <details class="attendees-details">
                             <summary><?= count($attendees) ?> enrolled</summary>
-                            <?php if (empty($attendees)) { ?>
-                                <p class="no-attendees">No one enrolled yet.</p>
-                            <?php } else { ?>
-                                <ul>
-                                    <?php foreach ($attendees as $a) { ?>
-                                        <li>
+                            <div class="attendees">
+                                <?php foreach ($attendees as $a) { ?>
+                                    <div class="attendee-wrap">
+                                        <button class="attendee-toggle" data-hamburguer title="<?= htmlspecialchars($a['name']) ?>">
                                             <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
-                                            <span><?= htmlspecialchars($a['name']) ?></span>
-                                        </li>
-                                    <?php } ?>
-                                </ul>
-                            <?php } ?>
+                                        </button>
+                                        <div class="attendee-menu">
+                                            <?php if ($isAdmin) { ?>
+                                                <button class="item danger" data-remove-enrollment
+                                                    data-instance-id="<?= $slot->id ?>"
+                                                    data-user-id="<?= htmlspecialchars($a['id']) ?>">
+                                                    <i class="ti ti-user-minus"></i> Remove
+                                                </button>
+                                            <?php } ?>
+                                            <a href="profile.php?user_id=<?= urlencode($a['id']) ?>" class="item">
+                                                <i class="ti ti-user"></i> See profile
+                                            </a>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                                <?php if ($isAdmin) {
+                                    $enrolledIds = array_column($attendees, 'id');
+                                    $enrollable = [];
+                                    foreach (User::getAll($db) as $u) {
+                                        if (in_array($u->id, $enrolledIds)) continue;
+                                        if ($u->id === $trainerId) continue;
+                                        if ($u->id === $userId) continue;
+                                        $enrollable[] = ['id' => $u->id, 'name' => $u->name];
+                                    }
+                                ?>
+                                    <div class="attendee-wrap add-wrap">
+                                        <button class="add-enrollment-btn" data-add-toggle
+                                            data-instance-id="<?= $slot->id ?>"
+                                            data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
+                                            <i class="ti ti-plus"></i>
+                                        </button>
+                                        <div class="add-enrollment-panel">
+                                            <select class="add-user-select">
+                                                <option value="" disabled selected>Select user...</option>
+                                            </select>
+                                            <button class="btn secondary add-user-btn" type="button">Add</button>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                            </div>
                         </details>
                     <?php } ?>
                 </section>
