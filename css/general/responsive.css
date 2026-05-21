@@ -254,3 +254,16 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Responsive Create Class*/
+
+@media (max-width: 52em) {
+    .create-class {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "thumb"
+            "info"
+            "schedule"
+            "submit";
+    }
+}

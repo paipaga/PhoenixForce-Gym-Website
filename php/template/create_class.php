@@ -6,7 +6,7 @@
     <main>
         <a href="<?= $isEdit ? 'class.php?class_id=' . urlencode($class->id) : 'classes.php' ?>" class="return-btn">&larr;</a>
 
-        <form class="create-class-form" action="../actions/action_create_class.php"
+        <form class="create-class" action="../actions/action_create_class.php"
               method="post" enctype="multipart/form-data">
 
             <?php if ($isEdit) { ?>
@@ -29,8 +29,8 @@
     $imgPath = $isEdit ? '../database/images/classes/' . $class->id . '.jpg' : '';
     $hasImage = $isEdit && file_exists($imgPath);
 ?>
-    <div class="create-thumb">
-        <label for="classpic" class="create-thumb-label"
+    <div class="thumb">
+        <label for="classpic"
             <?php if ($hasImage) { ?>
                 style="background-image: url('<?= getClassImage($class->id) ?>'); background-size: cover; background-position: center;"
             <?php } ?>>
@@ -45,7 +45,7 @@
 <?php function output_class_info($trainers, $allCategories, $class, $classCategories, $defaultTrainerId) {
     $isEdit = $class !== null;
 ?>
-    <div class="create-info">
+    <div class="info">
         <div class="group">
             <label for="name">Class Name</label>
             <input type="text" id="name" name="name"
@@ -68,36 +68,38 @@
 
         <div class="group">
             <label for="capacity">Capacity</label>
-            <input type="number" id="capacity" name="capacity" min="1" max="200"
+            <input type="number" id="capacity" name="capacity" min="4" max="30"
                    value="<?= $isEdit ? $class->capacity : '' ?>" placeholder="20" required>
         </div>
 
         <div class="group">
             <label for="duration">Duration (minutes)</label>
-            <input type="number" id="duration" name="duration" min="15" max="300" step="5"
+            <input type="number" id="duration" name="duration" min="20" max="180"
                    value="<?= $isEdit ? $class->duration : '' ?>" placeholder="60" required>
-        </div>
-
-        <div class="group">
-            <label>Categories</label>
-            <?php foreach ($allCategories as $category) { ?>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="categories[]"
-                           value="<?= htmlspecialchars($category->name) ?>"
-                           <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
-                    <?= htmlspecialchars(ucfirst($category->name)) ?>
-                </label>
-            <?php } ?>
         </div>
 
         <div class="group">
             <label for="difficulty">Difficulty</label>
             <select id="difficulty" name="difficulty" required>
                 <option value="" <?= !$isEdit ? '' : 'style="display:none"' ?>>Select difficulty</option>
-                <option value="beginner"     <?= $isEdit && $class->difficulty === 'beginner'     ? 'selected' : '' ?>>Beginner</option>
+                <option value="beginner" <?= $isEdit && $class->difficulty === 'beginner' ? 'selected' : '' ?>>Beginner</option>
                 <option value="intermediate" <?= $isEdit && $class->difficulty === 'intermediate' ? 'selected' : '' ?>>Intermediate</option>
-                <option value="advanced"     <?= $isEdit && $class->difficulty === 'advanced'     ? 'selected' : '' ?>>Advanced</option>
+                <option value="advanced" <?= $isEdit && $class->difficulty === 'advanced' ? 'selected' : '' ?>>Advanced</option>
             </select>
+        </div>
+
+        <div class="group">
+            <label>Categories</label>
+            <div class="categories-list">
+                <?php foreach ($allCategories as $category) { ?>
+                    <label>
+                        <input type="checkbox" name="categories[]"
+                               value="<?= htmlspecialchars($category->name) ?>"
+                               <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
+                        <?= htmlspecialchars(ucfirst($category->name)) ?>
+                    </label>
+                <?php } ?>
+            </div>
         </div>
 
         <div class="group">
@@ -116,17 +118,17 @@
 <?php } ?>
 
 <?php function output_class_schedule($schedules) { ?>
-    <div class="create-schedule-section">
-        <div class="schedule-header">
+    <div class="schedule">
+        <header>
             <h2>Weekly Schedule</h2>
             <button type="button" class="btn secondary" id="add-schedule">+ Add slot</button>
-        </div>
+        </header>
 
-        <div id="schedule-list">
+        <div class="list">
             <?php
             $slots = (!empty($schedules)) ? $schedules : [['weekday' => 'monday', 'start_time' => '09:00']];
             foreach ($slots as $i => $slot) { ?>
-                <div class="schedule-entry">
+                <div class="entry">
                     <select name="schedules[<?= $i ?>][weekday]" required>
                         <?php foreach (['monday','tuesday','wednesday','thursday','friday','saturday','sunday'] as $day) { ?>
                             <option value="<?= $day ?>" <?= ($slot['weekday'] ?? '') === $day ? 'selected' : '' ?>>

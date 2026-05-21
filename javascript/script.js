@@ -207,28 +207,17 @@ if (isTrainerCheckbox) {
     });
 }
 
-// Create class page Mister AI
+// Create class page
 
 const classPic = document.querySelector('#classpic');
 if (classPic) {
-    const thumbLabel = document.querySelector('.create-thumb-label');
-    classPic.addEventListener('change', function () {
-        const file = this.files[0];
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = e => {
-            thumbLabel.style.backgroundImage = `url(${e.target.result})`;
-            thumbLabel.style.backgroundSize = 'cover';
-            thumbLabel.style.backgroundPosition = 'center';
-            thumbLabel.querySelector('.placeholder').style.display = 'none';
-        };
-        reader.readAsDataURL(file);
-    });
+    const thumbLabel = document.querySelector('.create-class .thumb label');
+    setupAvatarPreview(classPic, thumbLabel);
 }
 
 const addScheduleBtn = document.querySelector('#add-schedule');
 if (addScheduleBtn) {
-    const scheduleList = document.querySelector('#schedule-list');
+    const scheduleList = document.querySelector('.create-class .schedule .list');
 
     const weekdayOptions = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
         .map(d => `<option value="${d}">${d[0].toUpperCase() + d.slice(1)}</option>`).join('');
@@ -244,7 +233,7 @@ if (addScheduleBtn) {
 
     addScheduleBtn.addEventListener('click', () => {
         const entry = document.createElement('div');
-        entry.className = 'schedule-entry';
+        entry.className = 'entry';
         entry.innerHTML = `
             <select required>${weekdayOptions}</select>
             <input type="time" value="09:00" required>
@@ -256,18 +245,18 @@ if (addScheduleBtn) {
 
     scheduleList.addEventListener('click', e => {
         if (e.target.classList.contains('remove-schedule')) {
-            e.target.closest('.schedule-entry').remove();
+            e.target.closest('.entry').remove();
             reindex();
         }
     });
 }
 
-const createClassForm = document.querySelector('.create-class-form');
+const createClassForm = document.querySelector('.create-class');
 if (createClassForm) {
     createClassForm.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const scheduleEntries = Array.from(document.querySelectorAll('#schedule-list .schedule-entry'));
+        const scheduleEntries = Array.from(document.querySelectorAll('.create-class .schedule .list .entry'));
         const seen = new Set();
         for (const entry of scheduleEntries) {
             const weekday = entry.querySelector('select').value;
@@ -289,7 +278,11 @@ if (createClassForm) {
                 } else {
                     const messages = {
                         name_taken: 'A class with that name already exists.',
-                        invalid: 'Please fill in all required fields correctly.',
+                        invalid_name: 'Class name can only contain letters, numbers, spaces, and basic punctuation.',
+                        invalid_summary: 'Please provide a summary.',
+                        invalid_capacity: 'Capacity must be a positive number.',
+                        invalid_duration: 'Duration must be a positive number.',
+                        invalid_difficulty: 'Please select a valid difficulty level.',
                         unauthorized: 'You do not have permission to do this.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
