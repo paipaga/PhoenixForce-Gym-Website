@@ -1,0 +1,34 @@
+<?php
+    require_once('../../database/connection.php');
+    require_once('../../database/queries/equipment.class.php');
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: ../pages/equipment.php');
+        exit;
+    }
+
+    if (!isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
+        header('Location: ../pages/login.php');
+        exit;
+    }
+
+    $id = (int) ($_POST['id'] ?? 0);
+    if (!$id) {
+        header('Location: ../pages/equipment.php');
+        exit;
+    }
+
+    try {
+        $db = getDatabaseConnection();
+        Equipment::delete($db, $id);
+
+        $imgPath = __DIR__ . '/../../database/images/equipment/' . $id . '.jpg';
+        if (file_exists($imgPath)) unlink($imgPath);
+    } catch (PDOException $e) {
+        header('Location: ../pages/equipment.php');
+        exit;
+    }
+
+    header('Location: ../pages/equipment.php');
+    exit;
+?>

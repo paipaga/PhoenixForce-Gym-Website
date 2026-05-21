@@ -1,0 +1,47 @@
+<?php
+    require_once('../../database/connection.php');
+    require_once('../../database/queries/equipment.class.php');
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
+        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        exit;
+    }
+
+    $id       = (int) ($_POST['id'] ?? 0);
+    $name     = trim($_POST['name'] ?? '');
+    $desc     = trim($_POST['description'] ?? '');
+    $quantity = (int) ($_POST['quantity'] ?? 0);
+
+    if (!$id || !$name || $quantity < 0) {
+        echo json_encode(['success' => false, 'error' => 'invalid']);
+        exit;
+    }
+
+    $db   = getDatabaseConnection();
+    $item = Equipment::getById($db, $id);
+
+    if (!$item) {
+        echo json_encode(['success' => false, 'error' => 'not_found']);
+        exit;
+    }
+
+    Equipment::update($db, $id, [
+        'zone_id'     => $item->zone_id,
+        'name'        => $name,
+        'description' => $desc,
+        'quantity'    => $quantity,
+    ]);
+
+    if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {
+        $tmp  = $_FILES['equipic']['tmp_name'];
+        $img  = imagecreatefromstring(file_get_contents($tmp));
+        if ($img) {
+            $basePath = '../../database/images/equipment/';
+            imagejpeg($img, $basePath . $id . '.jpg');
+            imagedestroy($img);
+        }
+    }
+
+    echo json_encode(['success' => true]);
+    exit;
+?>
