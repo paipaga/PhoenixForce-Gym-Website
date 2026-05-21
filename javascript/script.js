@@ -1,5 +1,3 @@
-// Hamburguer toggle
-
 document.addEventListener('click', e => {
     const btn = e.target.closest('[data-hamburguer]');
     if (btn) {
@@ -462,3 +460,191 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
             .catch(() => { window.location.href = 'main.php'; });
     });
 });
+
+// Attendee avatar menus
+
+function closeAddPanels() {
+    document.querySelectorAll('.add-enrollment-btn.open').forEach(b => {
+        b.classList.remove('open');
+        const panel = b.nextElementSibling;
+        if (panel) panel.classList.remove('open');
+    });
+}
+
+function closeAttendeePanels(except) {
+    document.querySelectorAll('.attendee-toggle.open').forEach(t => {
+        if (t === except) return;
+        t.classList.remove('open');
+        const wrap = t.closest('.attendee-wrap');
+        const menu = wrap?.querySelector('.attendee-menu');
+        if (menu) menu.classList.remove('open');
+    });
+}
+
+function closeAllAttendeePanels() {
+    closeAttendeePanels(null);
+    closeAddPanels();
+}
+
+document.addEventListener('click', e => {
+    const attendeeBtn = e.target.closest('.attendee-toggle');
+    const addBtn = e.target.closest('.add-enrollment-btn');
+    const insideMenu = e.target.closest('.attendee-menu') || e.target.closest('.add-enrollment-panel');
+
+    if (insideMenu) return;
+
+    if (attendeeBtn) {
+        const wrap = attendeeBtn.closest('.attendee-wrap');
+        const menu = wrap?.querySelector('.attendee-menu');
+        if (!menu) return;
+
+        const isOpen = attendeeBtn.classList.contains('open');
+
+        closeAllAttendeePanels();
+
+        if (!isOpen) {
+            attendeeBtn.classList.add('open');
+            menu.classList.add('open');
+        }
+        return;
+    }
+
+    if (addBtn) {
+        const panel = addBtn.closest('.add-wrap')?.querySelector('.add-enrollment-panel');
+        if (!panel) return;
+
+        const wasOpen = addBtn.classList.contains('open');
+
+        closeAllAttendeePanels();
+
+        if (!wasOpen) {
+            addBtn.classList.add('open');
+            panel.classList.add('open');
+            openAddPanel(addBtn, panel);
+        }
+        return;
+    }
+
+    closeAllAttendeePanels();
+});
+
+function openAddPanel(btn, panel) {
+    const allUsers = JSON.parse(btn.dataset.users || '[]');
+    const select = panel.querySelector('.add-user-select');
+    const confirmBtn = panel.querySelector('.add-user-btn');
+
+    select.innerHTML = '<option value="" disabled selected>Select user...</option>';
+    allUsers.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.name;
+        select.appendChild(opt);
+    });
+    select.value = '';
+
+    const fresh = confirmBtn.cloneNode(true);
+    confirmBtn.replaceWith(fresh);
+    fresh.addEventListener('click', () => {
+        const userId = select.value;
+        if (!userId) return;
+        const user = allUsers.find(u => u.id === userId);
+        if (user) adminEnrollUser(btn, user);
+    });
+}
+
+function adminEnrollUser(addBtn, user) {
+    const instanceId = addBtn.dataset.instanceId;
+    const fd = new FormData();
+    fd.append('user_id', user.id);
+    fd.append('instance_id', instanceId);
+
+    fetch('../actions/action_enroll.php', { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) { showWarning(data.error || 'Failed to enroll user.'); return; }
+
+            const lesson = addBtn.closest('.lesson');
+            const addWrap = addBtn.closest('.add-wrap');
+
+            const wrap = document.createElement('div');
+            wrap.className = 'attendee-wrap';
+            const toggle = document.createElement('button');
+            toggle.className = 'attendee-toggle';
+            toggle.setAttribute('data-hamburguer', '');
+            toggle.title = user.name;
+            const img = document.createElement('img');
+            img.src = '../../database/images/users/' + user.id + '.jpg';
+            img.onerror = () => { img.src = '../../database/images/default/user.jpg'; };
+            img.alt = user.name;
+            toggle.appendChild(img);
+            const menu = document.createElement('div');
+            menu.className = 'attendee-menu';
+            menu.innerHTML =
+                '<button class="item danger" data-remove-enrollment data-instance-id="' + instanceId + '" data-user-id="' + user.id + '"><i class="ti ti-user-minus"></i> Remove</button>' +
+                '<a href="profile.php?user_id=' + encodeURIComponent(user.id) + '" class="item">See profile</a>';
+            wrap.appendChild(toggle);
+            wrap.appendChild(menu);
+            addWrap.closest('.attendees').insertBefore(wrap, addWrap);
+
+            const users = JSON.parse(addBtn.dataset.users || '[]');
+            addBtn.dataset.users = JSON.stringify(users.filter(u => u.id !== user.id));
+
+            const spots = data.available_spots;
+            const capacity = parseInt(lesson.dataset.capacity || '0');
+            updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
+            closeAllAttendeePanels();
+        })
+        .catch(() => showWarning('Failed to enroll user.'));
+}
+
+document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-remove-enrollment]');
+    if (!btn) return;
+
+    const instanceId = btn.dataset.instanceId;
+    const userId = btn.dataset.userId;
+    const fd = new FormData();
+    fd.append('user_id', userId);
+    fd.append('instance_id', instanceId);
+
+    fetch('../actions/action_unenroll.php', { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) { showWarning(data.error || 'Failed to remove enrollment.'); return; }
+
+            const lesson = btn.closest('.lesson');
+            const wrap = btn.closest('.attendee-wrap');
+            const userName = wrap.querySelector('.attendee-toggle').title;
+            wrap.remove();
+
+            const addBtn = lesson.querySelector('[data-add-toggle]');
+            if (addBtn) {
+                const users = JSON.parse(addBtn.dataset.users || '[]');
+                users.push({ id: userId, name: userName });
+                addBtn.dataset.users = JSON.stringify(users);
+            }
+
+            const spots = data.available_spots;
+            const capacity = parseInt(lesson.dataset.capacity || '0');
+            updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
+            closeAllAttendeePanels();
+        })
+        .catch(err => {
+            console.error(err);
+            showWarning('Failed to remove enrollment.');
+        });
+});
+
+function updateEnrollBadge(badge, spots, capacity) {
+    if (!badge) return;
+    if (spots === 0) {
+        badge.className = 'badge advanced';
+        badge.textContent = 'Full';
+    } else if (capacity > 0 && spots < capacity / 2) {
+        badge.className = 'badge intermediate';
+        badge.textContent = spots + ' spots';
+    } else {
+        badge.className = 'badge beginner';
+        badge.textContent = spots + ' spots';
+    }
+}

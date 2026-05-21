@@ -16,21 +16,27 @@
 
     try {
         $db = getDatabaseConnection();
+        $instanceId = (int) $_POST['instance_id'];
 
-        $trainer = Trainer::getByInstanceId($db, (int) $_POST['instance_id']);
-        if ($trainer && $trainer->id === $_SESSION['user_id']) {
+        $isAdmin = $_SESSION['is_admin'] ?? false;
+        $targetUserId = ($isAdmin && !empty($_POST['user_id']))
+            ? $_POST['user_id']
+            : $_SESSION['user_id'];
+
+        $trainer = Trainer::getByInstanceId($db, $instanceId);
+        if ($trainer && $trainer->id === $targetUserId) {
             echo json_encode(['success' => false, 'error' => 'Trainers cannot enroll in their own classes']);
             exit;
         }
 
-        $enrolled = Enrollment::enroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
-        
+        $enrolled = Enrollment::enroll($db, $targetUserId, $instanceId);
+
         if (!$enrolled) {
             echo json_encode(['success' => false, 'error' => 'Class is full or already enrolled']);
             exit;
         }
 
-        $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
+        $spots = ClassInstance::getSpotsLeft($db, $instanceId);
         echo json_encode(['success' => true, 'available_spots' => $spots]);
     } catch (PDOException $e) {
         echo json_encode(['success' => false, 'error' => 'Database error']);

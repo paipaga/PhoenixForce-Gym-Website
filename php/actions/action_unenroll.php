@@ -15,9 +15,16 @@
 
     try {
         $db = getDatabaseConnection();
-        Enrollment::unenroll($db, $_SESSION['user_id'], (int) $_POST['instance_id']);
-        
-        $spots = ClassInstance::getSpotsLeft($db, (int) $_POST['instance_id']);
+        $instanceId = (int) $_POST['instance_id'];
+
+        $isAdmin = $_SESSION['is_admin'] ?? false;
+        $targetUserId = ($isAdmin && !empty($_POST['user_id']))
+            ? $_POST['user_id']
+            : $_SESSION['user_id'];
+
+        Enrollment::unenroll($db, $targetUserId, $instanceId);
+
+        $spots = ClassInstance::getSpotsLeft($db, $instanceId);
         echo json_encode(['success' => true, 'available_spots' => $spots]);
     } catch (PDOException $e) {
         echo json_encode(['success' => false, 'error' => 'Database error']);
