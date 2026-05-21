@@ -1,32 +1,6 @@
-/* Create Class Form Layout */
-
-.create-class-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-        "thumb thumb"
-        "info  schedule"
-        "error error"
-        "submit submit";
-    gap: 1rem 2rem;
-    align-items: start;
-    margin-top: 1.5rem;
-}
-
 /* Class image upload */
 
-.create-thumb {
-    grid-area: thumb;
-}
-
-.create-thumb-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1em;
-    width: 100%;
-    height: 16em;
-    border-radius: 1rem;
+.create-class .thumb label {
     border: 2px dashed var(--color-border-input);
     background-color: var(--color-bg-card);
     cursor: pointer;
@@ -34,103 +8,45 @@
     transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.create-thumb-label:hover {
+.create-class .thumb label:hover {
     border-color: var(--color-primary);
     background-color: var(--color-bg-alt);
 }
 
-.create-thumb-label .placeholder {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-}
-
-.create-thumb-label .placeholder i {
+.create-class .thumb label .placeholder i {
     font-size: 1.4em;
 }
 
 /* Class details section */
 
-.create-info {
-    grid-area: info;
+.create-class .info {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.create-info select {
-    width: 100%;
 }
 
 /* Schedule builder section */
 
-.create-schedule-section {
-    grid-area: schedule;
+.create-class .schedule {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
 }
 
-.schedule-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
+.create-class input[type="number"]::-webkit-outer-spin-button,
+.create-class input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-.schedule-entry {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 1em;
-    align-items: center;
-}
-
-.schedule-entry select,
-.schedule-entry input[type="time"] {
+.create-class .schedule .entry input[type="time"] {
     background-color: var(--color-bg);
     border: 1px solid var(--color-border-input);
     border-radius: 0.4em;
     color: var(--color-text-primary);
-    padding: 0.4em 0.6em;
     font-family: var(--font-body);
     font-size: 0.95em;
-    width: 100%;
 }
 
-.schedule-entry input[type="time"]:focus,
-.schedule-entry select:focus {
+.create-class .schedule .entry input[type="time"]:focus {
     outline: none;
     border-color: var(--color-primary);
-}
-
-/* Error and submit */
-
-.create-error {
-    grid-area: error;
-}
-
-.create-submit {
-    grid-area: submit;
-}
-
-/* Responsive */
-
-@media (max-width: 52em) {
-    .create-class-form {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "thumb"
-            "info"
-            "schedule"
-            "error"
-            "submit";
-    }
 }
