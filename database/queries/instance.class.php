@@ -59,5 +59,17 @@ class ClassInstance {
         $row = $stmt->fetch();
         return $row ? (int) $row['available_spots'] : 0;
     }
+
+    static function getEnrolledUsers(PDO $db, int $instanceId): array {
+        $stmt = $db->prepare(
+            'SELECT u.id, u.username, u.name
+             FROM enrollments e
+             JOIN users u ON u.id = e.user_id
+             WHERE e.instance_id = ?
+             ORDER BY e.enrolled_at'
+        );
+        $stmt->execute([$instanceId]);
+        return $stmt->fetchAll();
+    }
 }
 ?>

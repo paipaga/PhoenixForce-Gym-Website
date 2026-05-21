@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS enrollments;
 DROP TABLE IF EXISTS class_instances;
 DROP TABLE IF EXISTS class_schedule;
@@ -123,6 +124,23 @@ CREATE TABLE equipment (
     quantity INT NOT NULL DEFAULT 1,
     FOREIGN KEY (zone_id) REFERENCES gym_zones(id)
         ON DELETE CASCADE
+);
+
+CREATE TABLE reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    rating INT NOT NULL,
+    comment TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE (class_id, user_id),
+    FOREIGN KEY (class_id) REFERENCES classes(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CHECK (rating BETWEEN 1 AND 5)
 );
 
 CREATE TRIGGER auto_fill_spots
