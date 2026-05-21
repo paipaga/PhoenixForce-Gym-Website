@@ -278,7 +278,11 @@ if (createClassForm) {
                 } else {
                     const messages = {
                         name_taken: 'A class with that name already exists.',
-                        invalid: 'Please fill in all required fields correctly.',
+                        invalid_name: 'Class name can only contain letters, numbers, spaces, and basic punctuation.',
+                        invalid_summary: 'Please provide a summary.',
+                        invalid_capacity: 'Capacity must be a positive number.',
+                        invalid_duration: 'Duration must be a positive number.',
+                        invalid_difficulty: 'Please select a valid difficulty level.',
                         unauthorized: 'You do not have permission to do this.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');

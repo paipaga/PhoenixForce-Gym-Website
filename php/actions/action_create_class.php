@@ -14,32 +14,46 @@
     }
 
     $classId = $_POST['class_id'] ?? '';
+    $isEdit = $classId !== '';
+
     $trainerId = $_POST['trainer_id'] ?? '';
-    $difficulty = $_POST['difficulty'] ?? '';
-    
-    $capacity = (int) ($_POST['capacity'] ?? 0);
-    $duration = (int) ($_POST['duration'] ?? 0);
-    
+
     $name = trim($_POST['name'] ?? '');
+    if (!preg_match("/^[\p{L}\p{N}\s'\-\(\)&!]+$/u", $name)) {
+        echo json_encode(['success' => false, 'error' => 'invalid_name']);
+        exit;
+    }
+    $name = ucwords(strtolower($name)); // Capitalize the words
+
     $summary = trim($_POST['summary'] ?? '');
+    if ($summary === '') {
+        echo json_encode(['success' => false, 'error' => 'invalid_summary']);
+        exit;
+    }
+
     $description = trim($_POST['description'] ?? '');
+
+    $capacity = (int) ($_POST['capacity'] ?? 0);
+    if ($capacity <= 0) {
+        echo json_encode(['success' => false, 'error' => 'invalid_capacity']);
+        exit;
+    }
+
+    $duration = (int) ($_POST['duration'] ?? 0);
+    if ($duration <= 0) {
+        echo json_encode(['success' => false, 'error' => 'invalid_duration']);
+        exit;
+    }
+
+    $validDifficulties = ['beginner', 'intermediate', 'advanced'];
+    $difficulty = $_POST['difficulty'] ?? '';
+    if (!in_array($difficulty, $validDifficulties)) {
+        echo json_encode(['success' => false, 'error' => 'invalid_difficulty']);
+        exit;
+    }
 
     $schedules = $_POST['schedules'] ?? [];
     $categories = $_POST['categories'] ?? [];
-
-    $validDifficulties = ['beginner', 'intermediate', 'advanced'];
-    if (!$name || !$trainerId || $capacity <= 0 || $duration <= 0
-            || !in_array($difficulty, $validDifficulties) || !$summary) {
-        echo json_encode(['success' => false, 'error' => 'invalid']);
-        exit;
-    }
-
-    $isEdit = $classId !== '';
-
-    if ($isEdit && !$classId) {
-        echo json_encode(['success' => false, 'error' => 'invalid']);
-        exit;
-    }
 
     try {
         $db = getDatabaseConnection();
@@ -78,7 +92,7 @@
 
         $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
         foreach ($schedules as $slot) {
-            $weekday   = $slot['weekday']    ?? '';
+            $weekday = $slot['weekday'] ?? '';
             $startTime = $slot['start_time'] ?? '';
             if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
             ClassSchedule::addSlot($db, $classId, $weekday, $startTime);

@@ -258,7 +258,7 @@
 /* Responsive Create Class*/
 
 @media (max-width: 52em) {
-    .create-class-form {
+    .create-class {
         grid-template-columns: 1fr;
         grid-template-areas:
             "thumb"
