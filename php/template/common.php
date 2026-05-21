@@ -41,7 +41,7 @@
 				<?php if (!$isAdmin) { ?>
 				<li><a href="members.php" <?= $page === 'members' ? 'class="active"' : '' ?>>Trainers</a></li>
 				<?php } ?>
-				<li><a href="#">Equipment</a></li>
+				<li><a href="equipment.php" <?= $page === 'equipment' ? 'class="active"' : '' ?>>Equipment</a></li>
 
 				<?php if (!$loggedIn) { ?>
 					<li><a href="<?= $isRegister ? 'login.php' : 'register.php' ?>" class="register mobile">

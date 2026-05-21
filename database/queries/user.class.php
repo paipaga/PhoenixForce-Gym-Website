@@ -90,7 +90,7 @@ class User {
         $stmt->execute([sha1($password), $id]);
     }
 
-    function isAdmin() {
+    public function isAdmin() {
         return this->isAdmin == 1;
     }
 }
