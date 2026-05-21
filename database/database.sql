@@ -180,7 +180,8 @@ INSERT INTO users (id, username, name, birthday, email, phone, password, is_admi
     ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'ruifonseca',  'Rui Fonseca',  '1990-11-05', 'rui@phoenixforce.pt',    '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
     ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'inescosta',   'Inês Costa',   '1995-09-18', 'ines@phoenixforce.pt',   '+351 912 555 555', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'tiagolemos',  'Tiago Lemos',  '1987-04-22', 'tiago@phoenixforce.pt',  '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0);
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'tiagolemos',  'Tiago Lemos',  '1987-04-22', 'tiago@phoenixforce.pt',  '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
+    ('00000000-0000-0000-0000-000000000000', 'castanheira',  'Vasco Castanheira',  '2006-11-07', 'vasco@phoenixforce.pt',  '+351 961 306 661', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 1);
 
 INSERT INTO categories (name) VALUES
     ('cardio'),
