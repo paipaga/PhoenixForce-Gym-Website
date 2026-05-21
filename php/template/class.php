@@ -1,6 +1,6 @@
 <?php require_once('../utils/images.php'); ?>
 
-<?php function output_class($class, $userId, $isAdmin, $db) { ?>
+<?php function output_class($class, $userId, $isAdmin, $isOwnTrainer, $db, $reviews, $userReview, $canReview) { ?>
     <main>
         <a href="classes.php" class="return-btn">&larr;</a>
 
@@ -14,10 +14,13 @@
             <?php output_class_trainer($class, $isAdmin, $db); ?>
 
             <h1 class="schedule-h1">Weekly Schedule</h1>
-            <?php output_class_schedule($class, $userId, $db); ?>
+            <?php output_class_schedule($class, $userId, $isAdmin, $isOwnTrainer, $db); ?>
 
             <h1 class="about-h1">About this class</h1>
             <?php output_class_about($class); ?>
+
+            <h1 class="reviews-h1">Reviews</h1>
+            <?php output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin); ?>
         </section>
 
         <?php if ($isAdmin) { ?>
@@ -90,7 +93,6 @@
 <?php } ?>
 
 <?php function output_class_trainer($class, $isAdmin, $db) { ?>
-
     <div class="trainer">
         <section class="trainer-card info-box">
             <?php if ($isAdmin && $class->getTrainer($db)->isAdmin) { ?>
@@ -105,10 +107,11 @@
     </div>
 <?php } ?>
 
-<?php function output_class_schedule($class, $userId, $db) { ?>
+<?php function output_class_schedule($class, $userId, $isAdmin, $isOwnTrainer, $db) { ?>
     <div class="schedule">
         <div>
             <?php
+            $canSeeAttendees = $isAdmin || $isOwnTrainer;
             $enrolled = $userId ? $class->getEnrolled($db, $userId) : [];
             foreach ($class->getSchedules($db) as $schedule) {
                 foreach ($schedule->instances as $slot) {
@@ -125,29 +128,50 @@
                         $label = $slot->spotsLeft . ' spots';
                     }
             ?>
-                <section class="lesson">
-                    <div>
-                        <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                        <span class="time"><?= htmlspecialchars($schedule->startTime) ?></span>
+                <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>">
+                    <div class="lesson-main">
+                        <div>
+                            <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
+                            <span class="time"><?= htmlspecialchars($schedule->startTime) ?></span>
+                        </div>
+                        <div>
+                            <span class="badge <?= $badge ?>"><?= $label ?></span>
+                            <?php if ($isEnrolled) { ?>
+                                <form action="../actions/action_unenroll.php" method="post"
+                                    class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
+                                    <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
+                                    <button type="submit" class="btn secondary">Unenroll</button>
+                                </form>
+                            <?php } elseif ($slot->spotsLeft > 0 && !$isOwnTrainer && !$isAdmin) { ?>
+                                <form action="../actions/action_enroll.php" method="post"
+                                    class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
+                                    <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
+                                    <button type="submit" class="btn secondary">Enroll</button>
+                                </form>
+                            <?php } elseif (!$isOwnTrainer && !$isAdmin) { ?>
+                                <button class="btn secondary" disabled>Full</button>
+                            <?php } ?>
+                        </div>
                     </div>
-                    <div>
-                        <span class="badge <?= $badge ?>"><?= $label ?></span>
-                        <?php if ($isEnrolled) { ?>
-                            <form action="../actions/action_unenroll.php" method="post"
-                                class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
-                                <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
-                                <button type="submit" class="btn secondary">Unenroll</button>
-                            </form>
-                        <?php } elseif ($slot->spotsLeft > 0) { ?>
-                            <form action="../actions/action_enroll.php" method="post"
-                                class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
-                                <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
-                                <button type="submit" class="btn secondary">Enroll</button>
-                            </form>
-                        <?php } else { ?>
-                            <button class="btn secondary" disabled>Full</button>
-                        <?php } ?>
-                    </div>
+                    <?php if ($canSeeAttendees) {
+                        $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
+                    ?>
+                        <details class="attendees">
+                            <summary><?= count($attendees) ?> enrolled</summary>
+                            <?php if (empty($attendees)) { ?>
+                                <p class="no-attendees">No one enrolled yet.</p>
+                            <?php } else { ?>
+                                <ul>
+                                    <?php foreach ($attendees as $a) { ?>
+                                        <li>
+                                            <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
+                                            <span><?= htmlspecialchars($a['name']) ?></span>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            <?php } ?>
+                        </details>
+                    <?php } ?>
                 </section>
             <?php } } ?>
         </div>
@@ -157,5 +181,74 @@
 <?php function output_class_about($class) { ?>
     <div class="about">
         <p><?= htmlspecialchars($class->descriptionLong) ?></p>
+    </div>
+<?php } ?>
+
+<?php function output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin) { ?>
+    <div class="reviews">
+        <?php if (!empty($reviews)) {
+            $avg = round(array_sum(array_map(fn($review) => $review->rating, $reviews)) / count($reviews), 1);
+        ?>
+            <div class="reviews-summary">
+                <span class="avg-rating"><?= $avg ?></span>
+                <span class="stars-display"><?= str_repeat('★', (int) round($avg)) . str_repeat('☆', 5 - (int) round($avg)) ?></span>
+                <span class="reviews-count"><?= count($reviews) ?> review<?= count($reviews) !== 1 ? 's' : '' ?></span>
+            </div>
+        <?php } ?>
+
+        <?php if ($canReview) { ?>
+            <form class="review-form" method="post" action="../actions/action_add_review.php">
+                <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
+                <div class="star-input">
+                    <input type="radio" id="star5" name="rating" value="5" required>
+                    <label for="star5" title="5 stars">★</label>
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" title="4 stars">★</label>
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" title="3 stars">★</label>
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" title="2 stars">★</label>
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" title="1 star">★</label>
+                </div>
+                <textarea name="comment" placeholder="Share your experience…" required maxlength="500"></textarea>
+                <button type="submit" class="btn secondary">Post Review</button>
+            </form>
+        <?php } elseif ($userReview) { ?>
+            <div class="user-review-notice">
+                <span>Your review</span>
+                <span class="stars-display"><?= str_repeat('★', $userReview->rating) . str_repeat('☆', 5 - $userReview->rating) ?></span>
+            </div>
+        <?php } ?>
+
+        <?php if (empty($reviews)) { ?>
+            <p class="no-reviews">No reviews yet<?= $canReview ? ' — be the first!' : '.' ?></p>
+        <?php } else { ?>
+            <div class="review-list">
+                <?php foreach ($reviews as $review) { ?>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-author">
+                                <span class="author-name"><?= htmlspecialchars($review->userName) ?></span>
+                                <span class="stars-display"><?= str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) ?></span>
+                            </div>
+                            <div class="review-meta">
+                                <span class="review-date"><?= date('d M Y', strtotime($review->createdAt)) ?></span>
+                                <?php if ($isAdmin) { ?>
+                                    <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
+                                        <input type="hidden" name="review_id" value="<?= $review->id ?>">
+                                        <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
+                                        <button type="submit" class="btn danger delete-review-btn" title="Delete review">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                <?php } ?>
+                            </div>
+                        </div>
+                        <p class="review-comment"><?= htmlspecialchars($review->comment) ?></p>
+                    </div>
+                <?php } ?>
+            </div>
+        <?php } ?>
     </div>
 <?php } ?>

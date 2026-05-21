@@ -1,6 +1,7 @@
 <?php
     require_once('../../database/connection.php');
     require_once('../../database/queries/class.class.php');
+    require_once('../../database/queries/review.class.php');
     require_once('../template/common.php');
     require_once('../template/class.php');
 
@@ -19,10 +20,17 @@
         exit;
     }
 
-    $userId  = $_SESSION['user_id'] ?? null;
+    $userId = $_SESSION['user_id'] ?? null;
     $isAdmin = $_SESSION['is_admin'] ?? false;
+    $isOwnTrainer = !$isAdmin && $userId && $class->trainer_id === $userId;
+
+    $reviews = Review::getByClass($db, $class->id);
+    $userReview = ($userId && !$isAdmin && !$isOwnTrainer)
+        ? Review::getUserReview($db, $class->id, $userId)
+        : null;
+    $canReview = $userId && !$isAdmin && !$isOwnTrainer && !$userReview;
 
     start_html($class->name, 'classes');
-    output_class($class, $userId, $isAdmin, $db);
+    output_class($class, $userId, $isAdmin, $isOwnTrainer, $db, $reviews, $userReview, $canReview);
     end_html();
 ?>

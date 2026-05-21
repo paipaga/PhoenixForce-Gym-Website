@@ -12,12 +12,12 @@
 - [X] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
 - [X] View trainer profiles, including their specializations and the classes they teach.
 - [ ] Check the current availability of equipment in the main training area.
-- [ ] Leave ratings and reviews for classes they have attended.
+- [X] Leave ratings and reviews for classes they have attended.
 
 **Trainers:**
 - [X] Manage their public profile, including bio, specializations, and certifications.
-- [ ] View the roster of members enrolled in their classes.
-- [ ] Track and manage their assigned class schedule.
+- [X] View the roster of members enrolled in their classes.
+- [X] Track and manage their assigned class schedule.
 
 **Admins:**
 - [X] Manage members and trainers (create, update, and deactivate accounts).
