@@ -22,7 +22,7 @@
             </ul>
         </div>
 
-        <a href="register.php" class="btn terciary">Join Now</a>
+        <a href="<?= isset($_SESSION['user_id']) ? 'classes.php' : 'register.php' ?>" class="btn terciary">Join Now</a>
     </div>
 <?php } ?>
 
