@@ -7,6 +7,8 @@ DROP TABLE IF EXISTS trainer_specializations;
 DROP TABLE IF EXISTS trainers;
 DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS gym_zones;
+DROP TABLE IF EXISTS equipment;
 
 DROP TRIGGER IF EXISTS auto_fill_spots;
 DROP TRIGGER IF EXISTS restore_spot;
@@ -104,6 +106,22 @@ CREATE TABLE enrollments (
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (instance_id) REFERENCES class_instances(id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE gym_zones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR NOT NULL UNIQUE,
+    description TEXT
+);
+
+CREATE TABLE equipment (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    zone_id INTEGER NOT NULL,
+    name VARCHAR NOT NULL,
+    description TEXT,
+    quantity INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (zone_id) REFERENCES gym_zones(id)
         ON DELETE CASCADE
 );
 
@@ -211,3 +229,34 @@ INSERT INTO class_schedule (class_id, weekday, start_time) VALUES
     ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'monday',    '06:00'),
     ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'wednesday', '06:00'),
     ('0d69f783-49b7-4e47-92cf-9b2b13eb153c', 'friday',    '06:00');
+
+INSERT INTO gym_zones (name, description) VALUES
+    ('Booty',  'Celebrate your feminine shape! In this area, you''ll find equipment specially designed to tone the muscles that define the female silhouette - with machines like the Climber and Booty Builder, you have everything you need to strengthen your core, glutes, and legs.'),
+    ('Core',   'Core Training is about much more than just a six-pack. It is the foundation of your entire physical performance. A strong core acts as the central link in a chain connecting your upper and lower body, ensuring every movement you make is powerful, stable, and efficient.'),
+    ('Power',  'As they say, "No Pain, No Gain" - this is the training zone for heavier loads and broader muscle groups, equipped with plate-loaded machines, benches, dumbbells, and multi-stations.'),
+    ('Cables', 'Your body is a powerful machine - here you''ll find equipment where it''s your body that controls and defines the strength, rhythm, and intensity of the workout.'),
+    ('Cardio', 'Run without limits or cycle as far as your motivation takes you - in this area, you''ll find everything you need for your cardio workout, from treadmills to ellipticals, including upright and recumbent bikes.');
+
+INSERT INTO equipment (zone_id, name, description, quantity) VALUES
+    (1, 'Climber',           'Step-based machine that targets glutes and lower body with a climbing motion.',    2),
+    (1, 'Booty Builder',     'Isolation machine designed to activate and strengthen the glute muscles.',         2),
+    (1, 'Hip Abductor',      'Machine for targeting outer glutes and hip stabilisers.',                          2),
+    (1, 'Hip Adductor',      'Machine for targeting inner thighs and groin muscles.',                            2),
+    (2, 'Ab Crunch Machine', 'Guided resistance machine for isolating the abdominal muscles.',                   2),
+    (2, 'Roman Chair',       'Hyperextension bench for lower back, glutes, and hamstrings.',                     2),
+    (2, 'Captain Chair',     'Vertical knee raise station for abs and hip flexors.',                             2),
+    (2, 'Yoga Mat',          'Non-slip mat for floor core exercises and stretching.',                           10),
+    (3, 'Barbell',           'Standard Olympic barbell for compound lifts.',                                     6),
+    (3, 'Dumbbell Set',      'Pairs ranging from 2 kg to 50 kg in 2 kg increments.',                            1),
+    (3, 'Weight Bench',      'Adjustable flat/incline/decline bench for free weight exercises.',                 4),
+    (3, 'Leg Press',         'Plate-loaded machine for quad, hamstring, and glute development.',                 2),
+    (3, 'Leg Extension',     'Isolation machine targeting the quadriceps.',                                      2),
+    (3, 'Leg Curl',          'Isolation machine targeting the hamstrings.',                                      2),
+    (4, 'Cable Crossover',   'Dual-cable tower for a wide range of functional exercises.',                       2),
+    (4, 'Lat Pulldown',      'Cable machine for back width and bicep development.',                              2),
+    (4, 'Seated Row',        'Cable machine for mid-back thickness and rear delt work.',                         2),
+    (4, 'Tricep Pushdown',   'Cable attachment station for tricep isolation exercises.',                         2),
+    (5, 'Treadmill',         'Motorised running belt with adjustable speed and incline.',                        8),
+    (5, 'Elliptical',        'Low-impact machine combining running and stair-climbing motion.',                  4),
+    (5, 'Upright Bike',      'Upright cycling machine with resistance levels.',                                  4),
+    (5, 'Recumbent Bike',    'Reclined cycling machine offering back support for lower-impact cardio.',          4);

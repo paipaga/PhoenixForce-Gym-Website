@@ -333,6 +333,86 @@ if (popUp && popUpToggle) {
     if (confirm && deleteForm) confirm.addEventListener('click', () => deleteForm.submit());
 }
 
+// Equipment page
+
+document.querySelectorAll('.eq-edit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const card = btn.closest('.class-card');
+        const kebab = btn.closest('.kebab');
+        kebab.querySelector('.toggle').classList.remove('open');
+        kebab.querySelector('.menu').classList.remove('open');
+        card.classList.add('editing');
+    });
+});
+
+document.querySelectorAll('.eq-delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const card = btn.closest('.class-card');
+        const kebab = btn.closest('.kebab');
+        kebab.querySelector('.toggle').classList.remove('open');
+        kebab.querySelector('.menu').classList.remove('open');
+        document.querySelector('#eq-delete-id').value = card.dataset.id;
+        document.querySelector('.popUp-toggle').click();
+    });
+});
+
+document.querySelectorAll('.eq-cancel-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        btn.closest('.class-card').classList.remove('editing');
+    });
+});
+
+document.querySelectorAll('.eq-edit').forEach(form => {
+    const fileInput = form.querySelector('[name="equipic"]');
+    const thumbLabel = form.querySelector('.create-thumb-label');
+    let previewDataUrl = null;
+
+    if (fileInput && thumbLabel) {
+        fileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                previewDataUrl = e.target.result;
+                thumbLabel.style.backgroundImage = `url(${previewDataUrl})`;
+                thumbLabel.classList.add('has-preview');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        fetch(this.action, { method: 'POST', body: new FormData(this) })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const card = form.closest('.class-card');
+                    const view = card.querySelector('.eq-view');
+                    const qty = parseInt(form.querySelector('[name="quantity"]').value);
+                    view.querySelector('.title').textContent = form.querySelector('[name="name"]').value;
+                    view.querySelector('.description').textContent = form.querySelector('[name="description"]').value;
+                    view.querySelector('.eq-qty').textContent = qty + ' available';
+                    card.classList.toggle('out-of-stock', qty === 0);
+                    if (previewDataUrl) {
+                        const thumb = card.querySelector('.thumbnail');
+                        let img = thumb.querySelector('img');
+                        if (!img) {
+                            thumb.innerHTML = '';
+                            img = document.createElement('img');
+                            thumb.appendChild(img);
+                        }
+                        img.src = previewDataUrl;
+                        previewDataUrl = null;
+                    }
+                    card.classList.remove('editing');
+                } else {
+                    showWarning(data.error === 'unauthorized' ? 'You do not have permission to do this.' : 'Failed to save changes.');
+                }
+            });
+    });
+});
+
 // Class page
 
 document.querySelectorAll('.enroll-form').forEach(function (form) {
