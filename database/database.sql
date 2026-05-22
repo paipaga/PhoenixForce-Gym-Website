@@ -91,11 +91,18 @@ CREATE TABLE class_schedule (
 
 CREATE TABLE class_instances (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    schedule_id INTEGER,
+    class_id TEXT NOT NULL,
     instance_date DATE NOT NULL,
+    trainer_id TEXT NOT NULL,
+    start_time VARCHAR NOT NULL,
+    duration INT NOT NULL,
     available_spots INT,
-    FOREIGN KEY (schedule_id) REFERENCES class_schedule(id)
+    UNIQUE (class_id, instance_date, start_time),
+    FOREIGN KEY (class_id) REFERENCES classes(id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (trainer_id) REFERENCES users(id)
         ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
 
 CREATE TABLE enrollments (
@@ -150,10 +157,7 @@ WHEN NEW.available_spots IS NULL
 BEGIN
     UPDATE class_instances
     SET available_spots = (
-        SELECT c.capacity
-        FROM classes c
-        JOIN class_schedule cs ON cs.class_id = c.id
-        WHERE cs.id = NEW.schedule_id
+        SELECT capacity FROM classes WHERE id = NEW.class_id
     )
     WHERE id = NEW.id;
 END;

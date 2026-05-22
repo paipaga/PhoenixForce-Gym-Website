@@ -136,7 +136,7 @@
         <div class="lesson-main">
             <div>
                 <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                <span class="time"><?= htmlspecialchars($schedule->startTime) ?></span>
+                <span class="time"><?= htmlspecialchars($slot->startTime) ?></span>
             </div>
             <div>
                 <span class="badge <?= $badge ?>"><?= $label ?></span>

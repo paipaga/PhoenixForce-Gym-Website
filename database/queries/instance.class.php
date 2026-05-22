@@ -5,12 +5,16 @@ class ClassInstance {
     public string $instanceDate;
     public int $spotsLeft;
     public string $startTime;
+    public string $trainerId;
+    public int $duration;
 
-    public function __construct(int $id, string $instanceDate, int $spotsLeft, string $startTime) {
+    public function __construct(int $id, string $instanceDate, int $spotsLeft, string $startTime, string $trainerId = '', int $duration = 0) {
         $this->id = $id;
         $this->instanceDate = $instanceDate;
         $this->spotsLeft = $spotsLeft;
         $this->startTime = $startTime;
+        $this->trainerId = $trainerId;
+        $this->duration = $duration;
     }
 
     static function generateForAll(PDO $db): void {
@@ -21,16 +25,21 @@ class ClassInstance {
         $now = date('H:i');
 
         try {
-            $schedules = $db->query('SELECT * FROM class_schedule')->fetchAll();
+            $schedules = $db->query(
+                'SELECT cs.*, c.trainer_id, c.duration
+                    FROM class_schedule cs
+                    JOIN classes c ON c.id = cs.class_id'
+            )->fetchAll();
             $db->beginTransaction();
 
             foreach ($schedules as $schedule) {
-                $stmt = $db->prepare('SELECT COUNT(*) AS cnt FROM class_instances ci
-                                      JOIN class_schedule cs ON cs.id = ci.schedule_id
-                                      WHERE ci.schedule_id = ?
-                                        AND (ci.instance_date > ?
-                                            OR (ci.instance_date = ? AND cs.start_time > ?))');
-                $stmt->execute([$schedule['id'], $today, $today, $now]);
+                $stmt = $db->prepare(
+                    'SELECT COUNT(*) AS cnt FROM class_instances
+                        WHERE class_id = ? AND start_time = ?
+                        AND (instance_date > ?
+                        OR (instance_date = ? AND start_time > ?))'
+                );
+                $stmt->execute([$schedule['class_id'], $schedule['start_time'], $today, $today, $now]);
                 $row = $stmt->fetch();
 
                 if ($row['cnt'] > 0) continue;
@@ -43,8 +52,11 @@ class ClassInstance {
 
                 $date = date('Y-m-d', strtotime("+$diff days"));
 
-                $stmt = $db->prepare('INSERT OR IGNORE INTO class_instances (schedule_id, instance_date) VALUES (?, ?)');
-                $stmt->execute([$schedule['id'], $date]);
+                $stmt = $db->prepare(
+                    'INSERT OR IGNORE INTO class_instances (class_id, instance_date, trainer_id, start_time, duration)
+                        VALUES (?, ?, ?, ?, ?)'
+                );
+                $stmt->execute([$schedule['class_id'], $date, $schedule['trainer_id'], $schedule['start_time'], $schedule['duration']]);
             }
 
             $db->commit();
@@ -63,10 +75,10 @@ class ClassInstance {
     static function getEnrolledUsers(PDO $db, int $instanceId): array {
         $stmt = $db->prepare(
             'SELECT u.id, u.username, u.name
-             FROM enrollments e
-             JOIN users u ON u.id = e.user_id
-             WHERE e.instance_id = ?
-             ORDER BY e.enrolled_at'
+                FROM enrollments e
+                JOIN users u ON u.id = e.user_id
+                WHERE e.instance_id = ?
+                ORDER BY e.enrolled_at'
         );
         $stmt->execute([$instanceId]);
         return $stmt->fetchAll();

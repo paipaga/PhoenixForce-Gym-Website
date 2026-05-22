@@ -56,9 +56,7 @@ class Trainer extends User {
 
     static function getByInstanceId(PDO $db, int $instanceId): ?self {
         $stmt = $db->prepare('SELECT users.*, trainers.bio FROM class_instances
-            JOIN class_schedule ON class_schedule.id = class_instances.schedule_id
-            JOIN classes ON classes.id = class_schedule.class_id
-            JOIN trainers ON trainers.user_id = classes.trainer_id
+            JOIN trainers ON trainers.user_id = class_instances.trainer_id
             JOIN users ON users.id = trainers.user_id
             WHERE class_instances.id = ?');
         $stmt->execute([$instanceId]);
