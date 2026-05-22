@@ -32,26 +32,29 @@ class ClassSchedule {
         $today = date('Y-m-d');
         $now = date('H:i');
 
-        $stmt = $db->prepare('SELECT cs.*, ci.id AS instance_id, ci.available_spots, ci.instance_date
-                              FROM class_schedule cs
-                              JOIN class_instances ci ON ci.schedule_id = cs.id
-                              WHERE cs.class_id = :class_id
-                                AND (ci.instance_date > :today
-                                    OR (ci.instance_date = :today AND cs.start_time > :now))
-                              ORDER BY ci.instance_date ASC, cs.start_time ASC');
+        $stmt = $db->prepare(
+            'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
+             FROM class_instances
+             WHERE class_id = :class_id
+               AND (instance_date > :today
+                   OR (instance_date = :today AND start_time > :now))
+             ORDER BY instance_date ASC, start_time ASC'
+        );
         $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
 
         $schedules = [];
         while ($row = $stmt->fetch()) {
-            $scheduleId = (int) $row['id'];
-            if (!isset($schedules[$scheduleId])) {
-                $schedules[$scheduleId] = new self($scheduleId, $row['weekday'], $row['start_time']);
+            $startTime = $row['start_time'];
+            if (!isset($schedules[$startTime])) {
+                $schedules[$startTime] = new self(0, '', $startTime);
             }
-            $schedules[$scheduleId]->instances[] = new ClassInstance(
-                (int) $row['instance_id'],
+            $schedules[$startTime]->instances[] = new ClassInstance(
+                (int) $row['id'],
                 $row['instance_date'],
                 (int) $row['available_spots'],
-                $row['start_time']
+                $row['start_time'],
+                $row['trainer_id'],
+                (int) $row['duration']
             );
         }
         return array_values($schedules);

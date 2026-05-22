@@ -290,11 +290,7 @@
     font-size: 0.9rem;
 }
 
-.schedule .lesson div:last-child {
-    align-self: center;
-    display: flex;
-    gap: 0.3em;
-}
+
 
 .schedule .lesson .badge.beg::after,
 .schedule .lesson .badge.int::after {

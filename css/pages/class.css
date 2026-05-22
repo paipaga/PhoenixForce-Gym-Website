@@ -368,6 +368,8 @@
     transition: border-color 0.15s, color 0.15s;
 }
 
+.add-enrollment-btn[hidden] { display: none; }
+
 .add-enrollment-btn:hover,
 .add-enrollment-btn.open {
     border-color: var(--color-primary);

@@ -111,105 +111,112 @@
     <div class="schedule">
         <div>
             <?php
-            $canSeeAttendees = $isAdmin || $isOwnTrainer;
-            $enrolled = $userId ? $class->getEnrolled($db, $userId) : [];
-            foreach ($class->getSchedules($db) as $schedule) {
-                foreach ($schedule->instances as $slot) {
-                    $isEnrolled = in_array($slot->id, $enrolled);
-
-                    if ($slot->spotsLeft == 0) {
-                        $badge = 'advanced';
-                        $label = 'Full';
-                    } elseif ($slot->spotsLeft < $class->capacity / 2) {
-                        $badge = 'intermediate';
-                        $label = $slot->spotsLeft . ' spots';
-                    } else {
-                        $badge = 'beginner';
-                        $label = $slot->spotsLeft . ' spots';
+                $canSeeAttendees = $isAdmin || $isOwnTrainer;
+                $enrolled = $userId ? $class->getEnrolled($db, $userId) : [];
+                $currentUser = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
+                foreach ($class->getSchedules($db) as $schedule) {
+                    foreach ($schedule->instances as $slot) {
+                        output_lesson($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer,
+                            in_array($slot->id, $enrolled), $canSeeAttendees, $currentUser, $db);
                     }
+                }
             ?>
-                <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>" data-capacity="<?= $class->capacity ?>">
-                    <div class="lesson-main">
-                        <div>
-                            <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                            <span class="time"><?= htmlspecialchars($schedule->startTime) ?></span>
-                        </div>
-                        <div>
-                            <span class="badge <?= $badge ?>"><?= $label ?></span>
-                            <?php if ($isEnrolled) { ?>
-                                <form action="../actions/action_unenroll.php" method="post"
-                                    class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
-                                    <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
-                                    <button type="submit" class="btn secondary">Unenroll</button>
-                                </form>
-                            <?php } elseif ($slot->spotsLeft > 0 && !$isOwnTrainer) { ?>
-                                <form action="../actions/action_enroll.php" method="post"
-                                    class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
-                                    <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
-                                    <button type="submit" class="btn secondary">Enroll</button>
-                                </form>
-                            <?php } elseif (!$isOwnTrainer) { ?>
-                                <button class="btn secondary" disabled>Full</button>
-                            <?php } ?>
-                        </div>
-                    </div>
-                    <?php if ($canSeeAttendees) {
-                        $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
-                        $trainerId = $class->getTrainer($db)->id;
-                    ?>
-                        <details class="attendees-details">
-                            <summary><?= count($attendees) ?> enrolled</summary>
-                            <div class="attendees">
-                                <?php foreach ($attendees as $a) { ?>
-                                    <div class="attendee-wrap">
-                                        <button class="attendee-toggle" data-hamburguer title="<?= htmlspecialchars($a['name']) ?>">
-                                            <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
-                                        </button>
-                                        <div class="attendee-menu">
-                                            <?php if ($isAdmin) { ?>
-                                                <button class="item danger" data-remove-enrollment
-                                                    data-instance-id="<?= $slot->id ?>"
-                                                    data-user-id="<?= htmlspecialchars($a['id']) ?>">
-                                                    <i class="ti ti-user-minus"></i> Remove
-                                                </button>
-                                            <?php } ?>
-                                            <a href="profile.php?user_id=<?= urlencode($a['id']) ?>" class="item">
-                                                <i class="ti ti-user"></i> See profile
-                                            </a>
-                                        </div>
-                                    </div>
-                                <?php } ?>
-                                <?php if ($isAdmin) {
-                                    $enrolledIds = array_column($attendees, 'id');
-                                    $enrollable = [];
-                                    foreach (User::getAll($db) as $u) {
-                                        if (in_array($u->id, $enrolledIds)) continue;
-                                        if ($u->id === $trainerId) continue;
-                                        if ($u->id === $userId) continue;
-                                        $enrollable[] = ['id' => $u->id, 'name' => $u->name];
-                                    }
-                                ?>
-                                    <div class="attendee-wrap add-wrap">
-                                        <button class="add-enrollment-btn" data-add-toggle
-                                            data-instance-id="<?= $slot->id ?>"
-                                            data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
-                                            <i class="ti ti-plus"></i>
-                                        </button>
-                                        <div class="add-enrollment-panel">
-                                            <select class="add-user-select">
-                                                <option value="" disabled selected>Select user...</option>
-                                            </select>
-                                            <button class="btn secondary add-user-btn" type="button">Add</button>
-                                        </div>
-                                    </div>
-                                <?php } ?>
-                            </div>
-                        </details>
-                    <?php } ?>
-                </section>
-            <?php } } ?>
         </div>
     </div>
+<?php } ?>
+
+<?php function output_lesson($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
+    if ($slot->spotsLeft == 0) { $badge = 'advanced'; $label = 'Full'; }
+    elseif ($slot->spotsLeft < $class->capacity / 2) { $badge = 'intermediate'; $label = $slot->spotsLeft . ' spots'; }
+    else { $badge = 'beginner'; $label = $slot->spotsLeft . ' spots'; }
+?>
+    <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>" data-capacity="<?= $class->capacity ?>"
+      <?php if ($currentUser) { ?> data-user-id="<?= htmlspecialchars($currentUser->id) ?>" 
+      data-user-name="<?= htmlspecialchars($currentUser->name) ?>"<?php } ?>>
+        <div class="lesson-main">
+            <div>
+                <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
+                <span class="time"><?= htmlspecialchars($slot->startTime) ?></span>
+            </div>
+            <div>
+                <span class="badge <?= $badge ?>"><?= $label ?></span>
+                <?php output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer); ?>
+            </div>
+        </div>
+        <?php if ($canSeeAttendees) output_lesson_attendees($slot, $class, $userId, $isAdmin, $db); ?>
+    </section>
+<?php } ?>
+
+<?php function output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer) { ?>
+    <?php if ($isEnrolled) { ?>
+        <form action="../actions/action_unenroll.php" method="post"
+            class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
+            <button type="submit" class="btn secondary">Unenroll</button>
+        </form>
+    <?php } elseif (!$isOwnTrainer) { ?>
+        <form action="../actions/action_enroll.php" method="post"
+            class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
+            <button type="submit" class="btn secondary"<?php if ($slot->spotsLeft == 0) echo ' disabled'; ?>>
+                <?= $slot->spotsLeft > 0 ? 'Enroll' : 'Full' ?>
+            </button>
+        </form>
+    <?php } ?>
+<?php } ?>
+
+<?php function output_lesson_attendees($slot, $class, $userId, $isAdmin, $db) {
+    $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
+    $trainerId = $class->getTrainer($db)->id;
+?>
+    <details class="attendees-details">
+        <summary><?= count($attendees) ?> enrolled</summary>
+        <div class="attendees">
+            <?php foreach ($attendees as $a) { ?>
+                <div class="attendee-wrap"<?php if ($isAdmin && $a['id'] === $userId) echo ' data-self'; ?>>
+                    <button class="attendee-toggle" title="<?= htmlspecialchars($a['name']) ?>">
+                        <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
+                    </button>
+                    <div class="attendee-menu">
+                        <?php if ($isAdmin && $a['id'] !== $userId) { ?>
+                            <button class="item danger" data-remove-enrollment
+                                data-instance-id="<?= $slot->id ?>"
+                                data-user-id="<?= htmlspecialchars($a['id']) ?>">
+                                <i class="ti ti-user-minus"></i> Remove
+                            </button>
+                        <?php } ?>
+                        <a href="profile.php?user_id=<?= urlencode($a['id']) ?>" class="item">
+                            <i class="ti ti-user"></i> See profile
+                        </a>
+                    </div>
+                </div>
+            <?php } ?>
+            <?php if ($isAdmin) {
+                $enrolledIds = array_column($attendees, 'id');
+                $enrollable = [];
+                foreach (User::getAll($db) as $u) {
+                    if (in_array($u->id, $enrolledIds)) continue;
+                    if ($u->id === $trainerId) continue;
+                    if ($u->id === $userId) continue;
+                    $enrollable[] = ['id' => $u->id, 'name' => $u->name];
+                }
+            ?>
+                <div class="attendee-wrap add-wrap">
+                    <button class="add-enrollment-btn" <?php if ($slot->spotsLeft == 0 || count($enrollable) == 0) echo 'hidden '; ?>data-add-toggle
+                        data-instance-id="<?= $slot->id ?>"
+                        data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
+                        <i class="ti ti-plus"></i>
+                    </button>
+                    <div class="add-enrollment-panel">
+                        <select class="add-user-select">
+                            <option value="" disabled selected>Select user...</option>
+                        </select>
+                        <button class="btn secondary add-user-btn" type="button">Add</button>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+    </details>
 <?php } ?>
 
 <?php function output_class_about($class) { ?>

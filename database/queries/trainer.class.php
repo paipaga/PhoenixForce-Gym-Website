@@ -34,6 +34,7 @@ class Trainer extends User {
     static function getAll(PDO $db): array {
         $stmt = $db->prepare('SELECT users.*, trainers.bio
                               FROM trainers JOIN users ON users.id = trainers.user_id
+                              WHERE users.deleted = 0
                               ORDER BY users.name');
         $stmt->execute();
 
@@ -47,7 +48,7 @@ class Trainer extends User {
     static function getByUserId(PDO $db, string $userId): ?self {
         $stmt = $db->prepare('SELECT users.*, trainers.bio
                               FROM trainers JOIN users ON users.id = trainers.user_id
-                              WHERE trainers.user_id = ?');
+                              WHERE trainers.user_id = ? AND users.deleted = 0');
         $stmt->execute([$userId]);
         $row = $stmt->fetch();
         if (!$row) return null;
@@ -56,9 +57,7 @@ class Trainer extends User {
 
     static function getByInstanceId(PDO $db, int $instanceId): ?self {
         $stmt = $db->prepare('SELECT users.*, trainers.bio FROM class_instances
-            JOIN class_schedule ON class_schedule.id = class_instances.schedule_id
-            JOIN classes ON classes.id = class_schedule.class_id
-            JOIN trainers ON trainers.user_id = classes.trainer_id
+            JOIN trainers ON trainers.user_id = class_instances.trainer_id
             JOIN users ON users.id = trainers.user_id
             WHERE class_instances.id = ?');
         $stmt->execute([$instanceId]);
