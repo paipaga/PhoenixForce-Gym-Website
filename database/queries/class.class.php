@@ -140,38 +140,32 @@ class ClassModel {
             'evening'   => ['18:00', '22:00'],
         ];
 
-        $weekdayExpr = "CASE CAST(strftime('%w', ci.instance_date) AS INTEGER)
-            WHEN 0 THEN 'sunday' WHEN 1 THEN 'monday' WHEN 2 THEN 'tuesday'
-            WHEN 3 THEN 'wednesday' WHEN 4 THEN 'thursday' WHEN 5 THEN 'friday'
-            WHEN 6 THEN 'saturday' END";
-
-        $inner = ['ci.class_id = classes.id'];
+        $inner = ['cs.class_id = classes.id'];
         $params = [];
 
         if ($day !== 'all') {
-            $inner[] = "$weekdayExpr = ?";
+            $inner[] = 'cs.weekday = ?';
             $params[] = $day;
         }
 
         if ($time !== 'all') {
             [$from, $to] = $timeRanges[$time];
-            $inner[] = 'ci.start_time >= ?';
-            $inner[] = 'ci.start_time < ?';
+            $inner[] = 'cs.start_time >= ?';
+            $inner[] = 'cs.start_time < ?';
             $params[] = $from;
             $params[] = $to;
         }
 
-        $today = date('Y-m-d');
-        $now   = date('H:i');
-        $inner[] = '(ci.instance_date > ? OR (ci.instance_date = ? AND ci.start_time > ?))';
-        $params[] = $today;
-        $params[] = $today;
-        $params[] = $now;
-
-        $condition = 'EXISTS (SELECT 1 FROM class_instances ci
-                              WHERE ' . implode(' AND ', $inner) . ')';
+        $condition = 'EXISTS (SELECT 1 FROM class_schedule cs WHERE ' . implode(' AND ', $inner) . ')';
 
         return [$condition, $params];
+    }
+
+    static function getByInstanceId(PDO $db, int $instanceId): ?self {
+        $stmt = $db->prepare('SELECT class_id FROM class_instances WHERE id = ?');
+        $stmt->execute([$instanceId]);
+        $row = $stmt->fetch();
+        return $row ? self::getById($db, $row['class_id']) : null;
     }
 
     static function getById(PDO $db, string $id): ?self {

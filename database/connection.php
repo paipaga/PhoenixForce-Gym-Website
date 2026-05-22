@@ -1,5 +1,6 @@
 <?php
     if (session_status() === PHP_SESSION_NONE) session_start();
+    if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
     date_default_timezone_set('Europe/Lisbon');
 
     require_once __DIR__ . '/queries/user.class.php';

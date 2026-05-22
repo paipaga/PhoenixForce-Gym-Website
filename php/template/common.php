@@ -15,6 +15,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="csrf-token" content="<?= $_SESSION['csrf'] ?? '' ?>">
         <title><?= $head_name ?></title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
         <link rel="stylesheet" href="../../css/style.css">
@@ -50,6 +51,7 @@
 				<?php } else {?>
                     <li>
                         <form action="../actions/action_logout.php" method="post">
+                            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                             <button type="submit" class="logout mobile">Logout</button>
                         </form>
                     </li>
@@ -63,6 +65,7 @@
 						alt="My Profile">
 				</a>
 				<form action="../actions/action_logout.php" method="post">
+                    <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <button type="submit" class="logout">Logout</button>
                 </form>
 			</div>

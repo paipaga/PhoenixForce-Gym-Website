@@ -41,7 +41,7 @@ class User {
         $stmt = $db->prepare('INSERT INTO users (id, username, name, birthday, email, phone, password)
                               VALUES (?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([$id, $data['username'], $data['name'], $data['birthday'],
-                        $data['email'], $data['phone'], sha1($data['password'])]);
+                        $data['email'], $data['phone'], password_hash($data['password'], PASSWORD_DEFAULT)]);
         
         return self::fromRow($data);
     
@@ -87,7 +87,7 @@ class User {
 
     static function updatePassword(PDO $db, string $id, string $password): void {
         $stmt = $db->prepare('UPDATE users SET password = ? WHERE id = ?');
-        $stmt->execute([sha1($password), $id]);
+        $stmt->execute([password_hash($password, PASSWORD_DEFAULT), $id]);
     }
 
     public function isAdmin() {

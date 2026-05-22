@@ -13,6 +13,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $classId = $_POST['class_id'] ?? '';
     $isEdit = $classId !== '';
 

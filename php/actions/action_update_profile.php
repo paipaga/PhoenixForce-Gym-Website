@@ -8,6 +8,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $db = getDatabaseConnection();
     $user_id = $_POST['user_id'];
 

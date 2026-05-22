@@ -12,6 +12,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        header('Location: ../pages/equipment.php');
+        exit;
+    }
+
     $id = (int) ($_POST['id'] ?? 0);
     if (!$id) {
         header('Location: ../pages/equipment.php');

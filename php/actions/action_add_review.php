@@ -12,6 +12,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        header('Location: ../pages/classes.php');
+        exit;
+    }
+
     $classId = trim($_POST['class_id'] ?? '');
     $rating  = (int) ($_POST['rating'] ?? 0);
     $comment = trim($_POST['comment'] ?? '');

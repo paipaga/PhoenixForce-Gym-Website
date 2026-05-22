@@ -7,10 +7,15 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $db = getDatabaseConnection();
     $user = User::getByLogin($db, $_POST['username']);
 
-    if (!$user || $user->password !== sha1($_POST['password'])) {
+    if (!$user || !password_verify($_POST['password'], $user->password)) {
         echo json_encode(['success' => false, 'error' => 'invalid_credentials']);
         exit;
     }
