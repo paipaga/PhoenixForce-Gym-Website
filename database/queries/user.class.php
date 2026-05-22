@@ -48,7 +48,7 @@ class User {
     }
 
     static function getAll(PDO $db): array {
-        $stmt = $db->prepare('SELECT * FROM users ORDER BY name');
+        $stmt = $db->prepare('SELECT * FROM users WHERE deleted = 0 ORDER BY name');
         $stmt->execute();
 
         $users = [];
@@ -59,14 +59,14 @@ class User {
     }
 
     static function getById(PDO $db, string $id): ?self {
-        $stmt = $db->prepare('SELECT * FROM users WHERE id = ?');
+        $stmt = $db->prepare('SELECT * FROM users WHERE id = ? AND deleted = 0');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         return $row ? self::fromRow($row) : null;
     }
 
     static function getByLogin(PDO $db, string $username): ?self {
-        $stmt = $db->prepare('SELECT * FROM users WHERE username = ?');
+        $stmt = $db->prepare('SELECT * FROM users WHERE username = ? AND deleted = 0');
         $stmt->execute([$username]);
         $row = $stmt->fetch();
         return $row ? self::fromRow($row) : null;
@@ -78,7 +78,7 @@ class User {
     }
 
     static function delete(PDO $db, string $id): void {
-        $db->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+        $db->prepare('UPDATE users SET deleted = 1 WHERE id = ?')->execute([$id]);
     }
 
     static function setAdmin(PDO $db, string $id, bool $isAdmin): void {

@@ -313,7 +313,24 @@ if (popUp && popUpToggle) {
     popUp.addEventListener('click', e => { if (e.target === popUp) closePopUp(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopUp(); });
 
-    if (confirm && deleteForm) confirm.addEventListener('click', () => deleteForm.submit());
+    if (confirm && deleteForm) confirm.addEventListener('click', () => {
+        const formData = new FormData(deleteForm);
+        fetch(deleteForm.action, { method: 'POST', body: formData })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    closePopUp();
+                    const messages = {
+                        trainer_has_classes: 'This trainer still has classes assigned. Remove or reassign their classes before deleting.',
+                        cannot_delete_admin: 'Admin accounts cannot be deleted.',
+                    };
+                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
+                }
+            })
+            .catch(() => showWarning('Something went wrong. Please try again.'));
+    });
 }
 
 // Equipment page

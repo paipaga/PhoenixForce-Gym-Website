@@ -24,7 +24,9 @@ CREATE TABLE users (
     phone VARCHAR NOT NULL,
     password VARCHAR NOT NULL,
     is_admin INT NOT NULL DEFAULT 0,
-    CHECK (is_admin IN (0, 1))
+    deleted INT NOT NULL DEFAULT 0,
+    CHECK (is_admin IN (0, 1)),
+    CHECK (deleted IN (0, 1))
 );
 
 CREATE TABLE categories (
