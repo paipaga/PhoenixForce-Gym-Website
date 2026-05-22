@@ -70,7 +70,7 @@
 <?php } ?>
 
 <?php function output_profile_edit($user, $categories, $db, $isAdmin, $isOwner) { ?>
-    <div class="edit" style="display: none;">
+    <div class="edit">
         <form class="col2" action="../actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
 

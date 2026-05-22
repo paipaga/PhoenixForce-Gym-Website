@@ -140,25 +140,17 @@ if (editToggle) {
     const editToggleLabel = editToggle.querySelector('span');
     let originalSrc = profileImg.src;
 
-    if (profileEdit.style.display !== 'none') {
-        profileEdit.style.display = 'block';
-        profileEdit.closest('.profile').classList.add('editing');
-        editToggleLabel.textContent = 'Cancel';
-    }
+    const profileContainer = profileEdit.closest('.profile');
 
     editToggle.addEventListener('click', function () {
-        const isEditing = profileEdit.style.display !== 'block';
+        const isEditing = profileContainer.classList.toggle('editing');
         if (isEditing) {
-            profileEdit.style.display = 'block';
-            profileEdit.closest('.profile').classList.add('editing');
             editToggleLabel.textContent = 'Cancel';
         } else {
             profileImg.src = originalSrc;
             avatarLabel.style.backgroundImage = '';
             avatarLabel.querySelector('.placeholder').style.display = '';
             profilePic.value = '';
-            profileEdit.style.display = 'none';
-            profileEdit.closest('.profile').classList.remove('editing');
             editToggleLabel.textContent = 'Edit Profile';
         }
     });
@@ -427,35 +419,28 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
                     return;
                 }
 
-                const badge = currentForm.closest('.lesson').querySelector('.badge');
+                const lesson = currentForm.closest('.lesson');
+                const badge = lesson.querySelector('.badge');
                 const spots = data.available_spots;
 
                 if (action === 'enroll') {
                     button.textContent = 'Unenroll';
                     currentForm.action = currentForm.action.replace('action_enroll', 'action_unenroll');
-                    currentForm.dataset.action = 'disenroll';
-                    if (spots == 0) {
-                        badge.className = 'badge advanced';
-                        badge.textContent = 'Full';
-                    } else if (spots < capacity / 2) {
-                        badge.className = 'badge intermediate';
-                        badge.textContent = spots + ' spots';
-                    } else {
-                        badge.className = 'badge beginner';
-                        badge.textContent = spots + ' spots';
+                    currentForm.dataset.action = 'unenroll';
+                    const selfId = lesson.dataset.userId;
+                    const selfName = lesson.dataset.userName || '';
+                    const addWrap = lesson.querySelector('.add-wrap');
+                    if (selfId && addWrap) {
+                        addWrap.parentElement.insertBefore(createAttendeeWrap(selfId, selfName, null), addWrap);
                     }
                 } else {
+                    lesson.querySelector('.attendee-wrap[data-self]')?.remove();
                     button.textContent = 'Enroll';
                     currentForm.action = currentForm.action.replace('action_unenroll', 'action_enroll');
                     currentForm.dataset.action = 'enroll';
-                    if (spots < capacity / 2) {
-                        badge.className = 'badge intermediate';
-                        badge.textContent = spots + ' spots';
-                    } else {
-                        badge.className = 'badge beginner';
-                        badge.textContent = spots + ' spots';
-                    }
                 }
+                updateEnrollBadge(badge, spots, capacity);
+                syncLessonUI(lesson, spots);
             })
             .catch(() => { window.location.href = 'main.php'; });
     });
@@ -463,27 +448,15 @@ document.querySelectorAll('.enroll-form').forEach(function (form) {
 
 // Attendee avatar menus
 
-function closeAddPanels() {
+function closeAllAttendeePanels() {
+    document.querySelectorAll('.attendee-toggle.open').forEach(t => {
+        t.classList.remove('open');
+        t.closest('.attendee-wrap')?.querySelector('.attendee-menu')?.classList.remove('open');
+    });
     document.querySelectorAll('.add-enrollment-btn.open').forEach(b => {
         b.classList.remove('open');
-        const panel = b.nextElementSibling;
-        if (panel) panel.classList.remove('open');
+        b.nextElementSibling?.classList.remove('open');
     });
-}
-
-function closeAttendeePanels(except) {
-    document.querySelectorAll('.attendee-toggle.open').forEach(t => {
-        if (t === except) return;
-        t.classList.remove('open');
-        const wrap = t.closest('.attendee-wrap');
-        const menu = wrap?.querySelector('.attendee-menu');
-        if (menu) menu.classList.remove('open');
-    });
-}
-
-function closeAllAttendeePanels() {
-    closeAttendeePanels(null);
-    closeAddPanels();
 }
 
 document.addEventListener('click', e => {
@@ -566,25 +539,7 @@ function adminEnrollUser(addBtn, user) {
             const lesson = addBtn.closest('.lesson');
             const addWrap = addBtn.closest('.add-wrap');
 
-            const wrap = document.createElement('div');
-            wrap.className = 'attendee-wrap';
-            const toggle = document.createElement('button');
-            toggle.className = 'attendee-toggle';
-            toggle.setAttribute('data-hamburguer', '');
-            toggle.title = user.name;
-            const img = document.createElement('img');
-            img.src = '../../database/images/users/' + user.id + '.jpg';
-            img.onerror = () => { img.src = '../../database/images/default/user.jpg'; };
-            img.alt = user.name;
-            toggle.appendChild(img);
-            const menu = document.createElement('div');
-            menu.className = 'attendee-menu';
-            menu.innerHTML =
-                '<button class="item danger" data-remove-enrollment data-instance-id="' + instanceId + '" data-user-id="' + user.id + '"><i class="ti ti-user-minus"></i> Remove</button>' +
-                '<a href="profile.php?user_id=' + encodeURIComponent(user.id) + '" class="item">See profile</a>';
-            wrap.appendChild(toggle);
-            wrap.appendChild(menu);
-            addWrap.closest('.attendees').insertBefore(wrap, addWrap);
+            addWrap.closest('.attendees').insertBefore(createAttendeeWrap(user.id, user.name, instanceId), addWrap);
 
             const users = JSON.parse(addBtn.dataset.users || '[]');
             addBtn.dataset.users = JSON.stringify(users.filter(u => u.id !== user.id));
@@ -592,6 +547,7 @@ function adminEnrollUser(addBtn, user) {
             const spots = data.available_spots;
             const capacity = parseInt(lesson.dataset.capacity || '0');
             updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
+            syncLessonUI(lesson, spots);
             closeAllAttendeePanels();
         })
         .catch(() => showWarning('Failed to enroll user.'));
@@ -627,6 +583,7 @@ document.addEventListener('click', e => {
             const spots = data.available_spots;
             const capacity = parseInt(lesson.dataset.capacity || '0');
             updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
+            syncLessonUI(lesson, spots);
             closeAllAttendeePanels();
         })
         .catch(err => {
@@ -634,6 +591,48 @@ document.addEventListener('click', e => {
             showWarning('Failed to remove enrollment.');
         });
 });
+
+function createAttendeeWrap(userId, userName, instanceId) {
+    const wrap = document.createElement('div');
+    wrap.className = 'attendee-wrap';
+    if (!instanceId) wrap.setAttribute('data-self', '');
+
+    const toggle = document.createElement('button');
+    toggle.className = 'attendee-toggle';
+    toggle.title = userName;
+    const img = document.createElement('img');
+    img.src = '../../database/images/users/' + userId + '.jpg';
+    img.onerror = () => { img.src = '../../database/images/default/user.jpg'; };
+    img.alt = userName;
+    toggle.appendChild(img);
+
+    const menu = document.createElement('div');
+    menu.className = 'attendee-menu';
+    menu.innerHTML = (instanceId
+        ? '<button class="item danger" data-remove-enrollment data-instance-id="' + instanceId + '" data-user-id="' + userId + '"><i class="ti ti-user-minus"></i> Remove</button>'
+        : '') +
+        '<a href="profile.php?user_id=' + encodeURIComponent(userId) + '" class="item"><i class="ti ti-user"></i> See profile</a>';
+    wrap.appendChild(toggle);
+    wrap.appendChild(menu);
+    return wrap;
+}
+
+function syncLessonUI(lesson, spots) {
+    const capacity = parseInt(lesson.dataset.capacity || '0');
+    const summary = lesson.querySelector('.attendees-details summary');
+    if (summary) summary.textContent = (capacity - spots) + ' enrolled';
+    const addBtn = lesson.querySelector('.add-enrollment-btn');
+    if (addBtn) {
+        const hasUsers = JSON.parse(addBtn.dataset.users || '[]').length > 0;
+        addBtn.hidden = spots === 0 || !hasUsers;
+    }
+    const enrollForm = lesson.querySelector('.enroll-form[data-action="enroll"]');
+    if (enrollForm) {
+        const btn = enrollForm.querySelector('button');
+        btn.disabled = spots === 0;
+        btn.textContent = spots === 0 ? 'Full' : 'Enroll';
+    }
+}
 
 function updateEnrollBadge(badge, spots, capacity) {
     if (!badge) return;

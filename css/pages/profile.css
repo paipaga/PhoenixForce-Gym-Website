@@ -27,10 +27,15 @@
 /* Edit Panel */
 
 .profile .edit {
+    display: none;
     background-color: var(--color-bg-card);
     border-radius: 1rem;
     border: 1px solid var(--color-border);
     font-size: 0.9em;
+}
+
+.profile.editing .edit {
+    display: block;
 }
 
 /* Classes Section */
