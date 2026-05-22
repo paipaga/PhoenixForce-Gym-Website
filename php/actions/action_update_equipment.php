@@ -7,6 +7,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $id       = (int) ($_POST['id'] ?? 0);
     $name     = trim($_POST['name'] ?? '');
     $desc     = trim($_POST['description'] ?? '');

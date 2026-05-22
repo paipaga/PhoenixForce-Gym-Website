@@ -14,6 +14,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     try {
         $db = getDatabaseConnection();
         $instanceId = (int) $_POST['instance_id'];

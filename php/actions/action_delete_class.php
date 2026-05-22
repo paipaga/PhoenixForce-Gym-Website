@@ -12,6 +12,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        header('Location: ../pages/classes.php');
+        exit;
+    }
+
     $classId = $_POST['class_id'] ?? '';
     if (!$classId) {
         header('Location: ../pages/classes.php');

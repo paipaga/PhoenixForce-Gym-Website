@@ -1,3 +1,5 @@
+const getCsrfToken = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
 document.addEventListener('click', e => {
     const btn = e.target.closest('[data-hamburguer]');
     if (btn) {
@@ -109,6 +111,7 @@ if (loginForm) {
                 } else {
                     const messages = {
                         invalid_credentials: 'Invalid username or password.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -142,6 +145,7 @@ if (registerForm) {
                         invalid_phone: 'Please enter a valid phone number.',
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -229,6 +233,7 @@ function initProfile() {
                         invalid_phone: 'Please enter a valid phone number.',
                         username_taken: 'That username is already taken.',
                         email_taken: 'That email is already in use by another account.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -315,6 +320,7 @@ if (createClassForm) {
                         invalid_duration: 'Duration must be a positive number.',
                         invalid_difficulty: 'Please select a valid difficulty level.',
                         unauthorized: 'You do not have permission to do this.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -365,6 +371,7 @@ if (popUp && popUpToggle) {
                     const messages = {
                         trainer_has_classes: 'This trainer still has classes assigned. Remove or reassign their classes before deleting.',
                         cannot_delete_admin: 'Admin accounts cannot be deleted.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -579,7 +586,14 @@ function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
     fetch(url, { method: 'POST', body: fd })
         .then(r => r.json())
         .then(data => {
-            if (!data.success) { showWarning(data.error || errorMsg); return; }
+            if (!data.success) {
+                if (data.error === 'invalid_csrf') {
+                    showWarning('Session expired. Please refresh the page and try again.');
+                } else {
+                    showWarning(data.error || errorMsg);
+                }
+                return;
+            }
             closeAllAttendeePanels();
             refreshSlot(instanceId, lesson);
         })
@@ -589,6 +603,7 @@ function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
 function adminEnrollUser(addBtn, user) {
     const instanceId = addBtn.dataset.instanceId;
     const fd = new FormData();
+    fd.append('csrf', getCsrfToken());
     fd.append('user_id', user.id);
     fd.append('instance_id', instanceId);
     adminEnrollAction('../actions/action_enroll.php', fd, instanceId, addBtn.closest('.lesson'), 'Failed to enroll user.');
@@ -600,6 +615,7 @@ document.addEventListener('click', e => {
 
     const instanceId = btn.dataset.instanceId;
     const fd = new FormData();
+    fd.append('csrf', getCsrfToken());
     fd.append('user_id', btn.dataset.userId);
     fd.append('instance_id', instanceId);
     adminEnrollAction('../actions/action_unenroll.php', fd, instanceId, btn.closest('.lesson'), 'Failed to remove enrollment.');

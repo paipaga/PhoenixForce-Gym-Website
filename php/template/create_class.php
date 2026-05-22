@@ -9,6 +9,7 @@
         <form class="create-class" action="../actions/action_create_class.php"
               method="post" enctype="multipart/form-data">
 
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <?php if ($isEdit) { ?>
                 <input type="hidden" name="class_id" value="<?= $class->id ?>">
             <?php } ?>

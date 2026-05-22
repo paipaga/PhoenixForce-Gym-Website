@@ -53,6 +53,7 @@
                         <i class="ti ti-pencil"></i> Edit Class
                     </a>
                     <form method="post" action="../actions/action_delete_class.php" id="delete-form">
+                        <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                         <input type="hidden" name="class_id" value="<?= $class->id ?>">
                         <button type="button" class="item danger" id="delete-toggle">
                             <i class="ti ti-trash"></i> Delete Class
@@ -151,12 +152,14 @@
     <?php if ($isEnrolled) { ?>
         <form action="../actions/action_unenroll.php" method="post"
             class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary">Unenroll</button>
         </form>
     <?php } elseif (!$isOwnTrainer) { ?>
         <form action="../actions/action_enroll.php" method="post"
             class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary"<?php if ($slot->spotsLeft == 0) echo ' disabled'; ?>>
                 <?= $slot->spotsLeft > 0 ? 'Enroll' : 'Full' ?>
@@ -239,6 +242,7 @@
 
         <?php if ($canReview) { ?>
             <form class="review-form" method="post" action="../actions/action_add_review.php">
+                <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
                 <div class="star-input">
                     <input type="radio" id="star5" name="rating" value="5" required>
@@ -277,6 +281,7 @@
                                 <span class="review-date"><?= date('d M Y', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
                                     <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
+                                        <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
                                         <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
                                         <button type="submit" class="btn danger delete-review-btn" title="Delete review">

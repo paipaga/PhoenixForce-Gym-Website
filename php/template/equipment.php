@@ -11,6 +11,7 @@
             </div>
         </div>
         <form method="post" action="../actions/action_delete_equipment.php" id="delete-form">
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="id" id="eq-delete-id" value="">
             <button type="button" class="popUp-toggle" style="display:none"></button>
         </form>
@@ -81,6 +82,7 @@
 
             <?php if ($isAdmin) { ?>
                 <form class="eq-edit" action="../actions/action_update_equipment.php" method="post">
+                    <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="id" value="<?= $item->id ?>">
                     <div class="create-thumb">
                         <?php $img = getEquipmentImage($item->id); ?>

@@ -11,6 +11,7 @@
 
 <?php function output_register_form($isAdmin) { ?>
     <form class="register col2" action="../actions/action_register.php" method="post" enctype="multipart/form-data">
+		<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
 		<div class="avatar group col2">
 			<label for="profilepic">
 				<span class="placeholder">📷 Upload photo</span>

@@ -74,6 +74,7 @@
         <form class="col2" action="../actions/action_update_profile.php"
               method="post" enctype="multipart/form-data">
 
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <div class="avatar group col2">
                 <label for="profilepic">
                     <span class="placeholder">📷 Change photo</span>
@@ -214,6 +215,7 @@
             </button>
             <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
                 <form method="post" action="../actions/action_delete_user.php" id="delete-form">
+                    <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
                     <button type="button" class="item danger" id="delete-toggle">
                         <i class="ti ti-trash"></i> Delete Profile

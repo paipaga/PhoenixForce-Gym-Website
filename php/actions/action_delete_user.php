@@ -16,6 +16,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $targetId = $_POST['user_id'] ?? '';
     if (!$targetId || $targetId === $_SESSION['user_id']) {
         echo json_encode(['success' => false, 'error' => 'invalid_target']);

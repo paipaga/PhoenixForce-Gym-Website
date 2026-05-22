@@ -7,6 +7,11 @@
         exit;
     }
 
+    if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        exit;
+    }
+
     $_POST['username'] = trim($_POST['username'] ?? '');
     if (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
         echo json_encode(['success' => false, 'error' => 'invalid_username']);
