@@ -19,12 +19,12 @@ if (classesFilterForm) {
         const grid = document.getElementById('classes-grid');
 
         fetch('../api/classes_cards.php?' + params.toString())
-            .then(r => r.text())
-            .then(html => {
-                if (grid) {
-                    grid.outerHTML = html;
-                }
+            .then(r => {
+                if (r.status === 401) { window.location.href = 'login.php'; return null; }
+                if (!r.ok) throw new Error(r.status);
+                return r.text();
             })
+            .then(html => { if (html && grid) grid.outerHTML = html; })
             .catch(() => showWarning('Failed to load classes.'));
     });
 }
@@ -151,17 +151,18 @@ if (registerForm) {
 
 // Profile page
 
-const editToggle = document.querySelector('#edit-toggle');
-if (editToggle) {
-    const profileInfo = document.querySelector('.profile .info-box');
-    const profileEdit = document.querySelector('.profile .edit');
-    const profileImg = profileInfo.querySelector('img');
-    const avatarLabel = profileEdit.querySelector('.avatar label');
-    const profilePic = document.querySelector('#profilepic');
-    const editToggleLabel = editToggle.querySelector('span');
-    let originalSrc = profileImg.src;
+function initProfile() {
+    const editToggle = document.querySelector('#edit-toggle');
+    if (!editToggle) return;
 
+    const profileInfo      = document.querySelector('.profile .info-box');
+    const profileEdit      = document.querySelector('.profile .edit');
+    const profileImg       = profileInfo.querySelector('img');
+    const avatarLabel      = profileEdit.querySelector('.avatar label');
+    const profilePic       = document.querySelector('#profilepic');
+    const editToggleLabel  = editToggle.querySelector('span');
     const profileContainer = profileEdit.closest('.profile');
+    let originalSrc = profileImg.src;
 
     editToggle.addEventListener('click', function () {
         const isEditing = profileContainer.classList.toggle('editing');
@@ -176,11 +177,21 @@ if (editToggle) {
         }
     });
 
+    let avatarPreviewUrl = null;
     if (profilePic) {
-        setupAvatarPreview(profilePic, avatarLabel);
+        setupAvatarPreview(profilePic, avatarLabel, src => { avatarPreviewUrl = src; });
+    }
+
+    const isTrainerCheckbox = profileEdit.querySelector('#isTrainer');
+    if (isTrainerCheckbox) {
+        const trainerFields = profileEdit.querySelector('#trainer-fields');
+        isTrainerCheckbox.addEventListener('change', () => {
+            trainerFields.style.display = isTrainerCheckbox.checked ? '' : 'none';
+        });
     }
 
     const profileForm = profileEdit.querySelector('form');
+    const userId = profileForm.querySelector('[name="user_id"]').value;
 
     profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -188,7 +199,22 @@ if (editToggle) {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    location.reload();
+                    fetch('../api/profile_main.php?user_id=' + encodeURIComponent(userId))
+                        .then(r => {
+                            if (r.status === 401) { window.location.href = 'login.php'; return null; }
+                            if (!r.ok) throw new Error(r.status);
+                            return r.text();
+                        })
+                        .then(html => {
+                            if (!html) return;
+                            if (avatarPreviewUrl) {
+                                const headerAvatar = document.querySelector('.account-card img');
+                                if (headerAvatar) headerAvatar.src = avatarPreviewUrl;
+                            }
+                            document.querySelector('main').outerHTML = html;
+                            initProfile();
+                        })
+                        .catch(() => showWarning('Failed to reload profile.'));
                 } else {
                     if (data.error === 'unauthorized') {
                         window.location.href = 'main.php';
@@ -210,13 +236,7 @@ if (editToggle) {
     });
 }
 
-const isTrainerCheckbox = document.querySelector('#isTrainer');
-if (isTrainerCheckbox) {
-    const trainerFields = document.querySelector('#trainer-fields');
-    isTrainerCheckbox.addEventListener('change', () => {
-        trainerFields.style.display = isTrainerCheckbox.checked ? '' : 'none';
-    });
-}
+initProfile();
 
 // Create class page
 
@@ -304,16 +324,15 @@ if (createClassForm) {
 
 // Password visibility toggle
 
-document.querySelectorAll('.toggle-password').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const input = btn.closest('.password-wrapper').querySelector('input');
-        const isHidden = input.type === 'password';
-        input.type = isHidden ? 'text' : 'password';
-
-        btn.querySelector('.eye-icon').style.display = isHidden ? 'none' : '';
-        btn.querySelector('.eye-off-icon').style.display = isHidden ? '' : 'none';
-        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-    });
+document.addEventListener('click', e => {
+    const btn = e.target.closest('.toggle-password');
+    if (!btn) return;
+    const input = btn.closest('.password-wrapper').querySelector('input');
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.querySelector('.eye-icon').style.display = isHidden ? 'none' : '';
+    btn.querySelector('.eye-off-icon').style.display = isHidden ? '' : 'none';
+    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
 });
 
 // PopUp handling
