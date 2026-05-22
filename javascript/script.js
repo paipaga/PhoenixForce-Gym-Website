@@ -455,7 +455,7 @@ document.querySelectorAll('.eq-edit').forEach(form => {
 
 // Class page
 
-function refreshLesson(instanceId, lesson) {
+function refreshSlot(instanceId, lesson) {
     const detailsOpen = lesson.querySelector('.attendees-details')?.open ?? false;
 
     fetch('../api/api_class_slot.php?instance_id=' + encodeURIComponent(instanceId))
@@ -497,7 +497,7 @@ document.addEventListener('submit', e => {
                 showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 return;
             }
-            refreshLesson(instanceId, lesson);
+            refreshSlot(instanceId, lesson);
         })
         .catch(() => showWarning('Failed to update enrollment.'));
 });
@@ -575,21 +575,23 @@ function openAddPanel(btn, panel) {
     });
 }
 
+function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
+    fetch(url, { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) { showWarning(data.error || errorMsg); return; }
+            closeAllAttendeePanels();
+            refreshSlot(instanceId, lesson);
+        })
+        .catch(() => showWarning(errorMsg));
+}
+
 function adminEnrollUser(addBtn, user) {
     const instanceId = addBtn.dataset.instanceId;
-    const lesson = addBtn.closest('.lesson');
     const fd = new FormData();
     fd.append('user_id', user.id);
     fd.append('instance_id', instanceId);
-
-    fetch('../actions/action_enroll.php', { method: 'POST', body: fd })
-        .then(r => r.json())
-        .then(data => {
-            if (!data.success) { showWarning(data.error || 'Failed to enroll user.'); return; }
-            closeAllAttendeePanels();
-            refreshLesson(instanceId, lesson);
-        })
-        .catch(() => showWarning('Failed to enroll user.'));
+    adminEnrollAction('../actions/action_enroll.php', fd, instanceId, addBtn.closest('.lesson'), 'Failed to enroll user.');
 }
 
 document.addEventListener('click', e => {
@@ -597,17 +599,8 @@ document.addEventListener('click', e => {
     if (!btn) return;
 
     const instanceId = btn.dataset.instanceId;
-    const lesson = btn.closest('.lesson');
     const fd = new FormData();
     fd.append('user_id', btn.dataset.userId);
     fd.append('instance_id', instanceId);
-
-    fetch('../actions/action_unenroll.php', { method: 'POST', body: fd })
-        .then(r => r.json())
-        .then(data => {
-            if (!data.success) { showWarning(data.error || 'Failed to remove enrollment.'); return; }
-            closeAllAttendeePanels();
-            refreshLesson(instanceId, lesson);
-        })
-        .catch(() => showWarning('Failed to remove enrollment.'));
+    adminEnrollAction('../actions/action_unenroll.php', fd, instanceId, btn.closest('.lesson'), 'Failed to remove enrollment.');
 });
