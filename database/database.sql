@@ -181,14 +181,14 @@ BEGIN
 END;
 
 INSERT INTO users (id, username, name, birthday, email, phone, password, is_admin) VALUES
-    ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'joaosilva',   'João Silva',   '1988-03-12', 'joao@phoenixforce.pt',   '+351 912 111 111', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'anamartins',  'Ana Martins',  '1992-07-24', 'ana@phoenixforce.pt',    '+351 912 222 222', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'ruifonseca',  'Rui Fonseca',  '1990-11-05', 'rui@phoenixforce.pt',    '+351 912 333 333', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'inescosta',   'Inês Costa',   '1995-09-18', 'ines@phoenixforce.pt',   '+351 912 555 555', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'tiagolemos',  'Tiago Lemos',  '1987-04-22', 'tiago@phoenixforce.pt',  '+351 912 666 666', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 0),
-    ('00000000-0000-0000-0000-000000000001', 'castanheira',  'Vasco Castanheira',  '2006-11-07', 'vasco@phoenixforce.pt',  '+351 961 306 661', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 1),  
-    ('00000000-0000-0000-0000-000000000002', 'paipaga',  'Zé Pacheco',  '2006-08-04', 'jose@phoenixforce.pt',  '+351 961 862 591', '7110eda4d09e062aa5e4a390b0a572ac0d2c0220', 1);
+    ('c5b22446-519e-46ea-8f4c-e1366517b8c8', 'joaosilva',   'João Silva',   '1988-03-12', 'joao@phoenixforce.pt',   '+351 912 111 111', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('7187dcb3-a0e0-4c1a-8f6f-2bd2b6957c9a', 'anamartins',  'Ana Martins',  '1992-07-24', 'ana@phoenixforce.pt',    '+351 912 222 222', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('2ba703da-f2aa-4e36-b97b-4434afb9ad61', 'ruifonseca',  'Rui Fonseca',  '1990-11-05', 'rui@phoenixforce.pt',    '+351 912 333 333', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('fdf82eee-2f65-41e3-90e8-d3a85dd63a8d', 'carlosneves', 'Carlos Neves', '1985-01-30', 'carlos@phoenixforce.pt', '+351 912 444 444', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('9b8abb0f-2ce0-4d3d-902b-75c01ce9a209', 'inescosta',   'Inês Costa',   '1995-09-18', 'ines@phoenixforce.pt',   '+351 912 555 555', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('5c53f5ab-7f39-4016-9694-f25c4c82673f', 'tiagolemos',  'Tiago Lemos',  '1987-04-22', 'tiago@phoenixforce.pt',  '+351 912 666 666', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 0),
+    ('00000000-0000-0000-0000-000000000001', 'castanheira',  'Vasco Castanheira',  '2006-11-07', 'vasco@phoenixforce.pt',  '+351 961 306 661', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 1),  
+    ('00000000-0000-0000-0000-000000000002', 'paipaga',  'Zé Pacheco',  '2006-08-04', 'jose@phoenixforce.pt',  '+351 961 862 591', '$2y$10$8fJve8QII.aFzcqAtqKdaenHj6Xhp7edMkrTpnPfEwY.rq5QklSZ2', 1);
 
 INSERT INTO categories (name) VALUES
     ('cardio'),
