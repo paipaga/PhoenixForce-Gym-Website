@@ -33,17 +33,6 @@ class ClassInstance {
             $db->beginTransaction();
 
             foreach ($schedules as $schedule) {
-                $stmt = $db->prepare(
-                    'SELECT COUNT(*) AS cnt FROM class_instances
-                        WHERE class_id = ? AND start_time = ?
-                        AND (instance_date > ?
-                        OR (instance_date = ? AND start_time > ?))'
-                );
-                $stmt->execute([$schedule['class_id'], $schedule['start_time'], $today, $today, $now]);
-                $row = $stmt->fetch();
-
-                if ($row['cnt'] > 0) continue;
-
                 $targetDay = $days[$schedule['weekday']];
                 $currentDay = (int) date('N');
                 $diff = ($targetDay - $currentDay + 7) % 7;
@@ -51,6 +40,15 @@ class ClassInstance {
                 if ($diff === 0 && $now >= $schedule['start_time']) $diff = 7;
 
                 $date = date('Y-m-d', strtotime("+$diff days"));
+
+                $stmt = $db->prepare(
+                    'SELECT COUNT(*) AS cnt FROM class_instances
+                        WHERE class_id = ? AND instance_date = ? AND start_time = ?'
+                );
+                $stmt->execute([$schedule['class_id'], $date, $schedule['start_time']]);
+                $row = $stmt->fetch();
+
+                if ($row['cnt'] > 0) continue;
 
                 $stmt = $db->prepare(
                     'INSERT OR IGNORE INTO class_instances (class_id, instance_date, trainer_id, start_time, duration)
