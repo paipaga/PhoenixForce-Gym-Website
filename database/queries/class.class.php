@@ -161,6 +161,13 @@ class ClassModel {
         return [$condition, $params];
     }
 
+    static function getByInstanceId(PDO $db, int $instanceId): ?self {
+        $stmt = $db->prepare('SELECT class_id FROM class_instances WHERE id = ?');
+        $stmt->execute([$instanceId]);
+        $row = $stmt->fetch();
+        return $row ? self::getById($db, $row['class_id']) : null;
+    }
+
     static function getById(PDO $db, string $id): ?self {
         $stmt = $db->prepare('SELECT * FROM classes WHERE id = ?');
         $stmt->execute([$id]);

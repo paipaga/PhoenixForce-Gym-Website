@@ -18,7 +18,7 @@ if (classesFilterForm) {
 
         const grid = document.getElementById('classes-grid');
 
-        fetch('../api/classes_cards.php?' + params.toString())
+        fetch('../api/api_class_cards.php?' + params.toString())
             .then(r => {
                 if (r.status === 401) { window.location.href = 'login.php'; return null; }
                 if (!r.ok) throw new Error(r.status);
@@ -199,7 +199,7 @@ function initProfile() {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    fetch('../api/profile_main.php?user_id=' + encodeURIComponent(userId))
+                    fetch('../api/api_profile.php?user_id=' + encodeURIComponent(userId))
                         .then(r => {
                             if (r.status === 401) { window.location.href = 'login.php'; return null; }
                             if (!r.ok) throw new Error(r.status);
@@ -455,52 +455,51 @@ document.querySelectorAll('.eq-edit').forEach(form => {
 
 // Class page
 
-document.querySelectorAll('.enroll-form').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const action = this.dataset.action;
-        const button = this.querySelector('button');
-        const capacity = parseInt(this.dataset.capacity, 10);
-        const currentForm = this;
+function refreshLesson(instanceId, lesson) {
+    const detailsOpen = lesson.querySelector('.attendees-details')?.open ?? false;
 
-        fetch(this.action, { method: 'POST', body: new FormData(currentForm) })
-            .then(res => { if (res.ok) return res.json(); })
-            .then(data => {
-                if (!data) return;
-                if (!data.success) {
-                    if (data.error === 'Not logged in') {
-                        window.location.href = 'login.php';
-                    } else {
-                        showWarning(data.error);
-                    }
-                    return;
-                }
+    fetch('../api/api_class_slot.php?instance_id=' + encodeURIComponent(instanceId))
+        .then(r => {
+            if (r.status === 401) { window.location.href = 'login.php'; return null; }
+            if (!r.ok) throw new Error(r.status);
+            return r.text();
+        })
+        .then(html => {
+            if (!html || !lesson) return;
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            const newLesson = tmp.firstElementChild;
+            lesson.replaceWith(newLesson);
+            if (detailsOpen) newLesson.querySelector('.attendees-details')?.setAttribute('open', '');
+        })
+        .catch(() => showWarning('Failed to refresh lesson.'));
+}
 
-                const lesson = currentForm.closest('.lesson');
-                const badge = lesson.querySelector('.badge');
-                const spots = data.available_spots;
+document.addEventListener('submit', e => {
+    const form = e.target.closest('.enroll-form');
+    if (!form) return;
+    e.preventDefault();
 
-                if (action === 'enroll') {
-                    button.textContent = 'Unenroll';
-                    currentForm.action = currentForm.action.replace('action_enroll', 'action_unenroll');
-                    currentForm.dataset.action = 'unenroll';
-                    const selfId = lesson.dataset.userId;
-                    const selfName = lesson.dataset.userName || '';
-                    const addWrap = lesson.querySelector('.add-wrap');
-                    if (selfId && addWrap) {
-                        addWrap.parentElement.insertBefore(createAttendeeWrap(selfId, selfName, null), addWrap);
-                    }
-                } else {
-                    lesson.querySelector('.attendee-wrap[data-self]')?.remove();
-                    button.textContent = 'Enroll';
-                    currentForm.action = currentForm.action.replace('action_unenroll', 'action_enroll');
-                    currentForm.dataset.action = 'enroll';
-                }
-                updateEnrollBadge(badge, spots, capacity);
-                syncLessonUI(lesson, spots);
-            })
-            .catch(() => { window.location.href = 'main.php'; });
-    });
+    const lesson = form.closest('.lesson');
+    const instanceId = form.querySelector('[name="instance_id"]').value;
+
+    fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) {
+                if (data.error === 'unauthorized') { window.location.href = 'login.php'; return; }
+                const messages = {
+                    trainer_own_class: 'You cannot enroll in a class you train.',
+                    class_full: 'This class is full.',
+                    already_enrolled: 'You are already enrolled in this class.',
+                    db_error: 'Something went wrong. Please try again.',
+                };
+                showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
+                return;
+            }
+            refreshLesson(instanceId, lesson);
+        })
+        .catch(() => showWarning('Failed to update enrollment.'));
 });
 
 // Attendee avatar menus
@@ -527,11 +526,8 @@ document.addEventListener('click', e => {
         const wrap = attendeeBtn.closest('.attendee-wrap');
         const menu = wrap?.querySelector('.attendee-menu');
         if (!menu) return;
-
         const isOpen = attendeeBtn.classList.contains('open');
-
         closeAllAttendeePanels();
-
         if (!isOpen) {
             attendeeBtn.classList.add('open');
             menu.classList.add('open');
@@ -542,11 +538,8 @@ document.addEventListener('click', e => {
     if (addBtn) {
         const panel = addBtn.closest('.add-wrap')?.querySelector('.add-enrollment-panel');
         if (!panel) return;
-
         const wasOpen = addBtn.classList.contains('open');
-
         closeAllAttendeePanels();
-
         if (!wasOpen) {
             addBtn.classList.add('open');
             panel.classList.add('open');
@@ -584,6 +577,7 @@ function openAddPanel(btn, panel) {
 
 function adminEnrollUser(addBtn, user) {
     const instanceId = addBtn.dataset.instanceId;
+    const lesson = addBtn.closest('.lesson');
     const fd = new FormData();
     fd.append('user_id', user.id);
     fd.append('instance_id', instanceId);
@@ -592,20 +586,8 @@ function adminEnrollUser(addBtn, user) {
         .then(r => r.json())
         .then(data => {
             if (!data.success) { showWarning(data.error || 'Failed to enroll user.'); return; }
-
-            const lesson = addBtn.closest('.lesson');
-            const addWrap = addBtn.closest('.add-wrap');
-
-            addWrap.closest('.attendees').insertBefore(createAttendeeWrap(user.id, user.name, instanceId), addWrap);
-
-            const users = JSON.parse(addBtn.dataset.users || '[]');
-            addBtn.dataset.users = JSON.stringify(users.filter(u => u.id !== user.id));
-
-            const spots = data.available_spots;
-            const capacity = parseInt(lesson.dataset.capacity || '0');
-            updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
-            syncLessonUI(lesson, spots);
             closeAllAttendeePanels();
+            refreshLesson(instanceId, lesson);
         })
         .catch(() => showWarning('Failed to enroll user.'));
 }
@@ -615,92 +597,17 @@ document.addEventListener('click', e => {
     if (!btn) return;
 
     const instanceId = btn.dataset.instanceId;
-    const userId = btn.dataset.userId;
+    const lesson = btn.closest('.lesson');
     const fd = new FormData();
-    fd.append('user_id', userId);
+    fd.append('user_id', btn.dataset.userId);
     fd.append('instance_id', instanceId);
 
     fetch('../actions/action_unenroll.php', { method: 'POST', body: fd })
         .then(r => r.json())
         .then(data => {
             if (!data.success) { showWarning(data.error || 'Failed to remove enrollment.'); return; }
-
-            const lesson = btn.closest('.lesson');
-            const wrap = btn.closest('.attendee-wrap');
-            const userName = wrap.querySelector('.attendee-toggle').title;
-            wrap.remove();
-
-            const addBtn = lesson.querySelector('[data-add-toggle]');
-            if (addBtn) {
-                const users = JSON.parse(addBtn.dataset.users || '[]');
-                users.push({ id: userId, name: userName });
-                addBtn.dataset.users = JSON.stringify(users);
-            }
-
-            const spots = data.available_spots;
-            const capacity = parseInt(lesson.dataset.capacity || '0');
-            updateEnrollBadge(lesson.querySelector('.badge'), spots, capacity);
-            syncLessonUI(lesson, spots);
             closeAllAttendeePanels();
+            refreshLesson(instanceId, lesson);
         })
-        .catch(err => {
-            console.error(err);
-            showWarning('Failed to remove enrollment.');
-        });
+        .catch(() => showWarning('Failed to remove enrollment.'));
 });
-
-function createAttendeeWrap(userId, userName, instanceId) {
-    const wrap = document.createElement('div');
-    wrap.className = 'attendee-wrap';
-    if (!instanceId) wrap.setAttribute('data-self', '');
-
-    const toggle = document.createElement('button');
-    toggle.className = 'attendee-toggle';
-    toggle.title = userName;
-    const img = document.createElement('img');
-    img.src = '../../database/images/users/' + userId + '.jpg';
-    img.onerror = () => { img.src = '../../database/images/default/user.jpg'; };
-    img.alt = userName;
-    toggle.appendChild(img);
-
-    const menu = document.createElement('div');
-    menu.className = 'attendee-menu';
-    menu.innerHTML = (instanceId
-        ? '<button class="item danger" data-remove-enrollment data-instance-id="' + instanceId + '" data-user-id="' + userId + '"><i class="ti ti-user-minus"></i> Remove</button>'
-        : '') +
-        '<a href="profile.php?user_id=' + encodeURIComponent(userId) + '" class="item"><i class="ti ti-user"></i> See profile</a>';
-    wrap.appendChild(toggle);
-    wrap.appendChild(menu);
-    return wrap;
-}
-
-function syncLessonUI(lesson, spots) {
-    const capacity = parseInt(lesson.dataset.capacity || '0');
-    const summary = lesson.querySelector('.attendees-details summary');
-    if (summary) summary.textContent = (capacity - spots) + ' enrolled';
-    const addBtn = lesson.querySelector('.add-enrollment-btn');
-    if (addBtn) {
-        const hasUsers = JSON.parse(addBtn.dataset.users || '[]').length > 0;
-        addBtn.hidden = spots === 0 || !hasUsers;
-    }
-    const enrollForm = lesson.querySelector('.enroll-form[data-action="enroll"]');
-    if (enrollForm) {
-        const btn = enrollForm.querySelector('button');
-        btn.disabled = spots === 0;
-        btn.textContent = spots === 0 ? 'Full' : 'Enroll';
-    }
-}
-
-function updateEnrollBadge(badge, spots, capacity) {
-    if (!badge) return;
-    if (spots === 0) {
-        badge.className = 'badge advanced';
-        badge.textContent = 'Full';
-    } else if (capacity > 0 && spots < capacity / 2) {
-        badge.className = 'badge intermediate';
-        badge.textContent = spots + ' spots';
-    } else {
-        badge.className = 'badge beginner';
-        badge.textContent = spots + ' spots';
-    }
-}

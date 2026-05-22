@@ -116,7 +116,7 @@
                 $currentUser = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
                 foreach ($class->getSchedules($db) as $schedule) {
                     foreach ($schedule->instances as $slot) {
-                        output_lesson($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer,
+                        output_slot($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer,
                             in_array($slot->id, $enrolled), $canSeeAttendees, $currentUser, $db);
                     }
                 }
@@ -125,7 +125,7 @@
     </div>
 <?php } ?>
 
-<?php function output_lesson($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
+<?php function output_slot($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
     if ($slot->spotsLeft == 0) { $badge = 'advanced'; $label = 'Full'; }
     elseif ($slot->spotsLeft < $class->capacity / 2) { $badge = 'intermediate'; $label = $slot->spotsLeft . ' spots'; }
     else { $badge = 'beginner'; $label = $slot->spotsLeft . ' spots'; }
@@ -143,7 +143,7 @@
                 <?php output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer); ?>
             </div>
         </div>
-        <?php if ($canSeeAttendees) output_lesson_attendees($slot, $class, $userId, $isAdmin, $db); ?>
+        <?php if ($canSeeAttendees) output_slot_attendees($slot, $class, $userId, $isAdmin, $db); ?>
     </section>
 <?php } ?>
 
@@ -165,7 +165,7 @@
     <?php } ?>
 <?php } ?>
 
-<?php function output_lesson_attendees($slot, $class, $userId, $isAdmin, $db) {
+<?php function output_slot_attendees($slot, $class, $userId, $isAdmin, $db) {
     $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
     $trainerId = $class->getTrainer($db)->id;
 ?>

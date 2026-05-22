@@ -5,12 +5,12 @@
     require_once('../../database/queries/trainer.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        echo json_encode(['success' => false, 'error' => 'Invalid method']);
+        echo json_encode(['success' => false, 'error' => 'invalid_method']);
         exit;
     }
 
     if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['success' => false, 'error' => 'Not logged in']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized']);
         exit;
     }
 
@@ -25,21 +25,22 @@
 
         $trainer = Trainer::getByInstanceId($db, $instanceId);
         if ($trainer && $trainer->id === $targetUserId) {
-            echo json_encode(['success' => false, 'error' => 'Trainers cannot enroll in their own classes']);
+            echo json_encode(['success' => false, 'error' => 'trainer_own_class']);
             exit;
         }
 
         $enrolled = Enrollment::enroll($db, $targetUserId, $instanceId);
 
         if (!$enrolled) {
-            echo json_encode(['success' => false, 'error' => 'Class is full or already enrolled']);
+            echo json_encode(['success' => false, 'error' => 'class_full']);
             exit;
         }
 
         $spots = ClassInstance::getSpotsLeft($db, $instanceId);
         echo json_encode(['success' => true, 'available_spots' => $spots]);
     } catch (PDOException $e) {
-        echo json_encode(['success' => false, 'error' => 'Database error']);
+        $error = str_contains($e->getMessage(), 'enrollments') ? 'already_enrolled' : 'db_error';
+        echo json_encode(['success' => false, 'error' => $error]);
     }
     exit;
 ?>

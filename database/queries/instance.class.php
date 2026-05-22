@@ -63,6 +63,17 @@ class ClassInstance {
         }
     }
 
+    static function getById(PDO $db, int $id): ?self {
+        $stmt = $db->prepare(
+            'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
+             FROM class_instances WHERE id = ?'
+        );
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        if (!$row) return null;
+        return new self((int)$row['id'], $row['instance_date'], (int)$row['available_spots'], $row['start_time'], $row['trainer_id'], (int)$row['duration']);
+    }
+
     static function getSpotsLeft(PDO $db, int $instanceId): int {
         $stmt = $db->prepare('SELECT available_spots FROM class_instances WHERE id = ?');
         $stmt->execute([$instanceId]);
