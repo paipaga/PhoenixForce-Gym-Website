@@ -1,0 +1,26 @@
+<?php
+    require_once('../../database/connection.php');
+    require_once('../../database/queries/class.class.php');
+    require_once('../template/classes.php');
+
+    if (!isset($_SESSION['user_id'])) {
+        http_response_code(401);
+        exit;
+    }
+
+    $db = getDatabaseConnection();
+
+    $classes = ClassModel::getAll($db, [
+        'category' => $_GET['category'] ?? 'all',
+        'trainer' => $_GET['trainer']  ?? 'all',
+        'day' => $_GET['day'] ?? 'all',
+        'time' => $_GET['time'] ?? 'all',
+    ]);
+
+    $isAdmin = $_SESSION['is_admin'] ?? 0;
+    $filterTrainer = $_GET['trainer']  ?? 'all';
+    $filterCategory = $_GET['category'] ?? 'all';
+
+    require_once('../utils/images.php');
+    output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory);
+?>

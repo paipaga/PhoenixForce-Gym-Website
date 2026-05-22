@@ -8,6 +8,27 @@ document.addEventListener('click', e => {
     }
 });
 
+// Classes page filters
+
+const classesFilterForm = document.getElementById('filter-body');
+if (classesFilterForm) {
+    classesFilterForm.addEventListener('change', function () {
+        const params = new URLSearchParams(new FormData(this));
+        history.replaceState(null, '', '?' + params.toString());
+
+        const grid = document.getElementById('classes-grid');
+
+        fetch('../api/classes_cards.php?' + params.toString())
+            .then(r => r.text())
+            .then(html => {
+                if (grid) {
+                    grid.outerHTML = html;
+                }
+            })
+            .catch(() => showWarning('Failed to load classes.'));
+    });
+}
+
 // Main page
 
 const zoneContainer = document.querySelector('.training-zones .card-grid');

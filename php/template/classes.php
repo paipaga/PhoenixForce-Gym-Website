@@ -20,7 +20,7 @@
         </button>
 
         <form class="body" id="filter-body" method="get" action="classes.php">
-            <select id="category" name="category" onchange="this.form.submit()">
+            <select id="category" name="category">
                 <option value="all">Any Category</option>
                 <?php foreach ($categories as $category) { ?>
                     <option value="<?= htmlspecialchars($category->name) ?>"
@@ -30,7 +30,7 @@
                 <?php } ?>
             </select>
 
-            <select id="trainer" name="trainer" onchange="this.form.submit()">
+            <select id="trainer" name="trainer">
                 <option value="all">Any Trainer</option>
                 <?php foreach ($trainers as $trainer) { ?>
                     <option value="<?= htmlspecialchars($trainer->id) ?>"
@@ -40,7 +40,7 @@
                 <?php } ?>
             </select>
 
-            <select id="day" name="day" onchange="this.form.submit()">
+            <select id="day" name="day">
                 <option value="all">Any Day</option>
                 <option value="monday" <?= ($_GET['day'] ?? 'all') === 'monday' ? 'selected' : '' ?>>Monday</option>
                 <option value="tuesday" <?= ($_GET['day'] ?? 'all') === 'tuesday' ? 'selected' : '' ?>>Tuesday</option>
@@ -51,7 +51,7 @@
                 <option value="sunday" <?= ($_GET['day'] ?? 'all') === 'sunday' ? 'selected' : '' ?>>Sunday</option>
             </select>
 
-            <select id="time" name="time" onchange="this.form.submit()">
+            <select id="time" name="time">
                 <option value="all">Any Time</option>
                 <option value="morning" <?= ($_GET['time'] ?? 'all') === 'morning' ? 'selected' : '' ?>>Morning (06:00-11:59)</option>
                 <option value="afternoon" <?= ($_GET['time'] ?? 'all') === 'afternoon' ? 'selected' : '' ?>>Afternoon (12:00-17:59)</option>
@@ -62,7 +62,7 @@
 <?php } ?>
 
 <?php function output_cards($classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
-    <section class="card-grid">
+    <section class="card-grid" id="classes-grid">
         <?php foreach ($classes as $class) {
             output_class_card($class, $db);
         } ?>
