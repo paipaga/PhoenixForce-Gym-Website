@@ -3,12 +3,16 @@ main > header {
     margin-top: 1em;
 }
 
-main>header:first-child {
+main > header:first-child {
     border-top: none;
 }
 
 .eq-view {
     display: contents;
+}
+
+.eq-qty {
+    color: var(--color-primary);
 }
 
 .eq-edit {
@@ -30,10 +34,28 @@ main>header:first-child {
     display: flex;
 }
 
-.create-thumb-label.has-preview {
+.create-thumb-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    height: 10em;
+    border-radius: 0.6em;
+    border: 2px dashed var(--color-border-input);
+    background-color: var(--color-bg-card);
+    cursor: pointer;
+    color: var(--color-text-muted);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
     background-size: cover;
     background-position: center;
 }
+
+.create-thumb-label:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-alt);
+}
+
 
 .create-thumb-label.has-preview .placeholder {
     display: none;
@@ -64,4 +86,61 @@ main>header:first-child {
 
 .class-card.editing.out-of-stock::after {
     display: none;
+}
+
+/* Add equipment card */
+
+.add-equipment-card {
+    background-color: var(--color-bg-card);
+}
+
+.add-equipment-card:hover {
+    border-color: transparent;
+}
+
+.add-equipment-card .add-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    min-height: 26em;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: var(--color-text-primary);
+}
+
+.add-equipment-card .add-placeholder:hover {
+    transform: translateY(-5px);
+}
+
+.add-equipment-card .add-placeholder:hover .circle {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.add-equipment-card .add-placeholder .circle {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1em;
+    border-radius: 50%;
+    border: 2px dashed var(--color-border-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 3rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.add-equipment-card .body {
+    display: none;
+}
+
+.add-equipment-card.editing .add-placeholder {
+    display: none;
+}
+
+.add-equipment-card.editing .body {
+    display: flex;
 }

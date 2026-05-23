@@ -10,10 +10,10 @@
                 </div>
             </div>
         </div>
+        <button type="button" class="popUp-toggle" style="display:none"></button>
         <form method="post" action="../actions/action_delete_equipment.php" id="delete-form">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="id" id="eq-delete-id" value="">
-            <button type="button" class="popUp-toggle" style="display:none"></button>
         </form>
     <?php } ?>
     <main>
@@ -32,12 +32,44 @@
                     output_equipment_card($item, $isAdmin);
                 } ?>
                 <?php if ($isAdmin) { ?>
-                    <a href="#" class="add-card">
-                        <div class="circle">
-                            <i class="ti ti-plus"></i>
+                    <article class="class-card add-equipment-card">
+                        <div class="add-placeholder">
+                            <div class="circle">
+                                <i class="ti ti-plus"></i>
+                            </div>
+                            <h2>Add Equipment</h2>
                         </div>
-                        <h2>Add Equipment</h2>
-                    </a>
+                        <div class="body">
+                            <form class="eq-edit eq-create" action="../actions/action_create_equipment.php" method="post">
+                                <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+                                <input type="hidden" name="zone_id" value="<?= $zone->id ?>">
+                                <div class="create-thumb">
+                                    <label for="equipic-new-<?= $zone->id ?>" class="create-thumb-label">
+                                        <span class="placeholder">
+                                            <i class="ti ti-photo"></i> Upload equipment image
+                                        </span>
+                                    </label>
+                                    <input type="file" id="equipic-new-<?= $zone->id ?>" name="equipic" accept="image/*" style="display:none">
+                                </div>
+                                <div class="group">
+                                    <label>Name</label>
+                                    <input type="text" name="name" placeholder="Equipment name" required>
+                                </div>
+                                <div class="group">
+                                    <label>Description</label>
+                                    <textarea name="description" placeholder="Description"></textarea>
+                                </div>
+                                <div class="group">
+                                    <label>Quantity</label>
+                                    <input type="number" name="quantity" min="0" value="1" required>
+                                </div>
+                                <footer>
+                                    <button type="button" class="btn secondary eq-cancel-btn">Cancel</button>
+                                    <button type="submit" class="btn primary">Save</button>
+                                </footer>
+                            </form>
+                        </div>
+                    </article>
                 <?php } ?>
             </div>
         <?php } ?>

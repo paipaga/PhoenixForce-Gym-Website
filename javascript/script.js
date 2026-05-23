@@ -365,7 +365,13 @@ if (popUp && popUpToggle) {
             .then(r => r.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = data.redirect;
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else {
+                        const id = document.querySelector('#eq-delete-id')?.value;
+                        if (id) document.querySelector(`.class-card[data-id="${id}"]`)?.remove();
+                        closePopUp();
+                    }
                 } else {
                     closePopUp();
                     const messages = {
@@ -407,34 +413,29 @@ if (reviewPopUp) {
 
 // Equipment page
 
-document.querySelectorAll('.eq-edit-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const card = btn.closest('.class-card');
-        const kebab = btn.closest('.kebab');
+function initEquipmentCard(card) {
+    card.querySelector('.eq-edit-btn')?.addEventListener('click', () => {
+        const kebab = card.querySelector('.kebab');
         kebab.querySelector('.toggle').classList.remove('open');
         kebab.querySelector('.menu').classList.remove('open');
         card.classList.add('editing');
     });
-});
 
-document.querySelectorAll('.eq-delete-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const card = btn.closest('.class-card');
-        const kebab = btn.closest('.kebab');
+    card.querySelector('.eq-delete-btn')?.addEventListener('click', () => {
+        const kebab = card.querySelector('.kebab');
         kebab.querySelector('.toggle').classList.remove('open');
         kebab.querySelector('.menu').classList.remove('open');
         document.querySelector('#eq-delete-id').value = card.dataset.id;
         document.querySelector('.popUp-toggle').click();
     });
-});
 
-document.querySelectorAll('.eq-cancel-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        btn.closest('.class-card').classList.remove('editing');
+    card.querySelector('.eq-cancel-btn')?.addEventListener('click', () => {
+        card.classList.remove('editing');
     });
-});
 
-document.querySelectorAll('.eq-edit').forEach(form => {
+    const form = card.querySelector('.eq-edit:not(.eq-create)');
+    if (!form) return;
+
     const fileInput = form.querySelector('[name="equipic"]');
     const thumbLabel = form.querySelector('.create-thumb-label');
     let previewDataUrl = null;
@@ -459,7 +460,6 @@ document.querySelectorAll('.eq-edit').forEach(form => {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const card = form.closest('.class-card');
                     const view = card.querySelector('.eq-view');
                     const qty = parseInt(form.querySelector('[name="quantity"]').value);
                     view.querySelector('.title').textContent = form.querySelector('[name="name"]').value;
@@ -481,7 +481,69 @@ document.querySelectorAll('.eq-edit').forEach(form => {
                 } else {
                     showWarning(data.error === 'unauthorized' ? 'You do not have permission to do this.' : 'Failed to save changes.');
                 }
-            });
+            })
+            .catch(() => showWarning('Failed to save changes.'));
+    });
+}
+
+document.querySelectorAll('.class-card:not(.add-equipment-card)').forEach(initEquipmentCard);
+
+document.querySelectorAll('.add-equipment-card').forEach(addCard => {
+    addCard.querySelector('.add-placeholder').addEventListener('click', () => {
+        addCard.classList.add('editing');
+    });
+
+    const form = addCard.querySelector('.eq-create');
+    const fileInput = form.querySelector('[name="equipic"]');
+    const thumbLabel = form.querySelector('.create-thumb-label');
+    let previewDataUrl = null;
+
+    const resetCreateForm = () => {
+        form.reset();
+        if (thumbLabel) {
+            thumbLabel.style.backgroundImage = '';
+            thumbLabel.classList.remove('has-preview');
+        }
+        previewDataUrl = null;
+    };
+
+    addCard.querySelector('.eq-cancel-btn').addEventListener('click', () => {
+        addCard.classList.remove('editing');
+        resetCreateForm();
+    });
+
+    if (fileInput && thumbLabel) {
+        fileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                previewDataUrl = e.target.result;
+                thumbLabel.style.backgroundImage = `url(${previewDataUrl})`;
+                thumbLabel.classList.add('has-preview');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        fetch(this.action, { method: 'POST', body: new FormData(this) })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = data.html.trim();
+                    const newCard = tmp.firstElementChild;
+                    addCard.parentNode.insertBefore(newCard, addCard);
+                    initEquipmentCard(newCard);
+                    resetCreateForm();
+                    addCard.classList.remove('editing');
+                } else {
+                    showWarning('Failed to create equipment.');
+                }
+            })
+            .catch(() => showWarning('Failed to create equipment.'));
     });
 });
 

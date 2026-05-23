@@ -27,13 +27,15 @@
         $db = getDatabaseConnection();
         Equipment::delete($db, $id);
 
-        $imgPath = __DIR__ . '/../../database/images/equipment/' . $id . '.jpg';
-        if (file_exists($imgPath)) unlink($imgPath);
+        foreach (['jpg', 'png', 'avif'] as $ext) {
+            $imgPath = __DIR__ . '/../../database/images/equipment/' . $id . '.' . $ext;
+            if (file_exists($imgPath)) unlink($imgPath);
+        }
     } catch (PDOException $e) {
-        header('Location: ../pages/equipment.php');
+        echo json_encode(['success' => false, 'error' => 'db_error']);
         exit;
     }
 
-    header('Location: ../pages/equipment.php');
+    echo json_encode(['success' => true]);
     exit;
 ?>
