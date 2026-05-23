@@ -519,7 +519,7 @@ document.querySelectorAll('.add-equipment-card').forEach(addCard => {
             const reader = new FileReader();
             reader.onload = e => {
                 previewDataUrl = e.target.result;
-                thumbLabel.style.backgroundImage = `url(${previewDataUrl})`;
+                thumbLabel.style.backgroundImage = 'url(${previewDataUrl})';
                 thumbLabel.classList.add('has-preview');
             };
             reader.readAsDataURL(file);
