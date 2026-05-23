@@ -27,7 +27,7 @@
 
 <?php function output_class_thumbnail($class) {
     $isEdit = $class !== null;
-    $imgPath = $isEdit ? '../database/images/classes/' . $class->id . '.jpg' : '';
+    $imgPath = $isEdit ? '../../database/images/classes/' . $class->id . '.jpg' : '';
     $hasImage = $isEdit && file_exists($imgPath);
 ?>
     <div class="thumb">

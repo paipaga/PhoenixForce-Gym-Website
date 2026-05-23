@@ -1,6 +1,6 @@
 <?php require_once('../utils/images.php'); ?>
 
-<?php function output_classes($categories, $trainers, $classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
+<?php function output_classes($categories, $trainers, $classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all', $filterDay = 'all', $filterTime = 'all') { ?>
     <main>
         <header>
             <h1>Available classes</h1>
@@ -8,7 +8,7 @@
         </header>
 
         <?php output_filters($categories, $trainers); ?>
-        <?php output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory); ?>
+        <?php output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory, $filterDay, $filterTime); ?>
     </main>
 <?php } ?>
 
@@ -61,7 +61,7 @@
     </section>
 <?php } ?>
 
-<?php function output_cards($classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all') { ?>
+<?php function output_cards($classes, $db, $isAdmin, $filterTrainer = 'all', $filterCategory = 'all', $filterDay = 'all', $filterTime = 'all') { ?>
     <section class="card-grid" id="classes-grid">
         <?php foreach ($classes as $class) {
             output_class_card($class, $db);
@@ -70,6 +70,8 @@
             $filterParams = array_filter([
                 'trainer'  => $filterTrainer  !== 'all' ? $filterTrainer  : null,
                 'category' => $filterCategory !== 'all' ? $filterCategory : null,
+                'day'      => $filterDay      !== 'all' ? $filterDay      : null,
+                'time'     => $filterTime     !== 'all' ? $filterTime     : null,
             ]);
             $createUrl = 'create_class.php' . ($filterParams ? '?' . http_build_query($filterParams) : '');
         ?>

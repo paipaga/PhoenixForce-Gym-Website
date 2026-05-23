@@ -18,9 +18,11 @@
     ]);
 
     $isAdmin = $_SESSION['is_admin'] ?? 0;
-    $filterTrainer = $_GET['trainer']  ?? 'all';
-    $filterCategory = $_GET['category'] ?? 'all';
+    $filterTrainer  = $_GET['trainer']   ?? 'all';
+    $filterCategory = $_GET['category']  ?? 'all';
+    $filterDay      = $_GET['day']       ?? 'all';
+    $filterTime     = $_GET['time']      ?? 'all';
 
     require_once('../utils/images.php');
-    output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory);
+    output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory, $filterDay, $filterTime);
 ?>

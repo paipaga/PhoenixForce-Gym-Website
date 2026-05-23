@@ -40,6 +40,11 @@
         if (isset($_GET['category']) && $_GET['category'] !== 'all') {
             $classCategories = [$_GET['category']];
         }
+
+        $defaultDay = (isset($_GET['day']) && $_GET['day'] !== 'all') ? $_GET['day'] : 'monday';
+        $timeMap = ['morning' => '06:00', 'afternoon' => '12:00', 'evening' => '18:00'];
+        $defaultTime = $timeMap[$_GET['time'] ?? ''] ?? '09:00';
+        $schedules = [['weekday' => $defaultDay, 'start_time' => $defaultTime]];
     }
 
     $title = $class ? 'Edit ' . $class->name : 'Create Class';
