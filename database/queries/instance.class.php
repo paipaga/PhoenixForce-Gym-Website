@@ -63,6 +63,32 @@ class ClassInstance {
         }
     }
 
+    static function deleteFutureByClass(PDO $db, string $classId): void {
+        $today = date('Y-m-d');
+        $now   = date('H:i');
+        $db->prepare(
+            'DELETE FROM class_instances
+             WHERE class_id = ?
+               AND (instance_date > ?
+                   OR (instance_date = ? AND start_time > ?))'
+        )->execute([$classId, $today, $today, $now]);
+    }
+
+    static function deleteFutureBySlot(PDO $db, string $classId, string $weekday, string $startTime): void {
+        $dayMap = ['sunday'=>0,'monday'=>1,'tuesday'=>2,'wednesday'=>3,'thursday'=>4,'friday'=>5,'saturday'=>6];
+        $dayNum = $dayMap[$weekday] ?? -1;
+        $today  = date('Y-m-d');
+        $now    = date('H:i');
+        $db->prepare(
+            'DELETE FROM class_instances
+             WHERE class_id = ?
+               AND start_time = ?
+               AND CAST(strftime(\'%w\', instance_date) AS INTEGER) = ?
+               AND (instance_date > ?
+                   OR (instance_date = ? AND start_time > ?))'
+        )->execute([$classId, $startTime, $dayNum, $today, $today, $now]);
+    }
+
     static function getById(PDO $db, int $id): ?self {
         $stmt = $db->prepare(
             'SELECT id, instance_date, available_spots, start_time, trainer_id, duration

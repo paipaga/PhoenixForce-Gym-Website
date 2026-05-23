@@ -28,7 +28,7 @@
         echo json_encode(['success' => false, 'error' => 'invalid_name']);
         exit;
     }
-    $name = ucwords(strtolower($name)); // Capitalize the words
+    $name = ucwords(strtolower($name));
 
     $summary = trim($_POST['summary'] ?? '');
     if ($summary === '') {
@@ -91,16 +91,38 @@
             }
         }
 
-        if ($isEdit) {
-            ClassSchedule::deleteByClass($db, $classId);
-        }
-
         $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+        $newSlots = [];
         foreach ($schedules as $slot) {
             $weekday = $slot['weekday'] ?? '';
             $startTime = $slot['start_time'] ?? '';
             if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
-            ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
+            $newSlots[] = $weekday . '|' . $startTime;
+        }
+        $newSlots = array_values(array_unique($newSlots));
+
+        if ($isEdit) {
+            $oldRaw   = ClassSchedule::getRawByClass($db, $classId);
+            $oldSlots = array_values(array_unique(array_map(fn($r) => $r['weekday'] . '|' . $r['start_time'], $oldRaw)));
+
+            $toRemove = array_diff($oldSlots, $newSlots);
+            $toAdd    = array_diff($newSlots, $oldSlots);
+
+            foreach ($toRemove as $slot) {
+                [$weekday, $startTime] = explode('|', $slot);
+                ClassInstance::deleteFutureBySlot($db, $classId, $weekday, $startTime);
+                ClassSchedule::deleteSlot($db, $classId, $weekday, $startTime);
+            }
+
+            foreach ($toAdd as $slot) {
+                [$weekday, $startTime] = explode('|', $slot);
+                ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
+            }
+        } else {
+            foreach ($newSlots as $slot) {
+                [$weekday, $startTime] = explode('|', $slot);
+                ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
+            }
         }
 
         $validCategoryNames = array_map(fn($c) => $c->name, Category::getAll($db));
