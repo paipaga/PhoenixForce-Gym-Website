@@ -34,6 +34,16 @@
                     </div>
                 </div>
             </div>
+            <div class="delete-review popUp">
+                <div class="body">
+                    <h2>Delete Review</h2>
+                    <p>Are you sure you want to permanently delete this review? This cannot be undone.</p>
+                    <div class="actions">
+                        <button type="button" class="btn secondary" id="review-cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="review-confirm">Delete</button>
+                    </div>
+                </div>
+            </div>
         <?php } ?>
     </main>
 <?php } ?>
@@ -235,7 +245,10 @@
         ?>
             <div class="reviews-summary">
                 <span class="avg-rating"><?= $avg ?></span>
-                <span class="stars-display"><?= str_repeat('★', (int) round($avg)) . str_repeat('☆', 5 - (int) round($avg)) ?></span>
+                <span class="stars-frac">
+                    <span class="stars-frac-bg">☆☆☆☆☆</span>
+                    <span class="stars-frac-fg" style="width:<?= round($avg / 5 * 100, 2) ?>%">★★★★★</span>
+                </span>
                 <span class="reviews-count"><?= count($reviews) ?> review<?= count($reviews) !== 1 ? 's' : '' ?></span>
             </div>
         <?php } ?>
@@ -244,17 +257,15 @@
             <form class="review-form" method="post" action="../actions/action_add_review.php">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
-                <div class="star-input">
-                    <input type="radio" id="star5" name="rating" value="5" required>
-                    <label for="star5" title="5 stars">★</label>
-                    <input type="radio" id="star4" name="rating" value="4">
-                    <label for="star4" title="4 stars">★</label>
-                    <input type="radio" id="star3" name="rating" value="3">
-                    <label for="star3" title="3 stars">★</label>
-                    <input type="radio" id="star2" name="rating" value="2">
-                    <label for="star2" title="2 stars">★</label>
-                    <input type="radio" id="star1" name="rating" value="1">
-                    <label for="star1" title="1 star">★</label>
+                <div class="review-form-header">
+                    <span class="review-form-label">Your rating</span>
+                    <div class="star-input">
+                        <label><input type="radio" name="rating" value="5">★</label>
+                        <label><input type="radio" name="rating" value="4">★</label>
+                        <label><input type="radio" name="rating" value="3">★</label>
+                        <label><input type="radio" name="rating" value="2">★</label>
+                        <label><input type="radio" name="rating" value="1">★</label>
+                    </div>
                 </div>
                 <textarea name="comment" placeholder="Share your experience…" required maxlength="500"></textarea>
                 <button type="submit" class="btn secondary">Post Review</button>
@@ -267,24 +278,27 @@
         <?php } ?>
 
         <?php if (empty($reviews)) { ?>
-            <p class="no-reviews">No reviews yet<?= $canReview ? ' — be the first!' : '.' ?></p>
+            <p class="no-reviews">No reviews yet<?= $canReview ? ' - be the first!' : '.' ?></p>
         <?php } else { ?>
             <div class="review-list">
                 <?php foreach ($reviews as $review) { ?>
                     <div class="review-card">
                         <div class="review-header">
                             <div class="review-author">
+                                <a href="profile.php?user_id=<?= urlencode($review->userId) ?>" class="review-avatar">
+                                    <img src="<?= getAvatar($review->userId) ?>" alt="<?= htmlspecialchars($review->userName) ?>">
+                                </a>
                                 <span class="author-name"><?= htmlspecialchars($review->userName) ?></span>
                                 <span class="stars-display"><?= str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) ?></span>
                             </div>
                             <div class="review-meta">
-                                <span class="review-date"><?= date('d M Y', strtotime($review->createdAt)) ?></span>
+                                <span class="review-date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
                                     <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
                                         <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
-                                        <button type="submit" class="btn danger delete-review-btn" title="Delete review">
+                                        <button type="button" class="btn danger delete-review-btn" title="Delete review">
                                             <i class="ti ti-trash"></i>
                                         </button>
                                     </form>
