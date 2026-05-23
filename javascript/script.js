@@ -380,6 +380,31 @@ if (popUp && popUpToggle) {
     });
 }
 
+// Review delete popup
+
+const reviewPopUp = document.querySelector('.delete-review.popUp');
+if (reviewPopUp) {
+    let pendingReviewForm = null;
+
+    const openReviewPopUp = () => reviewPopUp.classList.add('open');
+    const closeReviewPopUp = () => { reviewPopUp.classList.remove('open'); pendingReviewForm = null; };
+
+    document.querySelectorAll('.delete-review-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            pendingReviewForm = btn.closest('.delete-review-form');
+            openReviewPopUp();
+        });
+    });
+
+    reviewPopUp.querySelector('#review-cancel').addEventListener('click', closeReviewPopUp);
+    reviewPopUp.addEventListener('click', e => { if (e.target === reviewPopUp) closeReviewPopUp(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReviewPopUp(); });
+
+    reviewPopUp.querySelector('#review-confirm').addEventListener('click', () => {
+        if (pendingReviewForm) pendingReviewForm.submit();
+    });
+}
+
 // Equipment page
 
 document.querySelectorAll('.eq-edit-btn').forEach(btn => {
