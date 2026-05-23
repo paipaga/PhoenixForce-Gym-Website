@@ -102,11 +102,11 @@
         $newSlots = array_values(array_unique($newSlots));
 
         if ($isEdit) {
-            $oldRaw   = ClassSchedule::getRawByClass($db, $classId);
+            $oldRaw = ClassSchedule::getRawByClass($db, $classId);
             $oldSlots = array_values(array_unique(array_map(fn($r) => $r['weekday'] . '|' . $r['start_time'], $oldRaw)));
 
             $toRemove = array_diff($oldSlots, $newSlots);
-            $toAdd    = array_diff($newSlots, $oldSlots);
+            $toAdd = array_diff($newSlots, $oldSlots);
 
             foreach ($toRemove as $slot) {
                 [$weekday, $startTime] = explode('|', $slot);

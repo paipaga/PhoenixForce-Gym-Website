@@ -23,17 +23,6 @@ class ClassSchedule {
            ->execute([$classId, $weekday, $startTime]);
     }
 
-    static function deduplicateSlot(PDO $db, string $classId, string $weekday, string $startTime): void {
-        $db->prepare(
-            'DELETE FROM class_schedule
-             WHERE class_id = ? AND weekday = ? AND start_time = ?
-               AND id NOT IN (
-                   SELECT MIN(id) FROM class_schedule
-                   WHERE class_id = ? AND weekday = ? AND start_time = ?
-               )'
-        )->execute([$classId, $weekday, $startTime, $classId, $weekday, $startTime]);
-    }
-
     static function addSlot(PDO $db, string $classId, string $weekday, string $startTime): void {
         $db->prepare('INSERT INTO class_schedule (class_id, weekday, start_time) VALUES (?, ?, ?)')->execute([$classId, $weekday, $startTime]);
     }
