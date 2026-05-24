@@ -519,7 +519,7 @@ document.querySelectorAll('.add-equipment-card').forEach(addCard => {
             const reader = new FileReader();
             reader.onload = e => {
                 previewDataUrl = e.target.result;
-                thumbLabel.style.backgroundImage = 'url(${previewDataUrl})';
+                thumbLabel.style.backgroundImage = `url(${previewDataUrl})`;
                 thumbLabel.classList.add('has-preview');
             };
             reader.readAsDataURL(file);
@@ -599,9 +599,9 @@ document.addEventListener('submit', e => {
 // Attendee avatar menus
 
 function closeAllAttendeePanels() {
-    document.querySelectorAll('.attendees .wrap .toggle.open').forEach(t => {
+    document.querySelectorAll('.attendees .attendee-card .toggle.open').forEach(t => {
         t.classList.remove('open');
-        t.closest('.wrap')?.querySelector('.menu')?.classList.remove('open');
+        t.closest('.attendee-card')?.querySelector('.menu')?.classList.remove('open');
     });
     document.querySelectorAll('.attendees .add [data-add-toggle].open').forEach(b => {
         b.classList.remove('open');
@@ -610,14 +610,14 @@ function closeAllAttendeePanels() {
 }
 
 document.addEventListener('click', e => {
-    const attendeeBtn = e.target.closest('.attendees .wrap .toggle');
+    const attendeeBtn = e.target.closest('.attendees .attendee-card .toggle');
     const addBtn = e.target.closest('[data-add-toggle]');
-    const insideMenu = e.target.closest('.attendees .wrap .menu') || e.target.closest('.panel');
+    const insideMenu = e.target.closest('.attendees .attendee-card .menu');
 
     if (insideMenu) return;
 
     if (attendeeBtn) {
-        const wrap = attendeeBtn.closest('.wrap');
+        const wrap = attendeeBtn.closest('.attendee-card');
         const menu = wrap?.querySelector('.menu');
         if (!menu) return;
         const isOpen = attendeeBtn.classList.contains('open');
@@ -630,7 +630,7 @@ document.addEventListener('click', e => {
     }
 
     if (addBtn) {
-        const panel = addBtn.closest('.add')?.querySelector('.panel');
+        const panel = addBtn.closest('.add')?.querySelector('.menu');
         if (!panel) return;
         const wasOpen = addBtn.classList.contains('open');
         closeAllAttendeePanels();
@@ -670,15 +670,19 @@ function openAddPanel(btn, panel) {
 }
 
 function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
+    const messages = {
+        invalid_csrf: 'Session expired. Please refresh the page and try again.',
+        unauthorized: 'You do not have permission to do this.',
+        trainer_own_class: 'This user is the trainer for this class.',
+        class_full: 'This slot is full — no spots remaining.',
+        already_enrolled: 'This user is already enrolled in this slot.',
+        db_error: 'A database error occurred. Please try again.',
+    };
     fetch(url, { method: 'POST', body: fd })
         .then(r => r.json())
         .then(data => {
             if (!data.success) {
-                if (data.error === 'invalid_csrf') {
-                    showWarning('Session expired. Please refresh the page and try again.');
-                } else {
-                    showWarning(data.error || errorMsg);
-                }
+                showWarning(messages[data.error] ?? errorMsg);
                 return;
             }
             closeAllAttendeePanels();

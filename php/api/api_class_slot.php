@@ -38,5 +38,5 @@
     $canSeeAttendees = $isAdmin || $isOwnTrainer;
     $currentUser     = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
 
-    output_slot($slot, null, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db);
+    output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db);
 ?>

@@ -127,7 +127,7 @@
                 $currentUser = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
                 foreach ($class->getSchedules($db) as $schedule) {
                     foreach ($schedule->instances as $slot) {
-                        output_slot($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer,
+                        output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer,
                             in_array($slot->id, $enrolled), $canSeeAttendees, $currentUser, $db);
                     }
                 }
@@ -136,7 +136,7 @@
     </div>
 <?php } ?>
 
-<?php function output_slot($slot, $schedule, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
+<?php function output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
     if ($slot->spotsLeft == 0) { $badge = 'advanced'; $label = 'Full'; }
     elseif ($slot->spotsLeft < $class->capacity / 2) { $badge = 'intermediate'; $label = $slot->spotsLeft . ' spots'; }
     else { $badge = 'beginner'; $label = $slot->spotsLeft . ' spots'; }
@@ -185,20 +185,20 @@
     <details>
         <summary><?= count($attendees) ?> enrolled</summary>
         <div class="attendees">
-            <?php foreach ($attendees as $a) { ?>
-                <div class="wrap"<?php if ($isAdmin && $a['id'] === $userId) echo ' data-self'; ?>>
-                    <button class="toggle" title="<?= htmlspecialchars($a['name']) ?>">
-                        <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
+            <?php foreach ($attendees as $attendee) { ?>
+                <div class="attendee-card"<?php if ($isAdmin && $a['id'] === $userId) echo ' data-self'; ?>>
+                    <button class="toggle" title="<?= htmlspecialchars($attendee['name']) ?>">
+                        <img src="<?= getAvatar($attendee['id']) ?>" alt="<?= htmlspecialchars($attendee['name']) ?>">
                     </button>
                     <div class="menu">
-                        <?php if ($isAdmin && $a['id'] !== $userId) { ?>
+                        <?php if ($isAdmin && $attendee['id'] !== $userId) { ?>
                             <button class="item danger" data-remove-enrollment
                                 data-instance-id="<?= $slot->id ?>"
-                                data-user-id="<?= htmlspecialchars($a['id']) ?>">
+                                data-user-id="<?= htmlspecialchars($attendee['id']) ?>">
                                 <i class="ti ti-user-minus"></i> Remove
                             </button>
                         <?php } ?>
-                        <a href="profile.php?user_id=<?= urlencode($a['id']) ?>" class="item">
+                        <a href="profile.php?user_id=<?= urlencode($attendee['id']) ?>" class="item">
                             <i class="ti ti-user"></i> See profile
                         </a>
                     </div>
@@ -214,13 +214,13 @@
                     $enrollable[] = ['id' => $u->id, 'name' => $u->name];
                 }
             ?>
-                <div class="wrap add">
+                <div class="attendee-card add">
                     <button <?php if ($slot->spotsLeft == 0 || count($enrollable) == 0) echo 'hidden '; ?>data-add-toggle
                         data-instance-id="<?= $slot->id ?>"
                         data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
                         <i class="ti ti-plus"></i>
                     </button>
-                    <div class="panel">
+                    <div class="menu">
                         <select class="select">
                             <option value="" disabled selected>Select user...</option>
                         </select>
@@ -245,9 +245,9 @@
         ?>
             <header>
                 <span class="avg-rating"><?= $avg ?></span>
-                <span class="stars-frac">
-                    <span class="stars-frac-bg">☆☆☆☆☆</span>
-                    <span class="stars-frac-fg" style="width:<?= round($avg / 5 * 100, 2) ?>%">★★★★★</span>
+                <span class="stars-display fraction">
+                    <span class="back">☆☆☆☆☆</span>
+                    <span class="front" style="width:<?= round($avg / 5 * 100, 2) ?>%">★★★★★</span>
                 </span>
                 <span class="count"><?= count($reviews) ?> review<?= count($reviews) !== 1 ? 's' : '' ?></span>
             </header>

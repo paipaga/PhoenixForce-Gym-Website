@@ -288,11 +288,50 @@
     font-size: 0.9rem;
 }
 
-
-
 .schedule .lesson .badge.beg::after,
 .schedule .lesson .badge.int::after {
     content: " spots";
+}
+
+.schedule .lesson .body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.2em;
+}
+
+.schedule .lesson .body div:last-child {
+    align-self: center;
+    display: flex;
+    gap: 0.3em;
+}
+
+.schedule .lesson .time {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.schedule .lesson details {
+    font-size: 0.9rem;
+}
+
+.schedule .lesson details summary {
+    cursor: pointer;
+    color: var(--color-primary);
+    user-select: none;
+}
+
+.schedule .lesson details summary:hover {
+    color: var(--color-text-primary);
+}
+
+.schedule .lesson .attendees {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
 }
 
 /*Information Box*/
@@ -523,7 +562,166 @@
     left: 0.7rem;
 }
 
-/* PopUp Component */
+/*Review Card*/
+
+.review-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.review-card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-card .author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.review-card .author .avatar {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+}
+
+.review-card .author .avatar:hover {
+    opacity: 0.8;
+}
+
+.review-card .author .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.review-card .author .name {
+    font-weight: bold;
+    color: var(--color-text-primary);
+}
+
+.review-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.review-card .date {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.review-card .delete-btn {
+    padding: 0.25em 0.5em;
+    font-size: 0.85rem;
+}
+
+.review-card .comment {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+/*Attendee Card*/
+
+.attendee-card .menu {
+    display: none;
+}
+
+.attendee-card .menu.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.attendee-card.add .menu.open {
+    gap: 0.4rem;
+    padding: 0.5rem;
+}
+
+.attendee-card {
+    position: relative;
+}
+
+.attendee-card .toggle {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+    display: block;
+    transition: border-color 0.15s;
+}
+
+.attendee-card .toggle:hover,
+.attendee-card .toggle.open {
+    border-color: var(--color-primary);
+}
+
+.attendee-card .toggle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.attendee-card .menu {
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 10rem;
+
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 0.5rem;
+
+    overflow: hidden;
+    z-index: 20;
+}
+
+.attendee-card .menu .item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    width: 100%;
+    padding: 0.65rem 1rem;
+
+    background: none;
+    border: none;
+
+    color: var(--color-text-primary);
+    font-size: 0.9em;
+    text-decoration: none;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.attendee-card .menu .item:hover {
+    background: var(--color-border);
+}
+
+.attendee-card .menu .item.danger {
+    color: var(--color-danger);
+}
+
+/*PopUp Component*/
 
 .popUp {
     display: none;
@@ -634,3 +832,60 @@
 .kebab .item.danger {
     color: var(--color-danger);
 }
+
+/*Star Display*/
+
+.stars-display {
+    color: var(--color-primary);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.stars-display.fraction {
+    position: relative;
+    display: inline-block;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.stars-display.fraction .front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+/*Star Input*/
+
+.star-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.1em;
+}
+
+.star-input input {
+    display: none;
+}
+
+.star-input label {
+    font-size: 1.8rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color 0.1s ease;
+}
+
+.star-input:not(:hover) label:has(input:checked),
+.star-input:not(:hover) label:has(input:checked) ~ label {
+    color: var(--color-primary);
+}
+
+.star-input:hover label {
+    color: var(--color-text-muted);
+}
+
+.star-input label:hover,
+.star-input label:hover ~ label {
+    color: var(--color-primary);
+}
+
