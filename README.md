@@ -11,7 +11,7 @@
 - [X] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
 - [X] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
 - [X] View trainer profiles, including their specializations and the classes they teach.
-- [ ] Check the current availability of equipment in the main training area.
+- [X] Check the current availability of equipment in the main training area.
 - [X] Leave ratings and reviews for classes they have attended.
 
 **Trainers:**
@@ -22,7 +22,7 @@
 **Admins:**
 - [X] Manage members and trainers (create, update, and deactivate accounts).
 - [X] Manage the class catalog (create, edit, and remove classes) and assign trainers to them.
-- [ ] Manage equipment in the main training area (add, update availability status, and remove items).
+- [X] Manage equipment in the main training area (add, update availability status, and remove items).
 - [X] Elevate a user to admin status.
 - [ ] Oversee and ensure the smooth operation of the entire system.
 

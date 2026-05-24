@@ -271,13 +271,11 @@
 
 .schedule .lesson {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
+    flex-direction: column;
     position: relative;
     margin: 0 1rem;
     padding: 1.5rem 0;
-    gap: 0.2em;
+    gap: 0.5rem;
     border-bottom: 2px solid var(--color-primary);
 }
 

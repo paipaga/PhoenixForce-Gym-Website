@@ -395,7 +395,7 @@ if (reviewPopUp) {
     const openReviewPopUp = () => reviewPopUp.classList.add('open');
     const closeReviewPopUp = () => { reviewPopUp.classList.remove('open'); pendingReviewForm = null; };
 
-    document.querySelectorAll('.delete-review-btn').forEach(btn => {
+    document.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             pendingReviewForm = btn.closest('.delete-review-form');
             openReviewPopUp();
@@ -550,7 +550,7 @@ document.querySelectorAll('.add-equipment-card').forEach(addCard => {
 // Class page
 
 function refreshSlot(instanceId, lesson) {
-    const detailsOpen = lesson.querySelector('.attendees-details')?.open ?? false;
+    const detailsOpen = lesson.querySelector('details')?.open ?? false;
 
     fetch('../api/api_class_slot.php?instance_id=' + encodeURIComponent(instanceId))
         .then(r => {
@@ -564,7 +564,7 @@ function refreshSlot(instanceId, lesson) {
             tmp.innerHTML = html;
             const newLesson = tmp.firstElementChild;
             lesson.replaceWith(newLesson);
-            if (detailsOpen) newLesson.querySelector('.attendees-details')?.setAttribute('open', '');
+            if (detailsOpen) newLesson.querySelector('details')?.setAttribute('open', '');
         })
         .catch(() => showWarning('Failed to refresh lesson.'));
 }
@@ -599,26 +599,26 @@ document.addEventListener('submit', e => {
 // Attendee avatar menus
 
 function closeAllAttendeePanels() {
-    document.querySelectorAll('.attendee-toggle.open').forEach(t => {
+    document.querySelectorAll('.attendees .wrap .toggle.open').forEach(t => {
         t.classList.remove('open');
-        t.closest('.attendee-wrap')?.querySelector('.attendee-menu')?.classList.remove('open');
+        t.closest('.wrap')?.querySelector('.menu')?.classList.remove('open');
     });
-    document.querySelectorAll('.add-enrollment-btn.open').forEach(b => {
+    document.querySelectorAll('.attendees .add [data-add-toggle].open').forEach(b => {
         b.classList.remove('open');
         b.nextElementSibling?.classList.remove('open');
     });
 }
 
 document.addEventListener('click', e => {
-    const attendeeBtn = e.target.closest('.attendee-toggle');
-    const addBtn = e.target.closest('.add-enrollment-btn');
-    const insideMenu = e.target.closest('.attendee-menu') || e.target.closest('.add-enrollment-panel');
+    const attendeeBtn = e.target.closest('.attendees .wrap .toggle');
+    const addBtn = e.target.closest('[data-add-toggle]');
+    const insideMenu = e.target.closest('.attendees .wrap .menu') || e.target.closest('.panel');
 
     if (insideMenu) return;
 
     if (attendeeBtn) {
-        const wrap = attendeeBtn.closest('.attendee-wrap');
-        const menu = wrap?.querySelector('.attendee-menu');
+        const wrap = attendeeBtn.closest('.wrap');
+        const menu = wrap?.querySelector('.menu');
         if (!menu) return;
         const isOpen = attendeeBtn.classList.contains('open');
         closeAllAttendeePanels();
@@ -630,7 +630,7 @@ document.addEventListener('click', e => {
     }
 
     if (addBtn) {
-        const panel = addBtn.closest('.add-wrap')?.querySelector('.add-enrollment-panel');
+        const panel = addBtn.closest('.add')?.querySelector('.panel');
         if (!panel) return;
         const wasOpen = addBtn.classList.contains('open');
         closeAllAttendeePanels();
@@ -647,8 +647,8 @@ document.addEventListener('click', e => {
 
 function openAddPanel(btn, panel) {
     const allUsers = JSON.parse(btn.dataset.users || '[]');
-    const select = panel.querySelector('.add-user-select');
-    const confirmBtn = panel.querySelector('.add-user-btn');
+    const select = panel.querySelector('.select');
+    const confirmBtn = panel.querySelector('.confirm');
 
     select.innerHTML = '<option value="" disabled selected>Select user...</option>';
     allUsers.forEach(u => {
