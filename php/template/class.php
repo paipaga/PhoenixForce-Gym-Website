@@ -144,7 +144,7 @@
     <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>" data-capacity="<?= $class->capacity ?>"
       <?php if ($currentUser) { ?> data-user-id="<?= htmlspecialchars($currentUser->id) ?>" 
       data-user-name="<?= htmlspecialchars($currentUser->name) ?>"<?php } ?>>
-        <div class="lesson-main">
+        <div class="body">
             <div>
                 <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
                 <span class="time"><?= htmlspecialchars($slot->startTime) ?></span>
@@ -182,15 +182,15 @@
     $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
     $trainerId = $class->getTrainer($db)->id;
 ?>
-    <details class="attendees-details">
+    <details>
         <summary><?= count($attendees) ?> enrolled</summary>
         <div class="attendees">
             <?php foreach ($attendees as $a) { ?>
-                <div class="attendee-wrap"<?php if ($isAdmin && $a['id'] === $userId) echo ' data-self'; ?>>
-                    <button class="attendee-toggle" title="<?= htmlspecialchars($a['name']) ?>">
+                <div class="wrap"<?php if ($isAdmin && $a['id'] === $userId) echo ' data-self'; ?>>
+                    <button class="toggle" title="<?= htmlspecialchars($a['name']) ?>">
                         <img src="<?= getAvatar($a['id']) ?>" alt="<?= htmlspecialchars($a['name']) ?>">
                     </button>
-                    <div class="attendee-menu">
+                    <div class="menu">
                         <?php if ($isAdmin && $a['id'] !== $userId) { ?>
                             <button class="item danger" data-remove-enrollment
                                 data-instance-id="<?= $slot->id ?>"
@@ -214,17 +214,17 @@
                     $enrollable[] = ['id' => $u->id, 'name' => $u->name];
                 }
             ?>
-                <div class="attendee-wrap add-wrap">
-                    <button class="add-enrollment-btn" <?php if ($slot->spotsLeft == 0 || count($enrollable) == 0) echo 'hidden '; ?>data-add-toggle
+                <div class="wrap add">
+                    <button <?php if ($slot->spotsLeft == 0 || count($enrollable) == 0) echo 'hidden '; ?>data-add-toggle
                         data-instance-id="<?= $slot->id ?>"
                         data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
                         <i class="ti ti-plus"></i>
                     </button>
-                    <div class="add-enrollment-panel">
-                        <select class="add-user-select">
+                    <div class="panel">
+                        <select class="select">
                             <option value="" disabled selected>Select user...</option>
                         </select>
-                        <button class="btn secondary add-user-btn" type="button">Add</button>
+                        <button class="btn secondary confirm" type="button">Add</button>
                     </div>
                 </div>
             <?php } ?>
@@ -243,22 +243,22 @@
         <?php if (!empty($reviews)) {
             $avg = round(array_sum(array_map(fn($review) => $review->rating, $reviews)) / count($reviews), 1);
         ?>
-            <div class="reviews-summary">
+            <header>
                 <span class="avg-rating"><?= $avg ?></span>
                 <span class="stars-frac">
                     <span class="stars-frac-bg">☆☆☆☆☆</span>
                     <span class="stars-frac-fg" style="width:<?= round($avg / 5 * 100, 2) ?>%">★★★★★</span>
                 </span>
-                <span class="reviews-count"><?= count($reviews) ?> review<?= count($reviews) !== 1 ? 's' : '' ?></span>
-            </div>
+                <span class="count"><?= count($reviews) ?> review<?= count($reviews) !== 1 ? 's' : '' ?></span>
+            </header>
         <?php } ?>
 
         <?php if ($canReview) { ?>
-            <form class="review-form" method="post" action="../actions/action_add_review.php">
+            <form method="post" action="../actions/action_add_review.php">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
-                <div class="review-form-header">
-                    <span class="review-form-label">Your rating</span>
+                <header>
+                    <h2>Your rating</h2>
                     <div class="star-input">
                         <label><input type="radio" name="rating" value="5">★</label>
                         <label><input type="radio" name="rating" value="4">★</label>
@@ -266,46 +266,46 @@
                         <label><input type="radio" name="rating" value="2">★</label>
                         <label><input type="radio" name="rating" value="1">★</label>
                     </div>
-                </div>
+                </header>
                 <textarea name="comment" placeholder="Share your experience…" required maxlength="500"></textarea>
                 <button type="submit" class="btn secondary">Post Review</button>
             </form>
         <?php } elseif ($userReview) { ?>
-            <div class="user-review-notice">
+            <div class="notice">
                 <span>Your review</span>
                 <span class="stars-display"><?= str_repeat('★', $userReview->rating) . str_repeat('☆', 5 - $userReview->rating) ?></span>
             </div>
         <?php } ?>
 
         <?php if (empty($reviews)) { ?>
-            <p class="no-reviews">No reviews yet<?= $canReview ? ' - be the first!' : '.' ?></p>
+            <p class="empty">No reviews yet<?= $canReview ? ' - be the first!' : '.' ?></p>
         <?php } else { ?>
-            <div class="review-list">
+            <div class="list">
                 <?php foreach ($reviews as $review) { ?>
                     <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-author">
-                                <a href="profile.php?user_id=<?= urlencode($review->userId) ?>" class="review-avatar">
+                        <header>
+                            <div class="author">
+                                <a href="profile.php?user_id=<?= urlencode($review->userId) ?>" class="avatar">
                                     <img src="<?= getAvatar($review->userId) ?>" alt="<?= htmlspecialchars($review->userName) ?>">
                                 </a>
-                                <span class="author-name"><?= htmlspecialchars($review->userName) ?></span>
+                                <span class="name"><?= htmlspecialchars($review->userName) ?></span>
                                 <span class="stars-display"><?= str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) ?></span>
                             </div>
-                            <div class="review-meta">
-                                <span class="review-date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
+                            <div class="meta">
+                                <span class="date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
                                     <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
                                         <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
-                                        <button type="button" class="btn danger delete-review-btn" title="Delete review">
+                                        <button type="button" class="btn danger delete-btn" title="Delete review">
                                             <i class="ti ti-trash"></i>
                                         </button>
                                     </form>
                                 <?php } ?>
                             </div>
-                        </div>
-                        <p class="review-comment"><?= htmlspecialchars($review->comment) ?></p>
+                        </header>
+                        <p class="comment"><?= htmlspecialchars($review->comment) ?></p>
                     </div>
                 <?php } ?>
             </div>

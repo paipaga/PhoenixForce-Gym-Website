@@ -6,12 +6,12 @@
 
 /*Thumbnail*/
 
-.class-description header {
+.class-description > header {
     background-color: var(--color-bg-card);
     border-radius: 1rem;
 }
 
-.class-description header .title {
+.class-description > header .title {
     font-size: 4em;
 }
 
@@ -23,7 +23,7 @@
     font-size: 1.3em;
 }
 
-/*Reviews — full-width below the grid*/
+/*Reviews*/
 
 .class-description .reviews-h1 {
     grid-column: 1 / -1;
@@ -33,20 +33,20 @@
     grid-column: 1 / -1;
 }
 
-.reviews-summary {
+.reviews header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1.2rem;
 }
 
-.reviews-summary .avg-rating {
+.reviews header .avg-rating {
     font-size: 1.8rem;
     font-family: var(--font-heading);
     color: var(--color-text-primary);
 }
 
-.reviews-summary .reviews-count {
+.reviews header .count {
     color: var(--color-text-muted);
     font-size: 0.9rem;
 }
@@ -80,7 +80,7 @@
 
 /* Star rating input */
 
-.review-form-header {
+.reviews > form header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -89,8 +89,8 @@
     margin-bottom: 0.4rem;
 }
 
-.review-form-label {
-    font-size: 0.9rem;
+.reviews > form header h2 {
+    font-size: 1.5rem;
     color: var(--color-text-muted);
     white-space: nowrap;
 }
@@ -130,7 +130,7 @@
 
 /* Review form */
 
-.review-form {
+.reviews > form {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -141,7 +141,7 @@
     margin-bottom: 1.5rem;
 }
 
-.review-form textarea {
+.reviews > form textarea {
     background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border-input);
     border-radius: 0.5rem;
@@ -153,18 +153,18 @@
     min-height: 5rem;
 }
 
-.review-form textarea:focus {
+.reviews > form textarea:focus {
     outline: none;
     border-color: var(--color-primary);
 }
 
-.review-form .btn {
+.reviews > form .btn {
     align-self: flex-end;
 }
 
 /* User review notice */
 
-.user-review-notice {
+.reviews .notice {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -175,14 +175,14 @@
 
 /* No reviews placeholder */
 
-.no-reviews {
+.reviews .empty {
     color: var(--color-text-muted);
     font-size: 0.95rem;
 }
 
 /* Review list */
 
-.review-list {
+.reviews .list {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -198,19 +198,19 @@
     gap: 0.5rem;
 }
 
-.review-header {
+.review-card header {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.review-author {
+.review-card .author {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.review-avatar {
+.review-card .author .avatar {
     display: block;
     width: 28px;
     height: 28px;
@@ -220,60 +220,46 @@
     transition: opacity 0.15s;
 }
 
-.review-avatar:hover {
+.review-card .author .avatar:hover {
     opacity: 0.8;
 }
 
-.review-avatar img {
+.review-card .author .avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.author-name {
+.review-card .author .name {
     font-weight: bold;
     color: var(--color-text-primary);
 }
 
-.review-meta {
+.review-card .meta {
     display: flex;
     align-items: center;
     gap: 0.6rem;
 }
 
-.review-date {
+.review-card .meta .date {
     color: var(--color-text-muted);
     font-size: 0.85rem;
 }
 
-.delete-review-btn {
+.review-card .meta .delete-btn {
     padding: 0.25em 0.5em;
     font-size: 0.85rem;
 }
 
-.review-comment {
+.review-card .comment {
     color: var(--color-text-secondary);
     font-size: 0.95rem;
 }
 
-/*Schedule lesson — updated for attendees*/
+/*Schedule lesson*/
 
-.schedule .lesson {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    margin: 0 1rem;
-    padding: 1.5rem 0;
-    gap: 0.5rem;
-    border-bottom: 2px solid var(--color-primary);
-}
-
-.schedule .lesson:last-child {
-    border-bottom: none;
-}
-
-.schedule .lesson-main {
+.lesson .body {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -286,7 +272,7 @@
     font-size: 0.9rem;
 }
 
-.schedule .lesson-main div:last-child {
+.lesson .body div:last-child {
     align-self: center;
     display: flex;
     gap: 0.3em;
@@ -294,34 +280,34 @@
 
 /* Attendees */
 
-.attendee-menu,
-.add-enrollment-panel {
+.attendees .wrap .menu,
+.attendees .add .panel {
     display: none;
 }
 
-.attendee-menu.open {
+.attendees .wrap .menu.open {
     display: flex;
     flex-direction: column;
 }
 
-.add-enrollment-panel.open {
+.attendees .add .panel.open {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
     padding: 0.5rem;
 }
 
-.schedule .lesson .attendees-details {
+.schedule .lesson details {
     font-size: 0.9rem;
 }
 
-.schedule .lesson .attendees-details summary {
+.schedule .lesson details summary {
     cursor: pointer;
     color: var(--color-primary);
     user-select: none;
 }
 
-.schedule .lesson .attendees-details summary:hover {
+.schedule .lesson details summary:hover {
     color: var(--color-text-primary);
 }
 
@@ -333,11 +319,11 @@
     margin-top: 0.5rem;
 }
 
-.attendee-wrap {
+.attendees .wrap {
     position: relative;
 }
 
-.attendee-toggle {
+.attendees .wrap .toggle {
     width: 32px;
     height: 32px;
     padding: 0;
@@ -350,12 +336,12 @@
     transition: border-color 0.15s;
 }
 
-.attendee-toggle:hover,
-.attendee-toggle.open {
+.attendees .wrap .toggle:hover,
+.attendees .wrap .toggle.open {
     border-color: var(--color-primary);
 }
 
-.attendee-toggle img {
+.attendees .wrap .toggle img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -363,7 +349,7 @@
     display: block;
 }
 
-.attendee-menu {
+.attendees .wrap .menu {
     position: absolute;
     bottom: calc(100% + 0.4rem);
     left: 50%;
@@ -378,11 +364,11 @@
     z-index: 20;
 }
 
-.attendee-menu.open {
+.attendees .wrap .menu.open {
     display: flex;
 }
 
-.attendee-menu .item {
+.attendees .wrap .menu .item {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -401,15 +387,15 @@
     white-space: nowrap;
 }
 
-.attendee-menu .item:hover {
+.attendees .wrap .menu .item:hover {
     background: var(--color-border);
 }
 
-.attendee-menu .item.danger {
+.attendees .wrap .menu .item.danger {
     color: var(--color-danger);
 }
 
-.add-enrollment-btn {
+.attendees .add [data-add-toggle] {
     width: 32px;
     height: 32px;
 
@@ -430,15 +416,15 @@
     transition: border-color 0.15s, color 0.15s;
 }
 
-.add-enrollment-btn[hidden] { display: none; }
+.attendees .add [data-add-toggle][hidden] { display: none; }
 
-.add-enrollment-btn:hover,
-.add-enrollment-btn.open {
+.attendees .add [data-add-toggle]:hover,
+.attendees .add [data-add-toggle].open {
     border-color: var(--color-primary);
     color: var(--color-primary);
 }
 
-.add-enrollment-panel {
+.attendees .add .panel {
     position: absolute;
     bottom: calc(100% + 0.4rem);
     left: 50%;
@@ -454,7 +440,7 @@
     z-index: 20;
 }
 
-.add-user-select {
+.attendees .add .panel .select {
     width: 100%;
     padding: 0.35rem 0.5rem;
 
@@ -468,6 +454,6 @@
     cursor: pointer;
 }
 
-.add-user-btn {
+.attendees .add .panel .confirm {
     width: 100%;
 }
