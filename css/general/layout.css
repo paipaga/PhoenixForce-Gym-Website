@@ -83,7 +83,9 @@ main > header {
         "trainer-h1 details-h1"
         "trainer details"
         "about-h1 schedule-h1"
-        "about schedule";
+        "about schedule"
+        "reviews-h1 reviews-h1"
+        "reviews reviews";
     gap: 1rem 2rem;
 }
 
@@ -135,6 +137,10 @@ main > header {
     grid-area: schedule-h1;
 }
 
+.class-description .reviews-h1 {
+    grid-area: reviews-h1;
+}
+
 .class-description .details {
     align-items: stretch;
     grid-area: details;
@@ -161,6 +167,10 @@ main > header {
 
 .class-description .details .categories {
     grid-area: categories;
+}
+
+.class-description .reviews {
+    grid-area: reviews;
 }
 
 .class-description .details .categories .tags {

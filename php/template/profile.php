@@ -13,7 +13,7 @@
 
                 <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
                     <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
-                    <?php output_kebab_menu($user, $db, $isAdmin, $isOwner); ?>
+                    <?php output_kebab_menu($user, $isAdmin, $isOwner); ?>
                 <?php } ?>
             </div>
 
@@ -203,7 +203,7 @@
     </div>
 <?php } ?>
 
-<?php function output_kebab_menu($user, $db, $isAdmin, $isOwner) { ?>
+<?php function output_kebab_menu($user, $isAdmin, $isOwner) { ?>
     <div class="actions kebab">
         <button type="button" class="toggle btn secondary" data-hamburguer>
             <i class="ti ti-dots-vertical"></i>
