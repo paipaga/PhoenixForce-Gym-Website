@@ -25,154 +25,57 @@
 
 /*Reviews*/
 
-.reviews header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.2rem;
-}
-
-.reviews header .avg-rating {
+.class-description .reviews header .avg-rating {
     font-size: 1.8rem;
     font-family: var(--font-heading);
     color: var(--color-text-primary);
 }
 
-.reviews header .count {
+.class-description .reviews header .count {
     color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
-.reviews .notice {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.class-description .reviews .notice {
     color: var(--color-text-muted);
     font-size: 0.9rem;
-    margin-bottom: 1rem;
 }
 
-.reviews .empty {
+.class-description .reviews .empty {
     color: var(--color-text-muted);
     font-size: 0.95rem;
 }
 
-.reviews .list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
 /*Review form*/
 
-.reviews > form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+.class-description .reviews > form {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
-    padding: 1.2rem;
-    margin-bottom: 1.5rem;
 }
 
-.reviews > form header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+.class-description .reviews > form header {
     border-bottom: 1px solid var(--color-border);
-    padding-bottom: 0.8rem;
-    margin-bottom: 0.4rem;
 }
 
-.reviews > form header h2 {
+.class-description .reviews > form header h2 {
     font-size: 1.5rem;
     color: var(--color-text-muted);
     white-space: nowrap;
 }
 
-.reviews > form textarea {
+.class-description .reviews > form textarea {
     background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border-input);
     border-radius: 0.5rem;
     color: var(--color-text-primary);
     font-family: var(--font-body);
     font-size: 0.95rem;
-    padding: 0.6rem 0.8rem;
     resize: vertical;
-    min-height: 5rem;
 }
 
-.reviews > form textarea:focus {
+.class-description .reviews > form textarea:focus {
     outline: none;
     border-color: var(--color-primary);
 }
 
-.reviews > form .btn {
-    align-self: flex-end;
-}
-
-/*Attendees*/
-
-.attendees .add [data-add-toggle] {
-    width: 32px;
-    height: 32px;
-
-    border-radius: 50%;
-    border: 2px dashed var(--color-border);
-
-    background: none;
-    color: var(--color-text-secondary);
-
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 1rem;
-
-    transition: border-color 0.15s, color 0.15s;
-}
-
-.attendees .add [data-add-toggle][hidden] { display: none; }
-
-.attendees .add [data-add-toggle]:hover,
-.attendees .add [data-add-toggle].open {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
-
-.attendees .add .menu {
-    position: absolute;
-    bottom: calc(100% + 0.4rem);
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 15rem;
-
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border-input);
-    border-radius: 0.5rem;
-
-    overflow: hidden;
-    z-index: 20;
-}
-
-.attendees .add .menu .select {
-    width: 100%;
-    padding: 0.35rem 0.5rem;
-
-    border: 1px solid var(--color-border-input);
-    border-radius: 0.35rem;
-
-    background: var(--color-bg-card);
-    color: var(--color-text-primary);
-
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.attendees .add .menu .confirm {
-    width: 100%;
-}

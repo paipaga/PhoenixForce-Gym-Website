@@ -197,6 +197,51 @@ main > header {
     height: 100%;
 }
 
+.class-description .reviews header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.class-description .reviews .notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.class-description .reviews .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.class-description .reviews > form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.class-description .reviews > form header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.class-description .reviews > form textarea {
+    padding: 0.6rem 0.8rem;
+    min-height: 5rem;
+}
+
+.class-description .reviews > form .btn {
+    align-self: flex-end;
+}
+
 /*Hero layout*/
 
 .hero {
@@ -525,6 +570,6 @@ main > header {
     width: 100%;
 }
 
-.create-submit {
+.create-class .create-submit {
     grid-area: submit;
 }
