@@ -38,12 +38,14 @@
     ]);
 
     if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {
-        $tmp  = $_FILES['equipic']['tmp_name'];
-        $img  = imagecreatefromstring(file_get_contents($tmp));
+        $tmp = $_FILES['equipic']['tmp_name'];
+        $img = @imagecreatefromjpeg($tmp)
+            ?: @imagecreatefrompng($tmp)
+            ?: @imagecreatefromgif($tmp);
         if ($img) {
             $basePath = '../../database/images/equipment/';
+            if (!is_dir($basePath)) mkdir($basePath, 0777, true);
             imagejpeg($img, $basePath . $id . '.jpg');
-            imagedestroy($img);
         }
     }
 

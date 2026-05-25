@@ -19,8 +19,7 @@
 
     $id = (int) ($_POST['id'] ?? 0);
     if (!$id) {
-        header('Location: ../pages/equipment.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'not_found']); exit;
     }
 
     try {
