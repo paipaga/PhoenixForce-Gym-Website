@@ -1,4 +1,4 @@
-// ============= Utilities =============
+/*---------------Utilities---------------*/
 
 const getCsrfToken = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
@@ -61,7 +61,7 @@ function setupImagePreview(input, container, { onLoad, mode = 'avatar' } = {}) {
     });
 }
 
-// ============= Shared Error Messages =============
+/*---------------Shared Error Messages---------------*/
 
 const USER_FORM_ERRORS = {
     invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
@@ -75,7 +75,7 @@ const USER_FORM_ERRORS = {
     invalid_csrf: 'Session expired. Please refresh the page and try again.',
 };
 
-// ============= Global UI =============
+/*---------------Global UI---------------*/
 
 document.addEventListener('click', e => {
     const btn = e.target.closest('[data-hamburguer]');
@@ -110,7 +110,7 @@ document.addEventListener('submit', e => {
         .catch(() => showWarning('Failed to log out. Please try again.'));
 });
 
-// ============= Main Page =============
+/*---------------Main Page---------------*/
 
 function initZoneSlider() {
     const container = document.querySelector('.training-zones .card-grid');
@@ -144,7 +144,7 @@ function initRoomSlideshow() {
 initZoneSlider();
 initRoomSlideshow();
 
-// ============= Classes Page =============
+/*---------------Classes Page---------------*/
 
 function initClassesFilter() {
     const form = document.querySelector('#filter-body');
@@ -165,7 +165,7 @@ function initClassesFilter() {
 
 initClassesFilter();
 
-// ============= Login Page =============
+/*---------------Login Page---------------*/
 
 function initLoginForm() {
     const form = document.querySelector('form.login');
@@ -191,7 +191,7 @@ function initLoginForm() {
 
 initLoginForm();
 
-// ============= Register Page =============
+/*---------------Register Page---------------*/
 
 function initRegisterPage() {
     const profilePic = document.querySelector('#profilepic');
@@ -218,7 +218,7 @@ function initRegisterPage() {
 
 initRegisterPage();
 
-// ============= Profile Page =============
+/*---------------Profile Page---------------*/
 
 function initProfile() {
     const editToggle = document.querySelector('#edit-toggle');
@@ -289,7 +289,7 @@ function initProfile() {
 
 initProfile();
 
-// ============= Create Class Page =============
+/*---------------Create Class Page---------------*/
 
 function initCreateClass() {
     const classPic = document.querySelector('#classpic');
@@ -374,7 +374,7 @@ function initCreateClass() {
 
 initCreateClass();
 
-// ============= Delete Pop-up =============
+/*---------------Delete Pop-up---------------*/
 
 function initDeletePopup() {
     const popup = document.querySelector('.delete.popUp');
@@ -420,7 +420,7 @@ function initDeletePopup() {
 
 initDeletePopup();
 
-// ============= Reviews =============
+/*---------------Reviews---------------*/
 
 function reviewsFetch(form) {
     const reviews = document.querySelector('.reviews');
@@ -479,7 +479,7 @@ function initReviewDeletePopup() {
 
 initReviewDeletePopup();
 
-// ============= Equipment Page =============
+/*---------------Equipment Page---------------*/
 
 function initEquipmentCard(card) {
     card.querySelector('.eq-edit-btn')?.addEventListener('click', () => {
@@ -604,7 +604,7 @@ function initEquipmentPage() {
 
 initEquipmentPage();
 
-// ============= Class Page =============
+/*---------------Class Page---------------*/
 
 function refreshSlot(instanceId, lesson) {
     const detailsOpen = lesson.querySelector('details')?.open ?? false;
@@ -651,7 +651,7 @@ function initEnrollForm() {
 
 initEnrollForm();
 
-// ============= Attendee Panels =============
+/*---------------Attendee Panels---------------*/
 
 function closeAllAttendeePanels() {
     document.querySelectorAll('.attendees .attendee-card .toggle.open').forEach(t => {

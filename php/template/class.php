@@ -141,8 +141,8 @@
     elseif ($slot->spotsLeft < $class->capacity / 2) { $badge = 'intermediate'; $label = $slot->spotsLeft . ' spots'; }
     else { $badge = 'beginner'; $label = $slot->spotsLeft . ' spots'; }
 ?>
-    <section class="lesson <?= $canSeeAttendees ? 'has-attendees' : '' ?>" data-capacity="<?= $class->capacity ?>"
-      <?php if ($currentUser) { ?> data-user-id="<?= htmlspecialchars($currentUser->id) ?>" 
+    <section class="lesson" data-capacity="<?= $class->capacity ?>"
+      <?php if ($currentUser) { ?> data-user-id="<?= $currentUser->id ?>" 
       data-user-name="<?= htmlspecialchars($currentUser->name) ?>"<?php } ?>>
         <div class="body">
             <div>
@@ -194,7 +194,7 @@
                         <?php if ($isAdmin && $attendee['id'] !== $userId) { ?>
                             <button class="item danger" data-remove-enrollment
                                 data-instance-id="<?= $slot->id ?>"
-                                data-user-id="<?= htmlspecialchars($attendee['id']) ?>">
+                                data-user-id="<?= $attendee['id'] ?>">
                                 <i class="ti ti-user-minus"></i> Remove
                             </button>
                         <?php } ?>
@@ -256,7 +256,7 @@
         <?php if ($canReview) { ?>
             <form method="post" action="../actions/action_add_review.php">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
-                <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
+                <input type="hidden" name="class_id" value="<?= $class->id ?>">
                 <header>
                     <h2>Your rating</h2>
                     <div class="star-input">
@@ -297,7 +297,7 @@
                                     <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
-                                        <input type="hidden" name="class_id" value="<?= htmlspecialchars($class->id) ?>">
+                                        <input type="hidden" name="class_id" value="<?= $class->id ?>">
                                         <button type="button" class="btn danger delete-btn" title="Delete review">
                                             <i class="ti ti-trash"></i>
                                         </button>

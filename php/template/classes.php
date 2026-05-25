@@ -33,7 +33,7 @@
             <select id="trainer" name="trainer">
                 <option value="all">Any Trainer</option>
                 <?php foreach ($trainers as $trainer) { ?>
-                    <option value="<?= htmlspecialchars($trainer->id) ?>"
+                    <option value="<?= $trainer->id ?>"
                         <?= ($_GET['trainer'] ?? 'all') === $trainer->id ? 'selected' : '' ?>>
                         <?= htmlspecialchars($trainer->name) ?>
                     </option>
