@@ -23,6 +23,5 @@
     $filterDay = $_GET['day'] ?? 'all';
     $filterTime = $_GET['time'] ?? 'all';
 
-    require_once('../utils/images.php');
     output_cards($classes, $db, $isAdmin, $filterTrainer, $filterCategory, $filterDay, $filterTime);
 ?>
