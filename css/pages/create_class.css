@@ -31,12 +31,6 @@
     border: 1px solid var(--color-border);
 }
 
-.create-class input[type="number"]::-webkit-outer-spin-button,
-.create-class input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    appearance: none;
-}
-
 .create-class .schedule .entry input[type="time"] {
     background-color: var(--color-bg);
     border: 1px solid var(--color-border-input);

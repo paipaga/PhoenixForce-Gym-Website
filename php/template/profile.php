@@ -209,15 +209,15 @@
             <i class="ti ti-dots-vertical"></i>
             <i class="ti ti-x"></i>
         </button>
-        <div class="menu dropdown-menu">
-            <button type="button" class="dropdown-item" id="edit-toggle">
+        <div class="dropdown menu">
+            <button type="button" class="item" id="edit-toggle">
                 <i class="ti ti-pencil"></i> <span>Edit Profile</span>
             </button>
             <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
                 <form method="post" action="../actions/action_delete_user.php" id="delete-form">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                    <button type="button" class="dropdown-item danger" id="delete-toggle">
+                    <button type="button" class="item danger" id="delete-toggle">
                         <i class="ti ti-trash"></i> Delete Profile
                     </button>
                 </form>

@@ -12,9 +12,9 @@
         exit;
     }
 
-    $id       = (int) ($_POST['id'] ?? 0);
-    $name     = trim($_POST['name'] ?? '');
-    $desc     = trim($_POST['description'] ?? '');
+    $id = (int) ($_POST['id'] ?? 0);
+    $name = trim($_POST['name'] ?? '');
+    $desc = trim($_POST['description'] ?? '');
     $quantity = (int) ($_POST['quantity'] ?? 0);
 
     if (!$id || !$name || $quantity < 0) {
@@ -31,10 +31,10 @@
     }
 
     Equipment::update($db, $id, [
-        'zone_id'     => $item->zone_id,
-        'name'        => $name,
+        'zone_id' => $item->zone_id,
+        'name' => $name,
         'description' => $desc,
-        'quantity'    => $quantity,
+        'quantity' => $quantity,
     ]);
 
     if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {

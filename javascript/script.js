@@ -377,7 +377,9 @@ if (popUp && popUpToggle) {
                     const messages = {
                         trainer_has_classes: 'This trainer still has classes assigned. Remove or reassign their classes before deleting.',
                         cannot_delete_admin: 'Admin accounts cannot be deleted.',
+                        unauthorized: 'You do not have permission to do this.',
                         invalid_csrf: 'Session expired. Please refresh the page and try again.',
+                        db_error: 'A database error occurred. Please try again.',
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
@@ -386,28 +388,68 @@ if (popUp && popUpToggle) {
     });
 }
 
-// Review delete popup
+// Reviews AJAX
 
-const reviewPopUp = document.querySelector('.delete-review.popUp');
-if (reviewPopUp) {
-    let pendingReviewForm = null;
-
-    const openReviewPopUp = () => reviewPopUp.classList.add('open');
-    const closeReviewPopUp = () => { reviewPopUp.classList.remove('open'); pendingReviewForm = null; };
-
-    document.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            pendingReviewForm = btn.closest('.delete-review-form');
-            openReviewPopUp();
+function reviewsFetch(form) {
+    const reviews = document.querySelector('.reviews');
+    const classId = new FormData(form).get('class_id');
+    fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                fetch('../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId))
+                    .then(r => {
+                        if (r.status === 401) { window.location.href = 'login.php'; return null; }
+                        if (!r.ok) throw new Error(r.status);
+                        return r.text();
+                    })
+                    .then(html => {
+                        if (!html) return;
+                        reviews.outerHTML = html;
+                    })
+                    .catch(() => showWarning('Failed to update reviews.'));
+            } else {
+                const messages = {
+                    unauthorized: 'You must be logged in to do this.',
+                    invalid_csrf: 'Session expired. Please refresh the page and try again.',
+                    invalid_input: 'Please fill in all required fields correctly.',
+                    method_not_allowed: 'Invalid request.',
+                };
+                showWarning(messages[data.error] ?? 'Failed to update reviews.');
+            }
         });
+}
+
+document.addEventListener('submit', e => {
+    const form = e.target.closest('.reviews > form');
+    if (!form) return;
+    e.preventDefault();
+    reviewsFetch(form);
+});
+
+const reviewDeletePopUp = document.querySelector('.delete-review.popUp');
+if (reviewDeletePopUp) {
+    let pendingForm = null;
+
+    const openPop  = () => reviewDeletePopUp.classList.add('open');
+    const closePop = () => { reviewDeletePopUp.classList.remove('open'); pendingForm = null; };
+
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.delete-btn');
+        if (!btn) return;
+        pendingForm = btn.closest('.delete-review-form');
+        openPop();
     });
 
-    reviewPopUp.querySelector('#review-cancel').addEventListener('click', closeReviewPopUp);
-    reviewPopUp.addEventListener('click', e => { if (e.target === reviewPopUp) closeReviewPopUp(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReviewPopUp(); });
+    reviewDeletePopUp.querySelector('#review-cancel').addEventListener('click', closePop);
+    reviewDeletePopUp.addEventListener('click', e => { if (e.target === reviewDeletePopUp) closePop(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
-    reviewPopUp.querySelector('#review-confirm').addEventListener('click', () => {
-        if (pendingReviewForm) pendingReviewForm.submit();
+    reviewDeletePopUp.querySelector('#review-confirm').addEventListener('click', () => {
+        if (!pendingForm) return;
+        const form = pendingForm;
+        closePop();
+        reviewsFetch(form);
     });
 }
 
@@ -456,30 +498,34 @@ function initEquipmentCard(card) {
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
+        const id = card.dataset.id;
         fetch(this.action, { method: 'POST', body: new FormData(this) })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const view = card.querySelector('.eq-view');
-                    const qty = parseInt(form.querySelector('[name="quantity"]').value);
-                    view.querySelector('.title').textContent = form.querySelector('[name="name"]').value;
-                    view.querySelector('.description').textContent = form.querySelector('[name="description"]').value;
-                    view.querySelector('.eq-qty').textContent = qty + ' available';
-                    card.classList.toggle('out-of-stock', qty === 0);
-                    if (previewDataUrl) {
-                        const thumb = card.querySelector('.thumbnail');
-                        let img = thumb.querySelector('img');
-                        if (!img) {
-                            thumb.innerHTML = '';
-                            img = document.createElement('img');
-                            thumb.appendChild(img);
-                        }
-                        img.src = previewDataUrl;
-                        previewDataUrl = null;
-                    }
-                    card.classList.remove('editing');
+                    fetch('../api/api_equipment_card.php?id=' + encodeURIComponent(id))
+                        .then(r => {
+                            if (r.status === 401) { window.location.href = 'login.php'; return null; }
+                            if (!r.ok) throw new Error(r.status);
+                            return r.text();
+                        })
+                        .then(html => {
+                            if (!html) return;
+                            const tmp = document.createElement('div');
+                            tmp.innerHTML = html.trim();
+                            const newCard = tmp.firstElementChild;
+                            card.replaceWith(newCard);
+                            initEquipmentCard(newCard);
+                        })
+                        .catch(() => showWarning('Failed to refresh equipment.'));
                 } else {
-                    showWarning(data.error === 'unauthorized' ? 'You do not have permission to do this.' : 'Failed to save changes.');
+                    const messages = {
+                        unauthorized: 'You do not have permission to do this.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
+                        invalid: 'Please fill in all required fields correctly.',
+                        not_found: 'Equipment not found.',
+                    };
+                    showWarning(messages[data.error] ?? 'Failed to save changes.');
                 }
             })
             .catch(() => showWarning('Failed to save changes.'));
@@ -532,18 +578,32 @@ document.querySelectorAll('.add-equipment-card').forEach(addCard => {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const tmp = document.createElement('div');
-                    tmp.innerHTML = data.html.trim();
-                    const newCard = tmp.firstElementChild;
-                    addCard.parentNode.insertBefore(newCard, addCard);
-                    initEquipmentCard(newCard);
-                    resetCreateForm();
-                    addCard.classList.remove('editing');
+                    fetch('../api/api_equipment_card.php?id=' + encodeURIComponent(data.id))
+                        .then(r => {
+                            if (r.status === 401) { window.location.href = 'login.php'; return null; }
+                            if (!r.ok) throw new Error(r.status);
+                            return r.text();
+                        })
+                        .then(html => {
+                            if (!html) return;
+                            const tmp = document.createElement('div');
+                            tmp.innerHTML = html.trim();
+                            const newCard = tmp.firstElementChild;
+                            addCard.parentNode.insertBefore(newCard, addCard);
+                            initEquipmentCard(newCard);
+                            resetCreateForm();
+                            addCard.classList.remove('editing');
+                        })
+                        .catch(() => showWarning('Failed to create equipment.'));
                 } else {
-                    showWarning('Failed to create equipment.');
+                    const messages = {
+                        unauthorized: 'You do not have permission to do this.',
+                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
+                        invalid: 'Please fill in all required fields correctly.',
+                    };
+                    showWarning(messages[data.error] ?? 'Failed to create equipment.');
                 }
-            })
-            .catch(() => showWarning('Failed to create equipment.'));
+            });
     });
 });
 

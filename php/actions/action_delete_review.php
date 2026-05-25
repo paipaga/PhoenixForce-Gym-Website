@@ -3,28 +3,26 @@
     require_once('../../database/queries/review.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../pages/classes.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'method_not_allowed']); exit;
     }
 
     if (!isset($_SESSION['user_id']) || !($_SESSION['is_admin'] ?? false)) {
-        header('Location: ../pages/login.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'unauthorized']); exit;
     }
 
     if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
-        header('Location: ../pages/classes.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']); exit;
     }
 
     $reviewId = (int) ($_POST['review_id'] ?? 0);
-    $classId  = trim($_POST['class_id'] ?? '');
 
-    if ($reviewId) {
-        $db = getDatabaseConnection();
-        Review::delete($db, $reviewId);
+    if (!$reviewId) {
+        echo json_encode(['success' => false, 'error' => 'invalid_input']); exit;
     }
 
-    header('Location: ../pages/class.php?class_id=' . urlencode($classId));
+    $db = getDatabaseConnection();
+    Review::delete($db, $reviewId);
+
+    echo json_encode(['success' => true]);
     exit;
 ?>

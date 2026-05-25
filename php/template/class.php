@@ -58,14 +58,14 @@
                     <i class="ti ti-dots-vertical"></i>
                     <i class="ti ti-x"></i>
                 </button>
-                <div class="menu dropdown-menu">
-                    <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="dropdown-item">
+                <div class="dropdown menu">
+                    <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="item">
                         <i class="ti ti-pencil"></i> Edit Class
                     </a>
                     <form method="post" action="../actions/action_delete_class.php" id="delete-form">
                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                         <input type="hidden" name="class_id" value="<?= $class->id ?>">
-                        <button type="button" class="dropdown-item danger" id="delete-toggle">
+                        <button type="button" class="item danger" id="delete-toggle">
                             <i class="ti ti-trash"></i> Delete Class
                         </button>
                     </form>
@@ -190,15 +190,15 @@
                     <button class="toggle" title="<?= htmlspecialchars($attendee['name']) ?>">
                         <img src="<?= getAvatar($attendee['id']) ?>" alt="<?= htmlspecialchars($attendee['name']) ?>">
                     </button>
-                    <div class="menu dropdown-menu">
+                    <div class="dropdown menu">
                         <?php if ($isAdmin && $attendee['id'] !== $userId) { ?>
-                            <button class="dropdown-item danger" data-remove-enrollment
+                            <button class="item danger" data-remove-enrollment
                                 data-instance-id="<?= $slot->id ?>"
                                 data-user-id="<?= htmlspecialchars($attendee['id']) ?>">
                                 <i class="ti ti-user-minus"></i> Remove
                             </button>
                         <?php } ?>
-                        <a href="profile.php?user_id=<?= urlencode($attendee['id']) ?>" class="dropdown-item">
+                        <a href="profile.php?user_id=<?= urlencode($attendee['id']) ?>" class="item">
                             <i class="ti ti-user"></i> See profile
                         </a>
                     </div>
@@ -220,7 +220,7 @@
                         data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
                         <i class="ti ti-plus"></i>
                     </button>
-                    <div class="menu dropdown-menu">
+                    <div class="dropdown menu">
                         <select class="select">
                             <option value="" disabled selected>Select user...</option>
                         </select>

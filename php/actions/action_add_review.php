@@ -3,18 +3,15 @@
     require_once('../../database/queries/review.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../pages/classes.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'method_not_allowed']); exit;
     }
 
     if (!isset($_SESSION['user_id'])) {
-        header('Location: ../pages/login.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'unauthorized']); exit;
     }
 
     if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
-        header('Location: ../pages/classes.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']); exit;
     }
 
     $classId = trim($_POST['class_id'] ?? '');
@@ -22,13 +19,12 @@
     $comment = trim($_POST['comment'] ?? '');
 
     if (!$classId || $rating < 1 || $rating > 5 || $comment === '') {
-        header('Location: ../pages/class.php?class_id=' . urlencode($classId));
-        exit;
+        echo json_encode(['success' => false, 'error' => 'invalid_input']); exit;
     }
 
     $db = getDatabaseConnection();
     Review::add($db, $classId, $_SESSION['user_id'], $rating, $comment);
 
-    header('Location: ../pages/class.php?class_id=' . urlencode($classId));
+    echo json_encode(['success' => true]);
     exit;
 ?>
