@@ -9,14 +9,20 @@
     }
 
     $classId = trim($_GET['class_id'] ?? '');
-    if (!$classId) { http_response_code(400); exit; }
+    if (!$classId) { 
+        http_response_code(400); 
+        exit; 
+    }
 
     $db = getDatabaseConnection();
     $uid = $_SESSION['user_id'];
     $isAdmin = $_SESSION['is_admin'] ?? false;
 
     $class = ClassModel::getById($db, $classId);
-    if (!$class) { http_response_code(404); exit; }
+    if (!$class) { 
+        http_response_code(404); 
+        exit; 
+    }
 
     $isOwnTrainer = !$isAdmin && $class->trainer_id === $uid;
     $reviews = Review::getByClass($db, $classId);
