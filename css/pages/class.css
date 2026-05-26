@@ -59,9 +59,6 @@
 /*History Link (on class page schedule)*/
 
 .class .description .history-link {
-    grid-area: schedule-h1;
-    justify-self: end;
-    align-self: end;
     font-size: 0.85rem;
     color: var(--color-primary);
     display: flex;

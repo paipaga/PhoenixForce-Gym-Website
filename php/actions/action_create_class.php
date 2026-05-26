@@ -86,7 +86,7 @@
         if ($isEdit) {
             ClassModel::update($db, $classId, $fields);
 
-            ClassInstance::updateCapacity($db);
+            ClassInstance::updateCapacity($db, $classId, $capacity);
         } else {
             $classId = ClassModel::add($db, $fields);
         }
@@ -137,8 +137,8 @@
             }
         }
 
-        $validCategoryNames = array_map(fn($c) => $c->name, Category::getAll($db));
-        $categories = array_filter($categories, fn($c) => in_array($c, $validCategoryNames));
+        $validCategoryNames = array_map(fn($category) => $category->name, Category::getAll($db));
+        $categories = array_filter($categories, fn($category) => in_array($category, $validCategoryNames));
 
         Category::deleteByClass($db, $classId);
         foreach ($categories as $cat) {

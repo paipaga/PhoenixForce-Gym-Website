@@ -13,12 +13,14 @@
             <h1 class="trainer-h1">Trainer</h1>
             <?php output_class_trainer($class, $isAdmin, $db); ?>
 
-            <h1 class="schedule-h1">Weekly Schedule</h1>
-            <?php if ($isAdmin || $isOwnTrainer) { ?>
-                <button type="button" class="history-link">
-                    <i class="ti ti-history"></i> View past sessions
-                </button>
-            <?php } ?>
+            <div class="schedule-header">
+                <h1 class="schedule-h1">Weekly Schedule</h1>
+                <?php if ($isAdmin || $isOwnTrainer) { ?>
+                    <button type="button" class="history-link">
+                        <i class="ti ti-history"></i> View past sessions
+                    </button>
+                <?php } ?>
+            </div>
             <?php output_class_schedule($class, $userId, $isAdmin, $isOwnTrainer, $db); ?>
 
             <h1 class="about-h1">About this class</h1>

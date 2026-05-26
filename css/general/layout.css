@@ -133,8 +133,11 @@ main > header {
     grid-area: about-h1;
 }
 
-.class .description .schedule-h1 {
+.class .description .schedule-header {
     grid-area: schedule-h1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
 }
 
 .class .description .reviews-h1 {
