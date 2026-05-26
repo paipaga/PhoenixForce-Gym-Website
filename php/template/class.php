@@ -187,12 +187,20 @@
     <?php } ?>
 <?php } ?>
 
-<?php function output_slot_attendees($slot, $class, $userId, $isAdmin, $db) {
+<?php function output_slot_attendees($slot, $class, $userId, $isAdmin, $db, $isPast = false) {
     $attendees = ClassInstance::getEnrolledUsers($db, $slot->id);
     $trainerId = $class->getTrainer($db)->id;
 ?>
     <details>
-        <summary><?= count($attendees) ?> enrolled</summary>
+        <summary><?php
+            $count = count($attendees);
+            if ($isPast) {
+                $capacity = $count + $slot->spotsLeft;
+                echo "$count/$capacity attended";
+            } else {
+                echo "$count enrolled";
+            }
+        ?></summary>
         <div class="attendees">
             <?php foreach ($attendees as $attendee) { ?>
                 <div class="attendee-card"<?php if ($isAdmin && $attendee['id'] === $userId) echo ' data-self'; ?>>
@@ -327,17 +335,17 @@
         <h1 class="history-h1">Past Sessions</h1>
 
         <div class="sessions">
-            <?php output_history_stats($pastInstances, $class->capacity); ?>
+            <?php output_history_stats($pastInstances, $db); ?>
             <?php output_history_sessions($pastInstances, $class, $canSeeAttendees, $isAdmin, $userId, $db); ?>
         </div>
     </section>
 <?php } ?>
 
-<?php function output_history_stats($pastInstances, $capacity) {
+<?php function output_history_stats($pastInstances, $db) {
     $total = count($pastInstances);
     if ($total === 0) return;
-    $totalAttendees = array_sum(array_map(fn($i) => $capacity - $i->spotsLeft, $pastInstances));
-    $avgAttendees   = round($totalAttendees / $total, 1);
+    $totalAttendees = array_sum(array_map(fn($instance) => count(ClassInstance::getEnrolledUsers($db, $instance->id)), $pastInstances));
+    $avgAttendees = round($totalAttendees / $total, 1);
 ?>
     <div class="history-stats">
         <div class="info-box">
@@ -385,6 +393,6 @@
             </div>
         </div>
 
-        <?php if ($canSeeAttendees) output_slot_attendees($instance, $class, $userId, false, $db); ?>
+        <?php if ($canSeeAttendees) output_slot_attendees($instance, $class, $userId, false, $db, true); ?>
     </section>
 <?php } ?>
