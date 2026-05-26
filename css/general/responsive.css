@@ -161,24 +161,24 @@
 /*Responsive Class Description*/
 
 @media (max-width: 62em) {
-    .class-description {
+    .class .description {
         display: flex;
         flex-direction: column;
     }
 }
 
 @media (max-width: 40em) {
-    .class-description > header .kebab {
+    .class .description > header .kebab {
         bottom: auto;
         top: 1rem;
     }
 
-    .class-description > header .kebab .menu {
+    .class .description > header .kebab .menu {
         bottom: auto;
         top: calc(100% + 0.5rem);
     }
 
-    .class-description .details {
+    .class .description .details {
         grid-area: details;
         display: flex;
         flex-direction: column;
@@ -186,7 +186,7 @@
         width: 100%;
     }
 
-    .class-description .info-box {
+    .class .description .info-box {
         width: 100%;
     }
 }
@@ -251,6 +251,14 @@
 
 @media (max-width: 52em) {
     .profile .panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive History Stats */
+
+@media (max-width: 40em) {
+    .sessions .history-stats {
         grid-template-columns: 1fr;
     }
 }

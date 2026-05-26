@@ -1,4 +1,5 @@
 <?php
+require_once 'trainer.class.php';
 
 class ClassInstance {
     public int $id;
@@ -8,6 +9,8 @@ class ClassInstance {
     public string $trainerId;
     public int $duration;
 
+    private ?Trainer $trainer = null;
+
     public function __construct(int $id, string $instanceDate, int $spotsLeft, string $startTime, string $trainerId = '', int $duration = 0) {
         $this->id = $id;
         $this->instanceDate = $instanceDate;
@@ -15,6 +18,12 @@ class ClassInstance {
         $this->startTime = $startTime;
         $this->trainerId = $trainerId;
         $this->duration = $duration;
+    }
+
+    public function getTrainer(PDO $db): Trainer {
+        if ($this->trainer === null)
+            $this->trainer = Trainer::getByUserId($db, $this->trainerId);
+        return $this->trainer;
     }
 
     static function generateForAll(PDO $db): void {
@@ -117,6 +126,23 @@ class ClassInstance {
         );
         $stmt->execute([$instanceId]);
         return $stmt->fetchAll();
+    }
+
+    static function getPastByClass(PDO $db, string $classId): array {
+        $today = date('Y-m-d');
+        $now   = date('H:i');
+        $stmt  = $db->prepare(
+            'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
+                FROM class_instances
+                WHERE class_id = ?
+                    AND (instance_date < ? OR (instance_date = ? AND start_time <= ?))
+                ORDER BY instance_date DESC, start_time DESC'
+        );
+        $stmt->execute([$classId, $today, $today, $now]);
+        return array_map(
+            fn($instance) => new self((int)$instance['id'], $instance['instance_date'], (int)$instance['available_spots'], $instance['start_time'], $instance['trainer_id'], (int)$instance['duration']),
+            $stmt->fetchAll()
+        );
     }
 }
 ?>

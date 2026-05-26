@@ -1,10 +1,10 @@
 <?php require_once('../utils/images.php'); ?>
 
-<?php function output_class($class, $userId, $isAdmin, $isOwnTrainer, $db, $reviews, $userReview, $canReview) { ?>
-    <main>
+<?php function output_class($class, $userId, $isAdmin, $isOwnTrainer, $db, $reviews, $userReview, $canReview, $pastInstances, $canSeeAttendees) { ?>
+    <main class="class">
         <a href="classes.php" class="return-btn">&larr;</a>
 
-        <section class="class-description">
+        <section class="description">
             <?php output_class_header($class, $isAdmin); ?>
 
             <h1 class="details-h1">Details</h1>
@@ -14,6 +14,11 @@
             <?php output_class_trainer($class, $isAdmin, $db); ?>
 
             <h1 class="schedule-h1">Weekly Schedule</h1>
+            <?php if ($isAdmin || $isOwnTrainer) { ?>
+                <button type="button" class="history-link">
+                    <i class="ti ti-history"></i> View past sessions
+                </button>
+            <?php } ?>
             <?php output_class_schedule($class, $userId, $isAdmin, $isOwnTrainer, $db); ?>
 
             <h1 class="about-h1">About this class</h1>
@@ -22,6 +27,10 @@
             <h1 class="reviews-h1">Reviews</h1>
             <?php output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin); ?>
         </section>
+
+        <?php if ($isAdmin || $isOwnTrainer) {
+            output_class_history($class, $pastInstances, $canSeeAttendees, $isAdmin, $userId, $db);
+        } ?>
 
         <?php if ($isAdmin) { ?>
             <div class="delete popUp">
@@ -311,4 +320,71 @@
             </div>
         <?php } ?>
     </div>
+<?php } ?>
+
+<?php function output_class_history($class, $pastInstances, $canSeeAttendees, $isAdmin, $userId, $db) { ?>
+    <section class="history" hidden>
+        <h1 class="history-h1">Past Sessions</h1>
+
+        <div class="sessions">
+            <?php output_history_stats($pastInstances, $class->capacity); ?>
+            <?php output_history_sessions($pastInstances, $class, $canSeeAttendees, $isAdmin, $userId, $db); ?>
+        </div>
+    </section>
+<?php } ?>
+
+<?php function output_history_stats($pastInstances, $capacity) {
+    $total = count($pastInstances);
+    if ($total === 0) return;
+    $totalAttendees = array_sum(array_map(fn($i) => $capacity - $i->spotsLeft, $pastInstances));
+    $avgAttendees   = round($totalAttendees / $total, 1);
+?>
+    <div class="history-stats">
+        <div class="info-box">
+            <h2>Sessions</h2>
+            <p><span><?= $total ?></span> total</p>
+        </div>
+        <div class="info-box">
+            <h2>Avg. Attendance</h2>
+            <p><span><?= $avgAttendees ?></span> people</p>
+        </div>
+    </div>
+<?php } ?>
+
+<?php function output_history_sessions($pastInstances, $class, $canSeeAttendees, $isAdmin, $userId, $db) { ?>
+    <div class="history-sessions">
+        <?php if (empty($pastInstances)) { ?>
+            <p class="empty">No past sessions yet.</p>
+        <?php } else { ?>
+            <div>
+                <?php foreach ($pastInstances as $instance) {
+                    output_history_session($instance, $class, $canSeeAttendees, $isAdmin, $userId, $db);
+                } ?>
+            </div>
+        <?php } ?>
+    </div>
+<?php } ?>
+
+<?php function output_history_session($instance, $class, $canSeeAttendees, $isAdmin, $userId, $db) {
+    $trainer = $instance->getTrainer($db);
+?>
+    <section class="past-session">
+        <div class="body">
+            <div>
+                <h2><?= date('l · d M Y', strtotime($instance->instanceDate)) ?></h2>
+                <span class="time"><?= htmlspecialchars($instance->startTime) ?></span>
+            </div>
+            <div class="trainer-row">
+                <a href="profile.php?user_id=<?= urlencode($instance->trainerId) ?>">
+                    <img src="<?= getAvatar($instance->trainerId) ?>"
+                         alt="<?= htmlspecialchars($trainer->name) ?>">
+                </a>
+                <span><?= htmlspecialchars($trainer->name) ?></span>
+                <span class="sep">·</span>
+                <span><?= $instance->duration ?> min</span>
+            </div>
+        </div>
+
+        <?php if ($canSeeAttendees) output_slot_attendees($instance, $class, $userId, false, $db); ?>
+    </section>
 <?php } ?>

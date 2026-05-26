@@ -71,11 +71,11 @@ main > header {
 
 /*Class Description Layout*/
 
-.class-description h1 {
+.description h1 {
     margin: 0.5em 0 0 0.7em;
 }
 
-.class-description {
+.class > .description {
     align-items: stretch;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -89,7 +89,7 @@ main > header {
     gap: 1rem 2rem;
 }
 
-.class-description > header {
+.description > header {
     grid-area: thumb;
     display: flex;
     align-items: center;
@@ -100,7 +100,7 @@ main > header {
     overflow: hidden;
 }
 
-.class-description > header img {
+.description > header img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -108,40 +108,40 @@ main > header {
     display: block;
 }
 
-.class-description > header .kebab {
+.class .description > header .kebab {
     position: absolute;
     bottom: 1rem;
     right: 1.2rem;
 }
 
-.class-description > header .title {
+.description > header .title {
     position: absolute;
     left: auto;
     bottom: 1rem;
     left: 1.2rem;
 }
 
-.class-description .trainer-h1 {
+.class .description .trainer-h1 {
     grid-area: trainer-h1;
 }
 
-.class-description .details-h1 {
+.class .description .details-h1 {
     grid-area: details-h1;
 }
 
-.class-description .desc-h1 {
+.class .description .desc-h1 {
     grid-area: about-h1;
 }
 
-.class-description .schedule-h1 {
+.class .description .schedule-h1 {
     grid-area: schedule-h1;
 }
 
-.class-description .reviews-h1 {
+.class .description .reviews-h1 {
     grid-area: reviews-h1;
 }
 
-.class-description .details {
+.class .description .details {
     align-items: stretch;
     grid-area: details;
     display: grid;
@@ -153,71 +153,71 @@ main > header {
     height: 100%;
 }
 
-.class-description .details .duration {
+.class .description .details .duration {
     grid-area: duration;
 }
 
-.class-description .details .capacity {
+.class .description .details .capacity {
     grid-area: capacity;
 }
 
-.class-description .details .difficulty {
+.class .description .details .difficulty {
     grid-area: difficulty;
 }
 
-.class-description .details .categories {
+.class .description .details .categories {
     grid-area: categories;
 }
 
-.class-description .reviews {
+.class .description .reviews {
     grid-area: reviews;
 }
 
-.class-description .details .categories .tags {
+.class .description .details .categories .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
     justify-content: center;
 }
 
-.class-description .details .info-box {
+.class .description .details .info-box {
     height: 100%;
 }
 
-.class-description .trainer {
+.class .description .trainer {
     grid-area: trainer;
     display: flex;
     flex-direction: column;
     height: 100%;
 }
 
-.class-description .about {
+.class .description .about {
     padding: 1em;
     grid-area: about;
     height: 100%;
 }
 
-.class-description .reviews header {
+.class .description .reviews header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1.2rem;
 }
 
-.class-description .reviews .notice {
+.class .description .reviews .notice {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.class-description .reviews .list {
+.class .description .reviews .list {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-.class-description .reviews > form {
+.class .description .reviews > form {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -225,7 +225,7 @@ main > header {
     margin-bottom: 1.5rem;
 }
 
-.class-description .reviews > form header {
+.class .description .reviews > form header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -233,12 +233,12 @@ main > header {
     margin-bottom: 0.4rem;
 }
 
-.class-description .reviews > form textarea {
+.class .description .reviews > form textarea {
     padding: 0.6rem 0.8rem;
     min-height: 5rem;
 }
 
-.class-description .reviews > form .btn {
+.class .description .reviews > form .btn {
     align-self: flex-end;
 }
 

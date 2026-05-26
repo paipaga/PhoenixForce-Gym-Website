@@ -767,3 +767,36 @@ function adminEnrollUser(addBtn, user) {
     adminEnrollAction('../actions/action_enroll.php', fd, instanceId, addBtn.closest('.lesson'), 'Failed to enroll user.');
 }
 
+/*---------------Class History Toggle---------------*/
+
+function initClassHistoryToggle() {
+    const classMain = document.querySelector('main.class');
+    if (!classMain) return;
+
+    const backToList  = classMain.querySelector(':scope > .return-btn');
+    const description = classMain.querySelector('.description');
+    const historyEl   = classMain.querySelector('.history');
+    const showBtn     = description?.querySelector('.history-link');
+    if (!showBtn || !historyEl || !backToList) return;
+
+    let inHistoryView = false;
+
+    backToList.addEventListener('click', e => {
+        if (!inHistoryView) return;
+        e.preventDefault();
+        inHistoryView = false;
+        historyEl.hidden = true;
+        description.classList.remove('collapsed');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    showBtn.addEventListener('click', () => {
+        inHistoryView = true;
+        description.classList.add('collapsed');
+        historyEl.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+initClassHistoryToggle();
+

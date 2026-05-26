@@ -1,23 +1,23 @@
 /*General*/
 
-.class-description h1 {
+.description h1 {
     color: var(--color-primary);
 }
 
 /*Thumbnail*/
 
-.class-description > header {
+.description > header {
     background-color: var(--color-bg-card);
     border-radius: 1rem;
 }
 
-.class-description > header .title {
+.description > header .title {
     font-size: 4em;
 }
 
 /*Description*/
 
-.class-description .about {
+.class .description .about {
     background-color: var(--color-bg-card);
     border-radius: 1em;
     font-size: 1.3em;
@@ -25,46 +25,208 @@
 
 /*Reviews*/
 
-.class-description .reviews header .avg-rating {
+.class .description .reviews header .avg-rating {
     font-size: 1.8rem;
     font-family: var(--font-heading);
     color: var(--color-text-primary);
 }
 
-.class-description .reviews header .count {
+.class .description .reviews header .count {
     color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
-.class-description .reviews .notice {
+.class .description .reviews .notice {
     color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
-.class-description .reviews .empty {
+.class .description .reviews .empty {
     color: var(--color-text-muted);
     font-size: 0.95rem;
 }
 
+/*History view — hide everything in description except thumbnail*/
+
+.class > .description.collapsed {
+    display: block;
+}
+
+.class > .description.collapsed > :not(header) {
+    display: none;
+}
+
+/*History Link (on class page schedule)*/
+
+.class .description .history-link {
+    grid-area: schedule-h1;
+    justify-self: end;
+    align-self: end;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    padding-bottom: 0.15em;
+    background: transparent;
+}
+
+.class .description .history-link:hover {
+    color: var(--color-text-primary);
+}
+
+/*Past Sessions History Section*/
+
+.class .history[hidden] {
+    display: none;
+}
+
+.class .history {
+    align-items: stretch;
+    display: grid;
+    margin-top: 1rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "history-h1 history-h1"
+        "sessions sessions";
+    gap: 1rem 2rem;
+}
+
+
+.class .history .history-h1 {
+    grid-area: history-h1;
+    color: var(--color-primary);
+    margin: 0.5em 0 0 0.7em;
+}
+
+.class .history .sessions {
+    grid-area: sessions;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sessions .history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.sessions .history-sessions > div {
+    background-color: var(--color-bg-card);
+    border-radius: 1rem;
+}
+
+.sessions .history-sessions .empty {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background-color: var(--color-bg-card);
+    border-radius: 1rem;
+}
+
+.sessions .past-session {
+    display: flex;
+    flex-direction: column;
+    margin: 0 1rem;
+    padding: 1.5rem 0;
+    gap: 0.6rem;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.sessions .past-session:last-child {
+    border-bottom: none;
+}
+
+.sessions .past-session .body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.2em;
+}
+
+.sessions .past-session .body div:last-child {
+    align-self: center;
+}
+
+.sessions .past-session .time {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.sessions .past-session .trainer-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.sessions .past-session .trainer-row a img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.15s;
+}
+
+.sessions .past-session .trainer-row a:hover img {
+    opacity: 0.8;
+}
+
+.sessions .past-session .sep {
+    color: var(--color-text-muted);
+}
+
+.sessions .past-session details {
+    font-size: 0.9rem;
+}
+
+.sessions .past-session details summary {
+    cursor: pointer;
+    color: var(--color-primary);
+    user-select: none;
+}
+
+.sessions .past-session details summary:hover {
+    color: var(--color-text-primary);
+}
+
+.sessions .past-session .attendees {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.sessions .past-session .no-attendees {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
 /*Review form*/
 
-.class-description .reviews > form {
+.class .description .reviews > form {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
 }
 
-.class-description .reviews > form header {
+.class .description .reviews > form header {
     border-bottom: 1px solid var(--color-border);
 }
 
-.class-description .reviews > form header h2 {
+.class .description .reviews > form header h2 {
     font-size: 1.5rem;
     color: var(--color-text-muted);
     white-space: nowrap;
 }
 
-.class-description .reviews > form textarea {
+.class .description .reviews > form textarea {
     background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border-input);
     border-radius: 0.5rem;
@@ -74,8 +236,7 @@
     resize: vertical;
 }
 
-.class-description .reviews > form textarea:focus {
+.class .description .reviews > form textarea:focus {
     outline: none;
     border-color: var(--color-primary);
 }
-
