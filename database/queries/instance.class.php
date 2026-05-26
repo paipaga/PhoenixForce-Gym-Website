@@ -26,6 +26,17 @@ class ClassInstance {
         return $this->trainer;
     }
 
+    static function getMaxEnrolledByInstance(PDO $db, $classId){
+        $stmt = $db->prepare(
+                'SELECT MAX(c.capacity - ci.available_spots) AS max_enrolled
+                 FROM class_instances ci
+                 JOIN classes c ON c.id = ci.class_id
+                 WHERE ci.class_id = ?'
+            );
+        $stmt->execute([$classId]);
+        return $stmt->fetch();
+    }
+
     static function generateForAll(PDO $db): void {
         $days = ['monday' => 1, 'tuesday' => 2, 'wednesday' => 3, 'thursday' => 4,
                  'friday' => 5, 'saturday' => 6, 'sunday' => 7];
@@ -143,6 +154,16 @@ class ClassInstance {
             fn($instance) => new self((int)$instance['id'], $instance['instance_date'], (int)$instance['available_spots'], $instance['start_time'], $instance['trainer_id'], (int)$instance['duration']),
             $stmt->fetchAll()
         );
+    }
+
+    static function updateCapacity(PDO $db) {
+        $db->prepare(
+                'UPDATE class_instances
+                 SET available_spots = ? - (
+                     SELECT COUNT(*) FROM enrollments WHERE instance_id = class_instances.id
+                 )
+                 WHERE class_id = ? AND datetime(instance_date || \' \' || start_time) >= datetime(\'now\', \'localtime\')'
+        )->execute([$capacity, $classId]);
     }
 }
 ?>

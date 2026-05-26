@@ -2,6 +2,7 @@
     require_once('../../database/connection.php');
     require_once('../../database/queries/class.class.php');
     require_once('../../database/queries/category.class.php');
+    require_once('../../database/queries/instance.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         echo json_encode(['success' => false, 'error' => 'invalid_method']);
@@ -74,14 +75,8 @@
         ];
 
         if ($isEdit) {
-            $stmt = $db->prepare(
-                'SELECT MAX(c.capacity - ci.available_spots) AS max_enrolled
-                 FROM class_instances ci
-                 JOIN classes c ON c.id = ci.class_id
-                 WHERE ci.class_id = ?'
-            );
-            $stmt->execute([$classId]);
-            $maxEnrolled = (int) ($stmt->fetch()['max_enrolled'] ?? 0);
+            $stmt = ClassInstance::getMaxEnrolledByInstance($db, $classId);
+            $maxEnrolled = (int) ($stmt['max_enrolled'] ?? 0);
             if ($capacity < $maxEnrolled) {
                 echo json_encode(['success' => false, 'error' => 'capacity_too_low', 'enrolled' => $maxEnrolled]);
                 exit;
@@ -91,13 +86,7 @@
         if ($isEdit) {
             ClassModel::update($db, $classId, $fields);
 
-            $db->prepare(
-                'UPDATE class_instances
-                 SET available_spots = ? - (
-                     SELECT COUNT(*) FROM enrollments WHERE instance_id = class_instances.id
-                 )
-                 WHERE class_id = ? AND instance_date >= date(\'now\')'
-            )->execute([$capacity, $classId]);
+            ClassInstance::updateCapacity($db);
         } else {
             $classId = ClassModel::add($db, $fields);
         }
