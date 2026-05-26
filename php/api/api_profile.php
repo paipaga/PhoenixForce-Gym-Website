@@ -18,8 +18,8 @@
         exit;
     }
 
-    $isOwner   = $_SESSION['user_id'] === $user->id;
-    $isAdmin   = $_SESSION['is_admin'];
+    $isOwner = $_SESSION['user_id'] === $user->id;
+    $isAdmin = $_SESSION['is_admin'];
     $isTrainer = Trainer::getByUserId($db, $_SESSION['user_id']) !== null;
 
     if (!$isOwner && !$isAdmin && !$isTrainer && !($user instanceof Trainer)) {
@@ -27,9 +27,8 @@
         exit;
     }
 
-    $classes    = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
+    $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
     $categories = Category::getAll($db);
 
-    require_once('../utils/images.php');
     output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db);
 ?>

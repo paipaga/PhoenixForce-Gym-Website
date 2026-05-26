@@ -1,8 +1,6 @@
 <?php
     require_once('../../database/connection.php');
     require_once('../../database/queries/equipment.class.php');
-    require_once('../utils/images.php');
-    require_once('../template/equipment.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
         echo json_encode(['success' => false, 'error' => 'unauthorized']);
@@ -27,27 +25,24 @@
     $db = getDatabaseConnection();
 
     $id = Equipment::add($db, [
-        'zone_id'     => $zoneId,
-        'name'        => $name,
+        'zone_id' => $zoneId,
+        'name' => $name,
         'description' => $desc,
-        'quantity'    => $quantity,
+        'quantity' => $quantity,
     ]);
 
     if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {
         $tmp = $_FILES['equipic']['tmp_name'];
-        $img = imagecreatefromstring(file_get_contents($tmp));
+        $img = @imagecreatefromjpeg($tmp)
+            ?: @imagecreatefrompng($tmp)
+            ?: @imagecreatefromgif($tmp);
         if ($img) {
-            imagejpeg($img, __DIR__ . '/../../database/images/equipment/' . $id . '.jpg');
-            imagedestroy($img);
+            $basePath = '../../database/images/equipment/';
+            if (!is_dir($basePath)) mkdir($basePath, 0777, true);
+            imagejpeg($img, $basePath . $id . '.jpg');
         }
     }
 
-    $item = Equipment::getById($db, $id);
-
-    ob_start();
-    output_equipment_card($item, true);
-    $html = ob_get_clean();
-
-    echo json_encode(['success' => true, 'html' => $html]);
+    echo json_encode(['success' => true, 'id' => $id]);
     exit;
 ?>

@@ -3,24 +3,23 @@
     require_once('../../database/queries/equipment.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        header('Location: ../pages/equipment.php');
+        echo json_encode(['success' => false, 'error' => 'method_not_allowed']);
         exit;
     }
 
     if (!isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
-        header('Location: ../pages/login.php');
+        echo json_encode(['success' => false, 'error' => 'unauthorized']);
         exit;
     }
 
     if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
-        header('Location: ../pages/equipment.php');
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
         exit;
     }
 
     $id = (int) ($_POST['id'] ?? 0);
     if (!$id) {
-        header('Location: ../pages/equipment.php');
-        exit;
+        echo json_encode(['success' => false, 'error' => 'not_found']); exit;
     }
 
     try {

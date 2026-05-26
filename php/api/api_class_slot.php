@@ -29,14 +29,14 @@
         exit;
     }
 
-    $userId          = $_SESSION['user_id'];
-    $isAdmin         = $_SESSION['is_admin'];
-    $trainer         = $class->getTrainer($db);
-    $isOwnTrainer    = !$isAdmin && $trainer->id === $userId;
-    $isEnrolled      = in_array($instanceId, Enrollment::getUserInstanceIds($db, $userId));
+    $userId = $_SESSION['user_id'];
+    $isAdmin = $_SESSION['is_admin'];
+    $trainer = $class->getTrainer($db);
+    $isOwnTrainer = !$isAdmin && $trainer->id === $userId;
+    $isEnrolled = in_array($instanceId, Enrollment::getUserInstanceIds($db, $userId));
     
     $canSeeAttendees = $isAdmin || $isOwnTrainer;
-    $currentUser     = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
+    $currentUser = ($isAdmin && $userId) ? User::getById($db, $userId) : null;
 
-    output_slot($slot, null, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db);
+    output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db);
 ?>

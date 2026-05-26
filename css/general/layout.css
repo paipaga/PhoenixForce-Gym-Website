@@ -83,11 +83,13 @@ main > header {
         "trainer-h1 details-h1"
         "trainer details"
         "about-h1 schedule-h1"
-        "about schedule";
+        "about schedule"
+        "reviews-h1 reviews-h1"
+        "reviews reviews";
     gap: 1rem 2rem;
 }
 
-.class-description header {
+.class-description > header {
     grid-area: thumb;
     display: flex;
     align-items: center;
@@ -98,7 +100,7 @@ main > header {
     overflow: hidden;
 }
 
-.class-description header img {
+.class-description > header img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -106,13 +108,13 @@ main > header {
     display: block;
 }
 
-.class-description header .kebab {
+.class-description > header .kebab {
     position: absolute;
     bottom: 1rem;
     right: 1.2rem;
 }
 
-.class-description header .title {
+.class-description > header .title {
     position: absolute;
     left: auto;
     bottom: 1rem;
@@ -133,6 +135,10 @@ main > header {
 
 .class-description .schedule-h1 {
     grid-area: schedule-h1;
+}
+
+.class-description .reviews-h1 {
+    grid-area: reviews-h1;
 }
 
 .class-description .details {
@@ -163,6 +169,10 @@ main > header {
     grid-area: categories;
 }
 
+.class-description .reviews {
+    grid-area: reviews;
+}
+
 .class-description .details .categories .tags {
     display: flex;
     flex-wrap: wrap;
@@ -185,6 +195,51 @@ main > header {
     padding: 1em;
     grid-area: about;
     height: 100%;
+}
+
+.class-description .reviews header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.class-description .reviews .notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.class-description .reviews .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.class-description .reviews > form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.class-description .reviews > form header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.class-description .reviews > form textarea {
+    padding: 0.6rem 0.8rem;
+    min-height: 5rem;
+}
+
+.class-description .reviews > form .btn {
+    align-self: flex-end;
 }
 
 /*Hero layout*/
@@ -515,6 +570,6 @@ main > header {
     width: 100%;
 }
 
-.create-submit {
+.create-class .create-submit {
     grid-area: submit;
 }

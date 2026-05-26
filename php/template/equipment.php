@@ -99,7 +99,7 @@
                                 <i class="ti ti-dots-vertical"></i>
                                 <i class="ti ti-x"></i>
                             </button>
-                            <div class="menu">
+                            <div class="dropdown menu">
                                 <button type="button" class="item eq-edit-btn">
                                     <i class="ti ti-pencil"></i> Edit
                                 </button>

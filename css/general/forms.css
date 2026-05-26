@@ -22,6 +22,14 @@ select:hover {
     background-color: var(--color-bg-alt);
 }
 
+/*Number Input*/
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
 /*Form Input Components*/
 
 form .group {
