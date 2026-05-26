@@ -365,6 +365,7 @@ function initCreateClass() {
                         invalid_difficulty: 'Please select a valid difficulty level.',
                         unauthorized: 'You do not have permission to do this.',
                         invalid_csrf: 'Session expired. Please refresh the page and try again.',
+                        capacity_too_low: `Cannot reduce capacity — ${data.enrolled ?? 'some'} member(s) are already enrolled in a session of this class.`,
                     };
                     showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
                 }
