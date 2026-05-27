@@ -224,12 +224,12 @@ function initProfile() {
     const editToggle = document.querySelector('#edit-toggle');
     if (!editToggle) return;
 
-    const profileInfo      = document.querySelector('.profile .info-box');
-    const profileEdit      = document.querySelector('.profile .edit');
-    const profileImg       = profileInfo.querySelector('img');
-    const avatarLabel      = profileEdit.querySelector('.avatar label');
-    const profilePic       = document.querySelector('#profilepic');
-    const editToggleLabel  = editToggle.querySelector('span');
+    const profileInfo = document.querySelector('.profile .info-box');
+    const profileEdit = document.querySelector('.profile .edit');
+    const profileImg = profileInfo.querySelector('img');
+    const avatarLabel = profileEdit.querySelector('.avatar label');
+    const profilePic = document.querySelector('#profilepic');
+    const editToggleLabel = editToggle.querySelector('span');
     const profileContainer = profileEdit.closest('.profile');
     let originalSrc = profileImg.src;
 
