@@ -71,9 +71,10 @@
 
 <?php function output_profile_edit($user, $categories, $db, $isAdmin, $isOwner) { ?>
     <div class="edit">
-        <form class="col2" action="../actions/action_update_profile.php"
+        <form class="col2" action="../api/api_user.php"
               method="post" enctype="multipart/form-data">
 
+            <input type="hidden" name="post_action" value="update">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <div class="avatar group col2">
                 <label for="profilepic">
@@ -214,7 +215,8 @@
                 <i class="ti ti-pencil"></i> <span>Edit Profile</span>
             </button>
             <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-                <form method="post" action="../actions/action_delete_user.php" id="delete-form">
+                <form method="post" action="../api/api_user.php" id="delete-form">
+                    <input type="hidden" name="post_action" value="delete">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
                     <button type="button" class="item danger" id="delete-toggle">

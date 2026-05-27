@@ -10,7 +10,8 @@
 <?php } ?>
 
 <?php function output_login_form() { ?>
-    <form class="login col2" action="../actions/action_login.php" method="post">
+    <form class="login col2" action="../api/api_auth.php" method="post">
+        <input type="hidden" name="post_action" value="login">
         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
         <div class="group col2">
             <label for="username">Username</label>

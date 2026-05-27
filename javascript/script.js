@@ -268,14 +268,21 @@ function initProfile() {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    fetchHtml('../api/api_profile.php?user_id=' + encodeURIComponent(userId))
-                        .then(html => {
-                            if (!html) return;
+                    fetch('../api/api_user.php?user_id=' + encodeURIComponent(userId))
+                        .then(r => { 
+                            if (r.status === 401) { 
+                                window.location.href = 'login.php'; 
+                                return null; 
+                            } 
+                            return r.json(); 
+                        })
+                        .then(json => {
+                            if (!json || !json.success) return;
                             if (avatarPreviewUrl) {
                                 const headerAvatar = document.querySelector('.account-card img');
                                 if (headerAvatar) headerAvatar.src = avatarPreviewUrl;
                             }
-                            document.querySelector('main').outerHTML = html;
+                            document.querySelector('main').outerHTML = json.data.html;
                             initProfile();
                         })
                         .catch(() => showWarning('Failed to reload profile.'));

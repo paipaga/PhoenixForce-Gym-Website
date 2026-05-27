@@ -10,7 +10,8 @@
 <?php } ?>
 
 <?php function output_register_form($isAdmin) { ?>
-    <form class="register col2" action="../actions/action_register.php" method="post" enctype="multipart/form-data">
+    <form class="register col2" action="<?= $isAdmin ? '../api/api_user.php' : '../api/api_auth.php' ?>" method="post" enctype="multipart/form-data">
+		<input type="hidden" name="post_action" value="<?= $isAdmin ? 'create' : 'register' ?>">
 		<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
 		<div class="avatar group col2">
 			<label for="profilepic">

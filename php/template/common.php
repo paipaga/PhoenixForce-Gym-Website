@@ -50,7 +50,8 @@
 					</a></li>
 				<?php } else {?>
                     <li>
-                        <form action="../actions/action_logout.php" method="post">
+                        <form action="../api/api_auth.php" method="post">
+                            <input type="hidden" name="post_action" value="logout">
                             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                             <button type="submit" class="logout mobile">Logout</button>
                         </form>
@@ -64,7 +65,8 @@
 					<img src="<?= getAvatar($_SESSION['user_id']) ?>"
 						alt="My Profile">
 				</a>
-				<form action="../actions/action_logout.php" method="post">
+				<form action="../api/api_auth.php" method="post">
+                    <input type="hidden" name="post_action" value="logout">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <button type="submit" class="logout">Logout</button>
                 </form>
