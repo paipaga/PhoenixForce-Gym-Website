@@ -2,8 +2,8 @@
     require_once('../../database/connection.php');
     require_once('../../database/queries/gym_zone.class.php');
     require_once('../../database/queries/equipment.class.php');
-    require_once('../template/common.php');
-    require_once('../template/equipment.php');
+    require_once('../template/common.tpl.php');
+    require_once('../template/equipment.tpl.php');
 
     if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');

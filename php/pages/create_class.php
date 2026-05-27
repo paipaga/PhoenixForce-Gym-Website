@@ -4,8 +4,8 @@
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/schedule.class.php');
     require_once('../../database/queries/category.class.php');
-    require_once('../template/common.php');
-    require_once('../template/create_class.php');
+    require_once('../template/common.tpl.php');
+    require_once('../template/create_class.tpl.php');
 
     $db = getDatabaseConnection();
 

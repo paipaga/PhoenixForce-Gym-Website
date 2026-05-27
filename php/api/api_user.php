@@ -4,7 +4,7 @@
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/class.class.php');
     require_once('../../database/queries/category.class.php');
-    require_once('../template/profile.php');
+    require_once('../template/profile.tpl.php');
     require_once('../utils/json.php');
 
     if (!isset($_SESSION['user_id'])) {

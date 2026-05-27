@@ -5,7 +5,7 @@
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/user.class.php');
     require_once('../../database/queries/enrollment.class.php');
-    require_once('../template/class.php');
+    require_once('../template/class.tpl.php');
     require_once('../utils/images.php');
 
     if (!isset($_SESSION['user_id'])) {

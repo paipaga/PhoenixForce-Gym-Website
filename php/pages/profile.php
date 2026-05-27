@@ -3,8 +3,8 @@
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/class.class.php');
     require_once('../../database/queries/category.class.php');
-    require_once('../template/common.php');
-    require_once('../template/profile.php');
+    require_once('../template/common.tpl.php');
+    require_once('../template/profile.tpl.php');
 
     $db = getDatabaseConnection();
 

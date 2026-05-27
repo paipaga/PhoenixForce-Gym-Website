@@ -1,7 +1,7 @@
 <?php
     require_once('../../database/connection.php');
     require_once('../../database/queries/class.class.php');
-    require_once('../template/classes.php');
+    require_once('../template/classes.tpl.php');
 
     if (!isset($_SESSION['user_id'])) {
         http_response_code(401);

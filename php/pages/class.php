@@ -3,8 +3,8 @@
     require_once('../../database/queries/class.class.php');
     require_once('../../database/queries/review.class.php');
     require_once('../../database/queries/instance.class.php');
-    require_once('../template/common.php');
-    require_once('../template/class.php');
+    require_once('../template/common.tpl.php');
+    require_once('../template/class.tpl.php');
 
     if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');
