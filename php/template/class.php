@@ -273,7 +273,8 @@
         <?php } ?>
 
         <?php if ($canReview) { ?>
-            <form method="post" action="../actions/action_add_review.php">
+            <form method="post" action="../api/api_class_reviews.php">
+                <input type="hidden" name="post_action" value="create">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= $class->id ?>">
                 <header>
@@ -313,7 +314,8 @@
                             <div class="meta">
                                 <span class="date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
-                                    <form method="post" action="../actions/action_delete_review.php" class="delete-review-form">
+                                    <form method="post" action="../api/api_class_reviews.php" class="delete-review-form">
+                                        <input type="hidden" name="post_action" value="delete">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
                                         <input type="hidden" name="class_id" value="<?= $class->id ?>">

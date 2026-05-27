@@ -425,13 +425,18 @@ initDeletePopup();
 
 function reviewsFetch(form) {
     const reviews = document.querySelector('.reviews');
-    const classId = new FormData(form).get('class_id');
-    fetch(form.action, { method: 'POST', body: new FormData(form) })
+    const formData = new FormData(form);
+    const classId = formData.get('class_id');
+
+    fetch(form.action, { method: 'POST', body: formData })
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                fetchHtml('../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId))
-                    .then(html => { if (html) reviews.outerHTML = html; })
+                fetch('../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId))
+                    .then(res => res.json())
+                    .then(json => { 
+                        if (json.success && reviews) reviews.outerHTML = json.data.html; 
+                    })
                     .catch(() => showWarning('Failed to update reviews.'));
             } else {
                 const messages = {
