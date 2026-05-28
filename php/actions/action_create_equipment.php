@@ -13,7 +13,13 @@
     }
 
     $zoneId   = (int) ($_POST['zone_id'] ?? 0);
+
     $name     = trim($_POST['name'] ?? '');
+    if (!preg_match("/^[\p{L}\p{N}\s'\-\(\)&!]+$/u", $name)) {
+        echo json_encode(['success' => false, 'error' => 'invalid_name']);
+        exit;
+    }
+    
     $desc     = trim($_POST['description'] ?? '');
     $quantity = (int) ($_POST['quantity'] ?? 1);
 

@@ -23,7 +23,7 @@
         </header>
 
         <?php foreach ($zones as $zone) { ?>
-            <header>
+            <header id="zone-<?= $zone->id ?>">
                 <h1><?= htmlspecialchars($zone->zone_name) ?></h1>
                 <p><?= htmlspecialchars($zone->description) ?></p>
             </header>
