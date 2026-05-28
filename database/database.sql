@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS messages;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS enrollments;
 DROP TABLE IF EXISTS class_instances;
@@ -133,6 +134,16 @@ CREATE TABLE equipment (
     quantity INT NOT NULL DEFAULT 1,
     FOREIGN KEY (zone_id) REFERENCES gym_zones(id)
         ON DELETE CASCADE
+);
+
+CREATE TABLE messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sender_id TEXT NOT NULL,
+    receiver_id TEXT NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE reviews (

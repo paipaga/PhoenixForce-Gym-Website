@@ -780,6 +780,123 @@ function adminEnrollUser(addBtn, user) {
     adminEnrollAction('../actions/action_enroll.php', fd, instanceId, addBtn.closest('.lesson'), 'Failed to enroll user.');
 }
 
+/*---------------Messages---------------*/
+
+function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildBubble(msg, sessionUserId) {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + (msg.sender_id === sessionUserId ? 'mine' : 'theirs');
+    div.innerHTML = `<p>${escapeHtml(msg.content)}</p><time>${escapeHtml(msg.created_at)}</time>`;
+    return div;
+}
+
+function initMessages() {
+    const messagesSection = document.querySelector('.messages');
+    if (!messagesSection) return;
+
+    const form = messagesSection.querySelector('.message-form');
+    const textarea = form?.querySelector('textarea[name="content"]');
+    const sessionUserId = document.querySelector('.account-card')?.dataset.userId ?? '';
+
+    messagesSection.querySelectorAll('.conversation-item').forEach(pill => {
+        pill.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = new URL(this.href);
+            const withId = url.searchParams.get('with');
+            if (!withId) return;
+
+            fetch('../api/api_messages.php?with=' + encodeURIComponent(withId))
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) { showWarning('Failed to load conversation.'); return; }
+
+                    messagesSection.querySelectorAll('.conversation-item').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+
+                    let thread = messagesSection.querySelector('.thread');
+                    const noMsg = messagesSection.querySelector('.no-messages');
+
+                    if (data.messages.length === 0) {
+                        if (thread) { thread.remove(); thread = null; }
+                        if (!noMsg) {
+                            const p = document.createElement('p');
+                            p.className = 'no-messages';
+                            p.textContent = 'No messages yet.';
+                            form ? form.before(p) : messagesSection.appendChild(p);
+                        }
+                    } else {
+                        if (noMsg) noMsg.remove();
+                        if (!thread) {
+                            thread = document.createElement('div');
+                            thread.className = 'thread';
+                            form ? form.before(thread) : messagesSection.appendChild(thread);
+                        }
+                        thread.innerHTML = '';
+                        data.messages.forEach(msg => thread.appendChild(buildBubble(msg, sessionUserId)));
+                        thread.scrollTop = thread.scrollHeight;
+                    }
+
+                    if (form) {
+                        form.querySelector('[name="receiver_id"]').value = withId;
+                        if (textarea) textarea.value = '';
+                    }
+
+                    history.replaceState(null, '', url.pathname + url.search);
+                })
+                .catch(() => showWarning('Failed to load conversation.'));
+        });
+    });
+
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const content = textarea.value.trim();
+        if (!content) return;
+
+        fetch(this.action, { method: 'POST', body: new FormData(this) })
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) {
+                    const errors = {
+                        unauthorized:    'You are not allowed to send messages here.',
+                        invalid_csrf:    'Session expired. Please refresh the page.',
+                        invalid_input:   'Message cannot be empty.',
+                        invalid_method:  'Something went wrong. Please try again.',
+                    };
+                    showWarning(errors[data.error] ?? 'Failed to send message.');
+                    return;
+                }
+
+                let thread = messagesSection.querySelector('.thread');
+                if (!thread) {
+                    const noMsg = messagesSection.querySelector('.no-messages');
+                    if (noMsg) noMsg.remove();
+                    thread = document.createElement('div');
+                    thread.className = 'thread';
+                    form.before(thread);
+                }
+
+                const bubble = buildBubble({ sender_id: data.sender_id, content: data.content, created_at: data.created_at }, sessionUserId);
+                thread.appendChild(bubble);
+                thread.scrollTop = thread.scrollHeight;
+
+                textarea.value = '';
+            })
+            .catch(() => showWarning('Failed to send message.'));
+    });
+
+    const thread = messagesSection?.querySelector('.thread');
+    if (thread) thread.scrollTop = thread.scrollHeight;
+}
+
+initMessages();
+
 /*---------------Class History Toggle---------------*/
 
 function initClassHistoryToggle() {
