@@ -1,7 +1,7 @@
-<?php function output_main() { ?>
+<?php function output_main($zones) { ?>
     <main>
         <?php output_hero(); ?>
-        <?php output_zones(); ?>
+        <?php output_zones($zones); ?>
         <?php output_room(); ?>
     </main>
 <?php } ?>
@@ -26,57 +26,31 @@
     </div>
 <?php } ?>
 
-<?php function output_zones() { ?>
+<?php function output_zones($zones) { ?>
     <div class="training-zones">
         <h1>PHOENIXFORCE Training Zones</h1>
         <div class="wrapper">
             <button class="slider-btn prev" aria-label="Previous zone"><</button>
             <section class="card-grid">
-                <?php output_zone_card('Booty', 'booty.jpg', ['Glutes', 'Back leg'],
-                    "Celebrate your feminine shape! In this area, you'll find equipment
-                    specially designed to tone the muscles that define
-                    the female silhouette - with machines like the Climber and Booty Builder, you have
-                    everything you need to strengthen
-                    your core, glutes, and legs."); ?>
-                <?php output_zone_card('Core', 'core.jpg', ['Abs', 'Lumbar Muscle'],
-                    "Core Training is about much more than just a six-pack. It is the
-                    foundation of your entire physical performance. A
-                    strong core acts as the central link in a chain connecting your upper and lower body,
-                    ensuring every movement you make
-                    is powerful, stable, and efficient."); ?>
-                <?php output_zone_card('Power', 'power.jpg', ['All body'],
-                    "As they say, \"No Pain, No Gain\" - this is the training zone for
-                    heavier loads and broader muscle groups, equipped with
-                    plate-loaded machines, benches, dumbbells, and multi-stations."); ?>
-                <?php output_zone_card('Cables', 'cables.jpg', ['All body'],
-                    "Your body is a powerful machine - here you'll find equipment where
-                    it's your body that controls and defines the
-                    strength, rhythm, and intensity of the workout."); ?>
-                <?php output_zone_card('Cardio', 'cardio.jpg', ['All body', 'Resistance'],
-                    "Run without limits or cycle as far as your motivation takes you - in this
-                    area, you'll find everything you need for your
-                    cardio workout, from treadmills to ellipticals, including upright and recumbent bikes."); ?>
+                <?php foreach ($zones as $zone) { ?>
+                    <?php output_zone_card($zone); ?>
+                <?php } ?>
             </section>
             <button class="slider-btn next" aria-label="Next zone">></button>
         </div>
     </div>
 <?php } ?>
 
-<?php function output_zone_card($name, $img, $muscles, $description) { ?>
-    <article class="class-card">
+<?php function output_zone_card($zone) { ?>
+    <a href="equipment.php#zone-<?= $zone->id ?>" class="class-card">
         <div class="thumbnail">
-            <img src="../../database/images/zones/<?= $img ?>" alt="picture">
+            <img src="../../database/images/zones/<?= strtolower($zone->zone_name) ?>.jpg" alt="<?= htmlspecialchars($zone->zone_name) ?>">
         </div>
         <div class="body">
-            <h2 class="title"><?= $name ?></h2>
-            <ul class="info">
-                <?php foreach ($muscles as $muscle) { ?>
-                    <li><?= $muscle ?></li>
-                <?php } ?>
-            </ul>
-            <p class="description"><?= $description ?></p>
+            <h2 class="title"><?= htmlspecialchars($zone->zone_name) ?></h2>
+            <p class="description"><?= htmlspecialchars($zone->description) ?></p>
         </div>
-    </article>
+    </a>
 <?php } ?>
 
 <?php function output_room() { ?>

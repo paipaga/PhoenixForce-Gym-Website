@@ -20,7 +20,14 @@
         $all = User::getAll($db);
         $members = array_filter($all, fn($u) => !in_array($u->id, $trainerIds));
         $users = array_merge($trainers, array_values($members));
-        $deleted_users = User::getDeleted($db);
+
+        $deletedTrainers = Trainer::getAllDeleted($db);
+        $deletedTrainerIds = array_map(fn($t) => $t->id, $deletedTrainers);
+        $deletedMembers = array_filter(
+            User::getDeleted($db),
+            fn($u) => !in_array($u->id, $deletedTrainerIds)
+        );
+        $deleted_users = array_merge($deletedTrainers, array_values($deletedMembers));
     } else {
         $users = $trainers;
     }
