@@ -13,14 +13,14 @@
         exit;
     }
 
-    $user = Trainer::getByUserId($db, $_GET['user_id']) ?? User::getById($db, $_GET['user_id']);
+    $isAdmin = $_SESSION['is_admin'];
+    $user = Trainer::getByUserId($db, $_GET['user_id']) ?? ($isAdmin ? User::getByIdAny($db, $_GET['user_id']) : User::getById($db, $_GET['user_id']));
     if (!$user) {
         header('Location: main.php');
         exit;
     }
 
     $isOwner = $_SESSION['user_id'] === $user->id;
-    $isAdmin = $_SESSION['is_admin'];
     $isTrainer = Trainer::getByUserId($db, $_SESSION['user_id']) !== null;
 
     if (!$isOwner && !$isAdmin && !$isTrainer && !($user instanceof Trainer)) {

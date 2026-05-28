@@ -20,11 +20,12 @@
         $all = User::getAll($db);
         $members = array_filter($all, fn($u) => !in_array($u->id, $trainerIds));
         $users = array_merge($trainers, array_values($members));
+        $deleted_users = User::getDeleted($db);
     } else {
         $users = $trainers;
     }
 
     start_html($isAdmin ? 'Members' : 'Trainers', 'members');
-    output_members($users, $isAdmin);
+    output_members($users, $isAdmin, $deleted_users);
     end_html();
 ?>

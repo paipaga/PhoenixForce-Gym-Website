@@ -564,6 +564,32 @@
     left: 0.7rem;
 }
 
+/* Deleted user card */
+
+.user-card.deleted,
+.info-box.deleted {
+    border-color: var(--color-advanced) !important;
+}
+
+.user-card.deleted::after,
+.info-box.deleted::after {
+    content: 'Deleted';
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg-advanced);
+    border-radius: 1rem;
+    opacity: 0.4;
+    
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.2em;
+    color: var(--color-advanced);
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
 /*Review Card*/
 
 .review-card {
@@ -810,6 +836,21 @@
 
 .popUp .body h2 {
     color: var(--color-advanced);
+}
+
+.recover.popUp .body h2 {
+    color: var(--color-begginer);
+}
+
+.btn.success {
+    background-color: var(--color-bg-begginer);
+    color: var(--color-begginer);
+    border-color: var(--color-begginer);
+}
+
+.btn.success:hover {
+    background-color: #163d24;
+    color: #6ee89a;
 }
 
 .popUp .body p strong {

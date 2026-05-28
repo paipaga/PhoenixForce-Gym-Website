@@ -385,7 +385,7 @@ initCreateClass();
 /*---------------Delete Pop-up---------------*/
 
 function initDeletePopup() {
-    const popup = document.querySelector('.delete.popUp');
+    const popup = document.querySelector('.delete.popUp, .recover.popUp');
     const toggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
     if (!popup || !toggle) return;
 
