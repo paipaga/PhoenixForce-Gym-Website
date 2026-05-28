@@ -279,7 +279,7 @@
                     try {
                         $db = getDatabaseConnection();
 
-                        $targetUser = User::getById($db, $targetId);
+                        $targetUser = User::getByIdAny($db, $targetId);
                         if ($targetUser && $targetUser->isAdmin) {
                             jsonResponse([
                                 'success' => false,
@@ -310,6 +310,27 @@
                             'success' => false,
                             'error' => 'server_error'
                         ], 500);
+                    }
+                    break;
+
+                case 'recover':
+                    if (!($_SESSION['is_admin'] ?? false)) {
+                        jsonResponse(['success' => false, 'error' => 'unauthorized'], 403);
+                        break;
+                    }
+
+                    $targetId = $_POST['user_id'] ?? '';
+                    if (!$targetId || $targetId === $_SESSION['user_id']) {
+                        jsonResponse(['success' => false, 'error' => 'invalid_target'], 400);
+                        break;
+                    }
+
+                    try {
+                        $db = getDatabaseConnection();
+                        User::recover($db, $targetId);
+                        jsonResponse(['success' => true, 'redirect' => 'profile.php?user_id=' . urlencode($targetId)]);
+                    } catch (PDOException $e) {
+                        jsonResponse(['success' => false, 'error' => 'server_error'], 500);
                     }
                     break;
 

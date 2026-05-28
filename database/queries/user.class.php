@@ -11,6 +11,7 @@ class User {
     public string $phone;
     public string $password;
     public bool $isAdmin;
+    public bool $isDeleted;
 
     public function __construct(
         string $id, string $username, string $name, string $birthday,
@@ -24,13 +25,13 @@ class User {
         $this->phone = $phone;
         $this->password = $password;
         $this->isAdmin = $isAdmin;
+        $this->isDeleted = 0;
     }
 
     private static function fromRow(array $row): self {
-        return new self(
-            $row['id'], $row['username'], $row['name'], $row['birthday'],
-            $row['email'], $row['phone'], $row['password'], (bool) $row['is_admin']
-        );
+        $user = new self($row['id'], $row['username'], $row['name'], $row['birthday'], $row['email'], $row['phone'], $row['password'], (bool) $row['is_admin']);
+        $user->isDeleted = (bool) $row['deleted'];
+        return $user;
     }
 
     static function add(PDO $db, array $data): self {
@@ -58,8 +59,26 @@ class User {
         return $users;
     }
 
+    static function getDeleted(PDO $db): array {
+        $stmt = $db->prepare('SELECT * FROM users WHERE deleted = 1 ORDER BY name');
+        $stmt->execute();
+
+        $users = [];
+        while ($row = $stmt->fetch()) {
+            $users[] = self::fromRow($row);
+        }
+        return $users;
+    }
+
     static function getById(PDO $db, string $id): ?self {
         $stmt = $db->prepare('SELECT * FROM users WHERE id = ? AND deleted = 0');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        return $row ? self::fromRow($row) : null;
+    }
+
+    static function getByIdAny(PDO $db, string $id): ?self {
+        $stmt = $db->prepare('SELECT * FROM users WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         return $row ? self::fromRow($row) : null;
@@ -81,6 +100,10 @@ class User {
         $db->prepare('UPDATE users SET deleted = 1 WHERE id = ?')->execute([$id]);
     }
 
+    static function recover(PDO $db, string $id): void {
+        $db->prepare('UPDATE users SET deleted = 0 WHERE id = ?')->execute([$id]);
+    }
+
     static function setAdmin(PDO $db, string $id, bool $isAdmin): void {
         $db->prepare('UPDATE users SET is_admin = ? WHERE id = ?')->execute([$isAdmin ? 1 : 0, $id]);
     }
@@ -91,7 +114,11 @@ class User {
     }
 
     public function isAdmin() {
-        return this->isAdmin == 1;
+        return $this->isAdmin == 1;
+    }
+
+    public function isDeleted() {
+        return $this->isDeleted == 1;
     }
 }
 ?>

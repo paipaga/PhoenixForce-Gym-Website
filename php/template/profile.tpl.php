@@ -23,14 +23,23 @@
         </section>
 
         <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-            <div class="delete popUp">
+            <div class="<?= $user->isDeleted() ? 'recover' : 'delete' ?> popUp">
                 <div class="body">
-                    <h2>Delete Account</h2>
-                    <p>This will permanently delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data. This cannot be undone.</p>
-                    <div class="actions">
-                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="confirm">Delete</button>
-                    </div>
+                    <?php if ($user->isDeleted()) { ?>
+                        <h2>Recover Account</h2>
+                        <p>This will recover <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data.</p>
+                        <div class="actions">
+                            <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                            <button type="button" class="btn success" id="confirm">Recover</button>
+                        </div>
+                    <?php } else { ?>
+                        <h2>Delete Account</h2>
+                        <p>This will delete <strong><?= htmlspecialchars($user->name) ?></strong>'s account and all associated data.</p>
+                        <div class="actions">
+                            <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                            <button type="button" class="btn danger" id="confirm">Delete</button>
+                        </div>
+                    <?php } ?>
                 </div>
             </div>
         <?php } ?>
@@ -38,7 +47,7 @@
 <?php } ?>
 
 <?php function output_profile_info($user, $db, $isAdmin) { ?>
-    <div class="info-box">
+    <div class="info-box <?= ($isAdmin && $user->isDeleted()) ? 'deleted' : '' ?>">
         <?php if ($isAdmin && $user->isAdmin) { ?>
             <i class="ti ti-crown admin-crown"></i>
         <?php } ?>
@@ -216,11 +225,11 @@
             </button>
             <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
                 <form method="post" action="../api/api_user.php" id="delete-form">
-                    <input type="hidden" name="post_action" value="delete">
+                    <input type="hidden" name="post_action" value="<?= $user->isDeleted() ? 'recover' : 'delete' ?>">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                    <button type="button" class="item danger" id="delete-toggle">
-                        <i class="ti ti-trash"></i> Delete Profile
+                    <button type="button" class="item <?= $user->isDeleted() ? '' : 'danger' ?>" id="delete-toggle">
+                        <i class="ti ti-<?= $user->isDeleted() ? 'restore' : 'trash' ?>"></i> <?= $user->isDeleted() ? 'Recover Profile' : 'Delete Profile' ?>
                     </button>
                 </form>
             <?php } ?>
