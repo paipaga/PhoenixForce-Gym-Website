@@ -689,6 +689,10 @@
     background: var(--color-border);
 }
 
+.dropdown.menu .item.safe {
+    color: var(--color-begginer)
+}
+
 .dropdown.menu .item.danger {
     color: var(--color-danger);
 }

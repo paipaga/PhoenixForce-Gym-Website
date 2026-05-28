@@ -228,7 +228,7 @@
                     <input type="hidden" name="post_action" value="<?= $user->isDeleted() ? 'recover' : 'delete' ?>">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                    <button type="button" class="item <?= $user->isDeleted() ? '' : 'danger' ?>" id="delete-toggle">
+                    <button type="button" class="item <?= $user->isDeleted() ? 'safe' : 'danger' ?>" id="delete-toggle">
                         <i class="ti ti-<?= $user->isDeleted() ? 'restore' : 'trash' ?>"></i> <?= $user->isDeleted() ? 'Recover Profile' : 'Delete Profile' ?>
                     </button>
                 </form>

@@ -45,6 +45,22 @@ class Trainer extends User {
         return $trainers;
     }
 
+    static function getAllDeleted(PDO $db): array {
+        $stmt = $db->prepare('SELECT users.*, trainers.bio
+                              FROM trainers JOIN users ON users.id = trainers.user_id
+                              WHERE users.deleted = 1
+                              ORDER BY users.name');
+        $stmt->execute();
+
+        $trainers = [];
+        while ($row = $stmt->fetch()) {
+            $trainer = self::fromRow($row);
+            $trainer->isDeleted = true;
+            $trainers[] = $trainer;
+        }
+        return $trainers;
+    }
+
     static function getByUserId(PDO $db, string $userId): ?self {
         $stmt = $db->prepare('SELECT users.*, trainers.bio
                               FROM trainers JOIN users ON users.id = trainers.user_id
