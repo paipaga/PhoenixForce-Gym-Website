@@ -1,9 +1,9 @@
 <?php require_once('../utils/images.php'); ?>
 
-<?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db) { ?>
+<?php function output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db, $messages = [], $conversations = [], $sessionUserId = '') { ?>
     <main>
         <a href="members.php" class="return-btn">&larr;</a>
-        
+
         <section class="profile">
             <header>
                 <h1><?= $isOwner ? 'My Profile' : 'Profile' ?></h1>
@@ -19,6 +19,7 @@
 
             <?php if ($user instanceof Trainer) { ?>
                 <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
+                <?php output_messages($user, $messages, $conversations, $sessionUserId, $isOwner, $db); ?>
             <?php } ?>
         </section>
 
@@ -211,6 +212,52 @@
             </section>
         <?php } ?>
     </div>
+<?php } ?>
+
+<?php function output_messages($trainer, $messages, $conversations, $sessionUserId, $isOwner, $db) { ?>
+    <section class="messages">
+        <h1>Messages</h1>
+
+        <?php if ($isOwner && !empty($conversations)) { ?>
+            <div class="conversations">
+                <?php foreach ($conversations as $conversation) { ?>
+                    <?php $member = User::getByIdAny($db, $conversation['member_id']); if (!$member) continue; ?>
+                    <a href="profile.php?user_id=<?= urlencode($trainer->id) ?>&with=<?= urlencode($conversation['member_id']) ?>"
+                       class="conversation-item <?= ($conversation['member_id'] === ($conversation['active'] ?? '')) ? 'active' : '' ?>">
+                        <img src="<?= getAvatar($member->id) ?>" alt="<?= htmlspecialchars($member->name) ?>">
+                        <span><?= htmlspecialchars($member->name) ?></span>
+                    </a>
+                <?php } ?>
+            </div>
+        <?php } ?>
+
+        <?php if (!empty($messages)) { ?>
+            <div class="thread">
+                <?php foreach ($messages as $msg) { ?>
+                    <div class="bubble <?= $msg->sender_id === $sessionUserId ? 'mine' : 'theirs' ?>">
+                        <p><?= htmlspecialchars($msg->content) ?></p>
+                        <time><?= htmlspecialchars($msg->created_at) ?></time>
+                    </div>
+                <?php } ?>
+            </div>
+        <?php } elseif (!$isOwner || !empty($conversations)) { ?>
+            <p class="no-messages">No messages yet.</p>
+        <?php } ?>
+
+        <?php if ($sessionUserId && ($sessionUserId !== $trainer->id || !empty($conversations))) { ?>
+            <?php $receiverId = $isOwner
+                ? ($conversations[0]['active'] ?? '')
+                : $trainer->id; ?>
+            <?php if ($receiverId) { ?>
+                <form class="message-form" method="post" action="../actions/action_send_message.php">
+                    <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+                    <input type="hidden" name="receiver_id" value="<?= htmlspecialchars($receiverId) ?>">
+                    <textarea name="content" rows="2" placeholder="Write a message…" required></textarea>
+                    <button type="submit" class="btn primary">Send</button>
+                </form>
+            <?php } ?>
+        <?php } ?>
+    </section>
 <?php } ?>
 
 <?php function output_kebab_menu($user, $isAdmin, $isOwner) { ?>
