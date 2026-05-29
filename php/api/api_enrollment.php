@@ -146,7 +146,7 @@
             if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'text/html')) {
                 header('Content-Type: text/html');
                 output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db);
-                
+
             } else {
                 jsonResponse([
                     'success' => true,
