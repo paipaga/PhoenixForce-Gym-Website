@@ -1,68 +1,50 @@
-main > header {
+main > section > header {
     border-top: 1px solid var(--color-border);
-    margin-top: 1em;
 }
 
-main > header:first-child {
-    border-top: none;
+main > section > header h2 {
+    font-size: 2em;
 }
 
-.eq-view {
+.class-card h3 {
+    font-size: 1.5em;
+}
+
+.view {
     display: contents;
 }
 
-.eq-qty {
+.quantity {
     color: var(--color-primary);
-}
-
-.eq-edit {
-    display: none;
-    flex-direction: column;
-    flex-grow: 1;
-    gap: 0.6em;
 }
 
 .class-card.editing .thumbnail {
     display: none;
 }
 
-.class-card.editing .eq-view {
+.class-card.editing .view {
     display: none;
 }
 
-.class-card.editing .eq-edit {
+.class-card.editing .edit {
     display: flex;
 }
 
-.create-thumb-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5em;
-    width: 100%;
-    height: 10em;
-    border-radius: 0.6em;
+.class-card .picture label {
     border: 2px dashed var(--color-border-input);
     background-color: var(--color-bg-card);
     cursor: pointer;
     color: var(--color-text-muted);
     transition: border-color 0.3s ease, background-color 0.3s ease;
-    background-size: cover;
-    background-position: center;
 }
 
-.create-thumb-label:hover {
+.class-card .picture label:hover {
     border-color: var(--color-primary);
     background-color: var(--color-bg-alt);
 }
 
-
-.create-thumb-label.has-preview .placeholder {
+.class-card .picture label.has-preview .placeholder {
     display: none;
-}
-
-.eq-edit footer {
-    margin-top: auto;
 }
 
 .out-of-stock {
@@ -99,12 +81,6 @@ main > header:first-child {
 }
 
 .add-equipment-card .add-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-    min-height: 26em;
     cursor: pointer;
     transition: transform 0.2s ease;
     color: var(--color-text-primary);
@@ -120,15 +96,8 @@ main > header:first-child {
 }
 
 .add-equipment-card .add-placeholder .circle {
-    width: 200px;
-    height: 200px;
-    margin-bottom: 1em;
-    border-radius: 50%;
-    border: 2px dashed var(--color-border-input);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: var(--color-text-muted);
+    border: 2px dashed var(--color-border-input);
     font-size: 3rem;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -139,8 +108,4 @@ main > header:first-child {
 
 .add-equipment-card.editing .add-placeholder {
     display: none;
-}
-
-.add-equipment-card.editing .body {
-    display: flex;
 }

@@ -436,14 +436,14 @@ document.addEventListener('submit', e => {
 /*---------------Equipment Page---------------*/
 
 function initEquipmentCard(card) {
-    card.querySelector('.eq-edit-btn')?.addEventListener('click', () => {
+    card.querySelector('.edit-btn')?.addEventListener('click', () => {
         const kebab = card.querySelector('.kebab');
         kebab.querySelector('.toggle').classList.remove('open');
         kebab.querySelector('.menu').classList.remove('open');
         card.classList.add('editing');
     });
 
-    card.querySelector('.eq-delete-btn')?.addEventListener('click', () => {
+    card.querySelector('.delete-btn')?.addEventListener('click', () => {
         const kebab = card.querySelector('.kebab');
         kebab.querySelector('.toggle').classList.remove('open');
         kebab.querySelector('.menu').classList.remove('open');
@@ -452,15 +452,15 @@ function initEquipmentCard(card) {
         sendAjax(deleteForm, () => card.remove());
     });
 
-    card.querySelector('.eq-cancel-btn')?.addEventListener('click', () => {
+    card.querySelector('.cancel-btn')?.addEventListener('click', () => {
         card.classList.remove('editing');
     });
 
-    const editForm = card.querySelector('.eq-edit:not(.eq-create)');
+    const editForm = card.querySelector('.edit:not(.create)');
     if (!editForm) return;
 
-    const fileInput = editForm.querySelector('[name="equipic"]');
-    const thumbLabel = editForm.querySelector('.create-thumb-label');
+    const fileInput = editForm.querySelector('[name="picture"]');
+    const thumbLabel = editForm.querySelector('.picture label');
     if (fileInput && thumbLabel) {
         setupImagePreview(fileInput, thumbLabel, { mode: 'equipment' });
     }
@@ -486,9 +486,9 @@ function initAddEquipmentCard(addCard) {
         addCard.classList.add('editing');
     });
 
-    const createForm = addCard.querySelector('.eq-create');
-    const fileInput = createForm.querySelector('[name="equipic"]');
-    const thumbLabel = createForm.querySelector('.create-thumb-label');
+    const createForm = addCard.querySelector('.create');
+    const fileInput = createForm.querySelector('[name="picture"]');
+    const thumbLabel = createForm.querySelector('.picture label');
 
     const resetForm = () => {
         createForm.reset();
@@ -498,7 +498,7 @@ function initAddEquipmentCard(addCard) {
         }
     };
 
-    addCard.querySelector('.eq-cancel-btn').addEventListener('click', () => {
+    addCard.querySelector('.cancel-btn').addEventListener('click', () => {
         addCard.classList.remove('editing');
         resetForm();
     });

@@ -61,8 +61,8 @@
                     'quantity' => $quantity,
                 ]);
 
-                if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {
-                    $tmp = $_FILES['equipic']['tmp_name'];
+                if (isset($_FILES['picture']) && $_FILES['picture']['error'] === 0) {
+                    $tmp = $_FILES['picture']['tmp_name'];
                     $img = @imagecreatefromjpeg($tmp)
                         ?: @imagecreatefrompng($tmp)
                         ?: @imagecreatefromgif($tmp);
@@ -150,8 +150,8 @@
                     'quantity' => $quantity,
                 ]);
 
-                if (isset($_FILES['equipic']) && $_FILES['equipic']['error'] === 0) {
-                    $tmp = $_FILES['equipic']['tmp_name'];
+                if (isset($_FILES['picture']) && $_FILES['picture']['error'] === 0) {
+                    $tmp = $_FILES['picture']['tmp_name'];
                     $img = @imagecreatefromjpeg($tmp)
                         ?: @imagecreatefrompng($tmp)
                         ?: @imagecreatefromgif($tmp);
