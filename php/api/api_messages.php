@@ -26,17 +26,6 @@
 
     $db = getDatabaseConnection();
 
-    $isTrainer = Trainer::getByUserId($db, $sessionUserId);
-
-    if ($isTrainer === null) {
-        echo json_encode([
-            'success' => false,
-            'error' => 'unauthorized',
-            'message' => 'You are not allowed to send messages here.'
-        ]);
-        exit;
-    }
-
     $messages = Message::getThread($db, $sessionUserId, $withId);
 
     echo json_encode([
