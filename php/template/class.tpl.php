@@ -50,8 +50,8 @@
                     <h2>Delete Review</h2>
                     <p>Are you sure you want to permanently delete this review? This cannot be undone.</p>
                     <div class="actions">
-                        <button type="button" class="btn secondary" id="review-cancel">Cancel</button>
-                        <button type="button" class="btn danger" id="review-confirm">Delete</button>
+                        <button type="button" class="btn secondary" id="cancel">Cancel</button>
+                        <button type="button" class="btn danger" id="confirm">Delete</button>
                     </div>
                 </div>
             </div>
@@ -274,7 +274,7 @@
 
         <?php if ($canReview) { ?>
             <form method="post" action="../api/api_class_reviews.php">
-                <input type="hidden" name="post_action" value="create">
+                <input type="hidden" name="_method" value="POST">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= $class->id ?>">
                 <header>
@@ -314,12 +314,12 @@
                             <div class="meta">
                                 <span class="date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
-                                    <form method="post" action="../api/api_class_reviews.php" class="delete-review-form">
-                                        <input type="hidden" name="post_action" value="delete">
+                                    <form method="post" action="../api/api_class_reviews.php" class="delete-review-form" data-popup=".delete-review.popUp">
+                                        <input type="hidden" name="_method" value="DELETE">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">
                                         <input type="hidden" name="class_id" value="<?= $class->id ?>">
-                                        <button type="button" class="btn danger delete-btn" title="Delete review">
+                                        <button type="submit" class="btn danger delete-btn" title="Delete review">
                                             <i class="ti ti-trash"></i>
                                         </button>
                                     </form>

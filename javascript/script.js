@@ -314,12 +314,12 @@ initRegisterPage();
 
 function initProfile() {
     const deleteForm = document.querySelector('#delete-form');
-    if (deleteForm) {
-        const userId = deleteForm.querySelector('[name="user_id"]').value;
+    const deleteUserId = deleteForm?.querySelector('[name="user_id"]')?.value;
+    if (deleteForm && deleteUserId) {
         document.querySelector('#delete-toggle')?.addEventListener('click', e => {
             e.preventDefault();
             sendAjax(deleteForm, () =>
-                fetchAndReplace('../api/api_user.php?user_id=' + encodeURIComponent(userId), document.querySelector('main'), initProfile)
+                fetchAndReplace('../api/api_user.php?user_id=' + encodeURIComponent(deleteUserId), document.querySelector('main'), initProfile)
             );
         });
     }
@@ -474,39 +474,11 @@ function reviewsFetch(form) {
 }
 
 document.addEventListener('submit', e => {
-    const form = e.target.closest('.reviews > form');
+    const form = e.target.closest('.reviews > form, .delete-review-form');
     if (!form) return;
     e.preventDefault();
     reviewsFetch(form);
 });
-
-function initReviewDeletePopup() {
-    const popup = document.querySelector('.delete-review.popUp');
-    if (!popup) return;
-
-    let pendingForm = null;
-
-    const { open } = createPopup(popup, {
-        cancelSel: '#review-cancel',
-        confirmSel: '#review-confirm',
-        onClose: () => { pendingForm = null; },
-        onConfirm: close => {
-            if (!pendingForm) return;
-            const form = pendingForm;
-            close();
-            reviewsFetch(form);
-        },
-    });
-
-    document.addEventListener('click', e => {
-        const btn = e.target.closest('.delete-btn');
-        if (!btn) return;
-        pendingForm = btn.closest('.delete-review-form');
-        open();
-    });
-}
-
-initReviewDeletePopup();
 
 /*---------------Equipment Page---------------*/
 
@@ -530,37 +502,28 @@ function initEquipmentCard(card) {
         card.classList.remove('editing');
     });
 
-    const form = card.querySelector('.eq-edit:not(.eq-create)');
-    if (!form) return;
+    const editForm = card.querySelector('.eq-edit:not(.eq-create)');
+    if (!editForm) return;
 
-    const fileInput = form.querySelector('[name="equipic"]');
-    const thumbLabel = form.querySelector('.create-thumb-label');
+    const fileInput = editForm.querySelector('[name="equipic"]');
+    const thumbLabel = editForm.querySelector('.create-thumb-label');
     if (fileInput && thumbLabel) {
         setupImagePreview(fileInput, thumbLabel, { mode: 'equipment' });
     }
 
-    form.addEventListener('submit', function (e) {
+    editForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const id = card.dataset.id;
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    fetchHtml('../api/api_equipment_card.php?id=' + encodeURIComponent(id))
-                        .then(html => {
-                            if (!html) return;
-                            const tmp = document.createElement('div');
-                            tmp.innerHTML = html.trim();
-                            const newCard = tmp.firstElementChild;
-                            card.replaceWith(newCard);
-                            initEquipmentCard(newCard);
-                        })
-                        .catch(() => showWarning('Failed to refresh equipment.'));
-                } else {
-                    showWarning(data.message ?? 'Failed to save changes.');
+        sendAjax(this, () => {
+            fetchAndReplace(
+                '../api/api_equipment_card.php?id=' + encodeURIComponent(id),
+                card,
+                () => {
+                    const newCard = document.querySelector('.class-card[data-id="' + id + '"]');
+                    if (newCard) initEquipmentCard(newCard);
                 }
-            })
-            .catch(() => showWarning('Failed to save changes.'));
+            );
+        });
     });
 }
 
@@ -569,12 +532,12 @@ function initAddEquipmentCard(addCard) {
         addCard.classList.add('editing');
     });
 
-    const form = addCard.querySelector('.eq-create');
-    const fileInput = form.querySelector('[name="equipic"]');
-    const thumbLabel = form.querySelector('.create-thumb-label');
+    const createForm = addCard.querySelector('.eq-create');
+    const fileInput = createForm.querySelector('[name="equipic"]');
+    const thumbLabel = createForm.querySelector('.create-thumb-label');
 
     const resetForm = () => {
-        form.reset();
+        createForm.reset();
         if (thumbLabel) {
             thumbLabel.style.backgroundImage = '';
             thumbLabel.classList.remove('has-preview');
@@ -590,28 +553,22 @@ function initAddEquipmentCard(addCard) {
         setupImagePreview(fileInput, thumbLabel, { mode: 'equipment' });
     }
 
-    form.addEventListener('submit', function (e) {
+    createForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    fetchHtml('../api/api_equipment_card.php?id=' + encodeURIComponent(data.id))
-                        .then(html => {
-                            if (!html) return;
-                            const tmp = document.createElement('div');
-                            tmp.innerHTML = html.trim();
-                            const newCard = tmp.firstElementChild;
-                            addCard.parentNode.insertBefore(newCard, addCard);
-                            initEquipmentCard(newCard);
-                            resetForm();
-                            addCard.classList.remove('editing');
-                        })
-                        .catch(() => showWarning('Failed to create equipment.'));
-                } else {
-                    showWarning(data.message ?? 'Failed to create equipment.');
+        sendAjax(this, data => {
+            const placeholder = document.createElement('div');
+            addCard.parentNode.insertBefore(placeholder, addCard);
+            addCard.classList.remove('editing');
+            resetForm();
+            fetchAndReplace(
+                '../api/api_equipment_card.php?id=' + encodeURIComponent(data.id),
+                placeholder,
+                () => {
+                    const newCard = document.querySelector('.class-card[data-id="' + data.id + '"]');
+                    if (newCard) initEquipmentCard(newCard);
                 }
-            });
+            );
+        });
     });
 }
 
