@@ -888,10 +888,10 @@ function initClassHistoryToggle() {
     const classMain = document.querySelector('main.class');
     if (!classMain) return;
 
-    const backToList  = classMain.querySelector(':scope > .return-btn');
+    const backToList = classMain.querySelector(':scope > .return-btn');
     const description = classMain.querySelector('.description');
-    const historyEl   = classMain.querySelector('.history');
-    const showBtn     = description?.querySelector('.history-link');
+    const historyEl = classMain.querySelector('.history');
+    const showBtn = description?.querySelector('.history-link');
     if (!showBtn || !historyEl || !backToList) return;
 
     let inHistoryView = false;
