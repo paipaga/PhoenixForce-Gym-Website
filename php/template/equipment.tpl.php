@@ -10,8 +10,8 @@
                 </div>
             </div>
         </div>
-        <button type="button" class="popUp-toggle" style="display:none"></button>
-        <form method="post" action="../actions/action_delete_equipment.php" id="delete-form">
+        <form method="post" action="../api/api_equipment.php" id="delete-form" data-popup=".delete.popUp">
+            <input type="hidden" name="_method" value="DELETE">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="id" id="eq-delete-id" value="">
         </form>
@@ -40,7 +40,8 @@
                             <h2>Add Equipment</h2>
                         </div>
                         <div class="body">
-                            <form class="eq-edit eq-create" action="../actions/action_create_equipment.php" method="post">
+                            <form class="eq-edit eq-create" action="../api/api_equipment.php" method="post">
+                                <input type="hidden" name="_method" value="POST">
                                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                 <input type="hidden" name="zone_id" value="<?= $zone->id ?>">
                                 <div class="create-thumb">
@@ -113,7 +114,8 @@
             </div>
 
             <?php if ($isAdmin) { ?>
-                <form class="eq-edit" action="../actions/action_update_equipment.php" method="post">
+                <form class="eq-edit" action="../api/api_equipment.php" method="post">
+                    <input type="hidden" name="_method" value="PUT">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="id" value="<?= $item->id ?>">
                     <div class="create-thumb">

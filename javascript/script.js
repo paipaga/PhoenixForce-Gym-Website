@@ -169,47 +169,6 @@ document.addEventListener('submit', e => {
         .catch(() => showWarning('Failed to log out. Please try again.'));
 });
 
-
-/*---------------Delete Pop-up---------------*/
-
-function initDeletePopup() {
-    const popup = document.querySelector('.delete.popUp, .recover.popUp');
-    const toggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
-    if (!popup || !toggle) return;
-
-    const deleteForm = document.querySelector('#delete-form');
-    if (deleteForm?.dataset.popup) return;
-
-    const { open } = createPopup(popup, {
-        cancelSel: '#cancel',
-        confirmSel: '#confirm',
-        onConfirm: close => {
-            fetch(deleteForm.action, { method: 'POST', body: new FormData(deleteForm) })
-                .then(r => r.json())
-                .then(data => {
-                    if (data.success) {
-                        if (data.redirect) {
-                            window.location.href = data.redirect;
-                        } else {
-                            const id = document.querySelector('#eq-delete-id')?.value;
-                            if (id) document.querySelector(`.class-card[data-id="${id}"]`)?.remove();
-                            close();
-                        }
-                    } else {
-                        close();
-                        showWarning(data.message ?? 'Something went wrong. Please try again.');
-                    }
-                })
-                .catch(() => showWarning('Something went wrong. Please try again.'));
-        },
-    });
-
-    toggle.addEventListener('click', open);
-}
-
-initDeletePopup();
-
-
 /*---------------Main Page---------------*/
 
 function initZoneSlider() {
@@ -467,7 +426,7 @@ function reviewsFetch(form) {
     const classId = new FormData(form).get('class_id');
     sendAjax(form, () =>
         fetchAndReplace(
-            '../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId),
+            '../api/api_reviews.php?class_id=' + encodeURIComponent(classId),
             document.querySelector('.reviews')
         )
     );
@@ -494,8 +453,9 @@ function initEquipmentCard(card) {
         const kebab = card.querySelector('.kebab');
         kebab.querySelector('.toggle').classList.remove('open');
         kebab.querySelector('.menu').classList.remove('open');
-        document.querySelector('#eq-delete-id').value = card.dataset.id;
-        document.querySelector('.popUp-toggle').click();
+        const deleteForm = document.querySelector('#delete-form');
+        deleteForm.querySelector('[name="id"]').value = card.dataset.id;
+        sendAjax(deleteForm, () => card.remove());
     });
 
     card.querySelector('.eq-cancel-btn')?.addEventListener('click', () => {
@@ -516,7 +476,7 @@ function initEquipmentCard(card) {
         const id = card.dataset.id;
         sendAjax(this, () => {
             fetchAndReplace(
-                '../api/api_equipment_card.php?id=' + encodeURIComponent(id),
+                '../api/api_equipment.php?id=' + encodeURIComponent(id),
                 card,
                 () => {
                     const newCard = document.querySelector('.class-card[data-id="' + id + '"]');
@@ -561,7 +521,7 @@ function initAddEquipmentCard(addCard) {
             addCard.classList.remove('editing');
             resetForm();
             fetchAndReplace(
-                '../api/api_equipment_card.php?id=' + encodeURIComponent(data.id),
+                '../api/api_equipment.php?id=' + encodeURIComponent(data.id),
                 placeholder,
                 () => {
                     const newCard = document.querySelector('.class-card[data-id="' + data.id + '"]');
