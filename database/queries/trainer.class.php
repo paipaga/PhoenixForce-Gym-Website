@@ -45,7 +45,7 @@ class Trainer extends User {
         return $trainers;
     }
 
-    static function getAllDeleted(PDO $db): array {
+    static function getDeleted(PDO $db): array {
         $stmt = $db->prepare('SELECT users.*, trainers.bio
                               FROM trainers JOIN users ON users.id = trainers.user_id
                               WHERE users.deleted = 1

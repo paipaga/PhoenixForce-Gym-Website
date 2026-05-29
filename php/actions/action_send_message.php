@@ -4,17 +4,17 @@
     require_once('../../database/queries/message.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        echo json_encode(['success' => false, 'error' => 'invalid_method']);
+        echo json_encode(['success' => false, 'error' => 'invalid_method', 'message' => 'Something went wrong. Please try again.']);
         exit;
     }
 
     if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
         exit;
     }
 
     if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
-        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf', 'message' => 'Session expired. Please refresh the page.']);
         exit;
     }
 
@@ -23,7 +23,7 @@
     $content = trim($_POST['content'] ?? '');
 
     if (!$receiverId || !$content) {
-        echo json_encode(['success' => false, 'error' => 'invalid_input']);
+        echo json_encode(['success' => false, 'error' => 'invalid_input', 'message' => 'Message cannot be empty.']);
         exit;
     }
 
@@ -33,7 +33,7 @@
     $trainerIsSender = Trainer::getByUserId($db, $senderId) !== null;
 
     if (!$trainerIsReceiver && !$trainerIsSender) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
         exit;
     }
 

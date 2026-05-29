@@ -30,13 +30,13 @@
     <div class="training-zones">
         <h1>PHOENIXFORCE Training Zones</h1>
         <div class="wrapper">
-            <button class="slider-btn prev" aria-label="Previous zone"><</button>
+            <button class="slider-btn prev"><</button>
             <section class="card-grid">
                 <?php foreach ($zones as $zone) { ?>
                     <?php output_zone_card($zone); ?>
                 <?php } ?>
             </section>
-            <button class="slider-btn next" aria-label="Next zone">></button>
+            <button class="slider-btn next">></button>
         </div>
     </div>
 <?php } ?>

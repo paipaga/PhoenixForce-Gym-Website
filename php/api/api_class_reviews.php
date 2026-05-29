@@ -8,84 +8,89 @@
     if (!isset($_SESSION['user_id'])) {
         jsonResponse([
             'success' => false,
-            'error' => 'unauthorized'
+            'error' => 'unauthorized',
+            'message' => 'You must be logged in to do this.',
         ], 401);
     }
 
-    switch ($_SERVER['REQUEST_METHOD']) {
+    $method = $_POST['_method'] ?? $_SERVER['REQUEST_METHOD'];
+
+    switch ($method) {
         case 'POST':
             if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'invalid_csrf'
+                    'error' => 'invalid_csrf',
+                    'message' => 'Session expired. Please refresh the page and try again.',
                 ], 403);
                 break;
             }
 
-            $action = $_POST['post_action'] ?? '';
+            $classId = trim($_POST['class_id'] ?? '');
+            $rating = (int) ($_POST['rating'] ?? 0);
+            $comment = trim($_POST['comment'] ?? '');
 
-            switch ($action) {
-                case 'create':
-                    $classId = trim($_POST['class_id'] ?? '');
-                    $rating = (int) ($_POST['rating'] ?? 0);
-                    $comment = trim($_POST['comment'] ?? '');
-
-                    if (!$classId || $rating < 1 || $rating > 5 || $comment === '') {
-                        jsonResponse([
-                            'success' => false,
-                            'error' => 'invalid_input'
-                        ], 400);
-                        break;
-                    }
-
-                    $db = getDatabaseConnection();
-                    Review::add($db, $classId, $_SESSION['user_id'], $rating, $comment);
-
-                    jsonResponse([
-                        'success' => true
-                    ]);
-                    break;
-                
-                case 'delete':
-                    if (!($_SESSION['is_admin'] ?? false)) {
-                        jsonResponse([
-                            'success' => false,
-                            'error' => 'unauthorized'
-                        ], 403);
-                    }
-
-                    $reviewId = (int) ($_POST['review_id'] ?? 0);
-
-                    if (!$reviewId) {
-                        jsonResponse([
-                            'success' => false,
-                            'error' => 'invalid_input'
-                        ], 400);
-                    }
-
-                    $db = getDatabaseConnection();
-                    Review::delete($db, $reviewId);
-
-                    jsonResponse([
-                        'success' => true
-                    ]);
-                    break;
-                
-                default:
-                    jsonResponse([
-                        'success' => false,
-                        'error' => 'invalid_action'
-                    ], 400);
-                    break;
+            if (!$classId || $rating < 1 || $rating > 5 || $comment === '') {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'invalid_input',
+                    'message' => 'Please fill in all required fields correctly.',
+                ], 400);
+                break;
             }
+
+            $db = getDatabaseConnection();
+            Review::add($db, $classId, $_SESSION['user_id'], $rating, $comment);
+
+            jsonResponse([
+                'success' => true
+            ]);
             break;
 
+        case 'DELETE':
+            if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'invalid_csrf',
+                    'message' => 'Session expired. Please refresh the page and try again.',
+                ], 403);
+                break;
+            }
+
+            if (!($_SESSION['is_admin'] ?? false)) {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'unauthorized',
+                    'message' => 'You must be logged in to do this.',
+                ], 403);
+            }
+
+            $reviewId = (int) ($_POST['review_id'] ?? 0);
+
+            if (!$reviewId) {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'invalid_input',
+                    'message' => 'Please fill in all required fields correctly.',
+                ], 400);
+            }
+
+            $db = getDatabaseConnection();
+            Review::delete($db, $reviewId);
+
+            jsonResponse([
+                'success' => true
+            ]);
+            break;
+
+      
         case 'GET':
             $classId = trim($_GET['class_id'] ?? '');
             if (!$classId) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'invalid_input'
+                    'error' => 'invalid_input',
+                    'message' => 'Something went wrong. Please try again.',
                 ], 400);
                 break;
             }
@@ -98,7 +103,8 @@
             if (!$class) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'class_not_found'
+                    'error' => 'class_not_found',
+                    'message' => 'Something went wrong. Please try again.',
                 ], 404);
                 break;
             }
@@ -108,22 +114,39 @@
             $userReview = (!$isAdmin && !$isOwnTrainer) ? Review::getUserReview($db, $classId, $uid) : null;
             $canReview = !$isAdmin && !$isOwnTrainer && !$userReview;
 
-            ob_start();
-            output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin);
-            $html = ob_get_clean();
+            if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'text/html')) {
+                header('Content-Type: text/html');
+                output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin);
 
-            jsonResponse([
-                'success' => true,
-                'data' => [
-                    'html' => $html
-                ]
-            ]);
+            } else {
+                jsonResponse([
+                    'success' => true,
+                    'data' => [
+                        'reviews' => array_map(fn($r) => [
+                            'id' => $r->id,
+                            'user_id' => $r->userId,
+                            'username' => $r->username,
+                            'user_name' => $r->userName,
+                            'rating' => $r->rating,
+                            'comment' => $r->comment,
+                            'created_at' => $r->createdAt,
+                        ], $reviews),
+                        'user_review' => $userReview ? [
+                            'id' => $userReview->id,
+                            'rating' => $userReview->rating,
+                            'comment' => $userReview->comment,
+                        ] : null,
+                        'can_review' => $canReview,
+                    ]
+                ]);
+            }
             break;
 
         default:
             jsonResponse([
                 'success' => false,
-                'error' => 'method_not_allowed'
+                'error' => 'method_not_allowed',
+                'message' => 'Invalid request.',
             ], 405);
             break;
     }

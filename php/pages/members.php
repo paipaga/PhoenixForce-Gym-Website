@@ -16,16 +16,16 @@
     $trainers = Trainer::getAll($db);
 
     if ($isAdmin) {
-        $trainerIds = array_map(fn($t) => $t->id, $trainers);
+        $trainerIds = array_map(fn($trainer) => $trainer->id, $trainers);
         $all = User::getAll($db);
-        $members = array_filter($all, fn($u) => !in_array($u->id, $trainerIds));
+        $members = array_filter($all, fn($user) => !in_array($user->id, $trainerIds));
         $users = array_merge($trainers, array_values($members));
 
-        $deletedTrainers = Trainer::getAllDeleted($db);
-        $deletedTrainerIds = array_map(fn($t) => $t->id, $deletedTrainers);
+        $deletedTrainers = Trainer::getDeleted($db);
+        $deletedTrainerIds = array_map(fn($trainer) => $trainer->id, $deletedTrainers);
         $deletedMembers = array_filter(
             User::getDeleted($db),
-            fn($u) => !in_array($u->id, $deletedTrainerIds)
+            fn($user) => !in_array($user->id, $deletedTrainerIds)
         );
         $deleted_users = array_merge($deletedTrainers, array_values($deletedMembers));
     } else {
