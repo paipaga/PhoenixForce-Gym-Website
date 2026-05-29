@@ -35,19 +35,17 @@
 
     $messages = [];
     $conversations = [];
-    if ($user instanceof Trainer) {
-        if ($isOwner) {
-            $memberIds = Message::getConversations($db, $user->id);
-            $activeWith = $_GET['with'] ?? ($memberIds[0] ?? null);
-            foreach ($memberIds as $mid) {
-                $conversations[] = ['member_id' => $mid, 'active' => $activeWith];
-            }
-            if ($activeWith) {
-                $messages = Message::getThread($db, $user->id, $activeWith);
-            }
-        } else {
-            $messages = Message::getThread($db, $sessionUserId, $user->id);
+    if ($isOwner) {
+        $partnerIds = Message::getConversations($db, $user->id);
+        $activeWith = $_GET['with'] ?? ($partnerIds[0] ?? null);
+        foreach ($partnerIds as $pid) {
+            $conversations[] = ['member_id' => $pid, 'active' => $activeWith];
         }
+        if ($activeWith) {
+            $messages = Message::getThread($db, $user->id, $activeWith);
+        }
+    } elseif ($user instanceof Trainer) {
+        $messages = Message::getThread($db, $sessionUserId, $user->id);
     }
 
     start_html($user->name, 'members');

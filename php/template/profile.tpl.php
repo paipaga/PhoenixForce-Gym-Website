@@ -19,6 +19,8 @@
 
             <?php if ($user instanceof Trainer) { ?>
                 <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
+            <?php } ?>
+            <?php if ($user instanceof Trainer || ($isOwner && !empty($conversations))) { ?>
                 <?php output_messages($user, $messages, $conversations, $sessionUserId, $isOwner, $db); ?>
             <?php } ?>
         </section>
@@ -215,31 +217,36 @@
 <?php } ?>
 
 <?php function output_messages($trainer, $messages, $conversations, $sessionUserId, $isOwner, $db) { ?>
-    <section class="messages">
+    <article class="messages">
         <h1>Messages</h1>
 
         <?php if ($isOwner && !empty($conversations)) { ?>
-            <div class="conversations">
+            <section class="conversations">
                 <?php foreach ($conversations as $conversation) { ?>
                     <?php $member = User::getByIdAny($db, $conversation['member_id']); if (!$member) continue; ?>
-                    <a href="profile.php?user_id=<?= urlencode($trainer->id) ?>&with=<?= urlencode($conversation['member_id']) ?>"
-                       class="conversation-item <?= ($conversation['member_id'] === ($conversation['active'] ?? '')) ? 'active' : '' ?>">
-                        <img src="<?= getAvatar($member->id) ?>" alt="<?= htmlspecialchars($member->name) ?>">
-                        <span><?= htmlspecialchars($member->name) ?></span>
-                    </a>
+                    <div class="conversation-wrapper <?= ($conversation['member_id'] === ($conversation['active'] ?? '')) ? 'active' : '' ?>">
+                        <a href="profile.php?user_id=<?= urlencode($trainer->id) ?>&with=<?= urlencode($conversation['member_id']) ?>"
+                           class="conversation-item">
+                            <img src="<?= getAvatar($member->id) ?>" alt="<?= htmlspecialchars($member->name) ?>">
+                            <span><?= htmlspecialchars($member->name) ?></span>
+                        </a>
+                        <button type="button" class="conversation-delete" data-partner-id="<?= htmlspecialchars($conversation['member_id']) ?>" data-csrf="<?= $_SESSION['csrf'] ?>" aria-label="Delete conversation">
+                            <i class="ti ti-x"></i>
+                        </button>
+                    </div>
                 <?php } ?>
-            </div>
+            </section>
         <?php } ?>
 
         <?php if (!empty($messages)) { ?>
-            <div class="thread">
+            <section class="thread">
                 <?php foreach ($messages as $msg) { ?>
                     <div class="bubble <?= $msg->sender_id === $sessionUserId ? 'mine' : 'theirs' ?>">
                         <p><?= htmlspecialchars($msg->content) ?></p>
                         <time><?= htmlspecialchars($msg->created_at) ?></time>
                     </div>
                 <?php } ?>
-            </div>
+            </section>
         <?php } elseif (!$isOwner || !empty($conversations)) { ?>
             <p class="no-messages">No messages yet.</p>
         <?php } ?>
@@ -252,12 +259,12 @@
                 <form class="message-form" method="post" action="../actions/action_send_message.php">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="receiver_id" value="<?= htmlspecialchars($receiverId) ?>">
-                    <textarea name="content" rows="2" placeholder="Write a message…" required></textarea>
+                    <textarea name="content" placeholder="Write a message…" required></textarea>
                     <button type="submit" class="btn primary">Send</button>
                 </form>
             <?php } ?>
         <?php } ?>
-    </section>
+</article>
 <?php } ?>
 
 <?php function output_kebab_menu($user, $isAdmin, $isOwner) { ?>

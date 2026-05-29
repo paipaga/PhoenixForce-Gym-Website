@@ -18,11 +18,6 @@
 
     $db = getDatabaseConnection();
 
-    if (Trainer::getByUserId($db, $sessionUserId) === null) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
-        exit;
-    }
-
     $messages = Message::getThread($db, $sessionUserId, $withId);
 
     echo json_encode([
