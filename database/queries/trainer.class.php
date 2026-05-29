@@ -32,10 +32,12 @@ class Trainer extends User {
     }
 
     static function getAll(PDO $db): array {
-        $stmt = $db->prepare('SELECT users.*, trainers.bio
-                              FROM trainers JOIN users ON users.id = trainers.user_id
-                              WHERE users.deleted = 0
-                              ORDER BY users.name');
+        $stmt = $db->prepare(
+            'SELECT users.*, trainers.bio
+                FROM trainers JOIN users ON users.id = trainers.user_id
+                    WHERE users.deleted = 0
+                ORDER BY users.name'
+        );
         $stmt->execute();
 
         $trainers = [];
@@ -46,10 +48,12 @@ class Trainer extends User {
     }
 
     static function getDeleted(PDO $db): array {
-        $stmt = $db->prepare('SELECT users.*, trainers.bio
-                              FROM trainers JOIN users ON users.id = trainers.user_id
-                              WHERE users.deleted = 1
-                              ORDER BY users.name');
+        $stmt = $db->prepare(
+            'SELECT users.*, trainers.bio
+                FROM trainers JOIN users ON users.id = trainers.user_id
+                    WHERE users.deleted = 1
+                ORDER BY users.name'
+        );
         $stmt->execute();
 
         $trainers = [];
@@ -62,20 +66,24 @@ class Trainer extends User {
     }
 
     static function getByUserId(PDO $db, string $userId): ?self {
-        $stmt = $db->prepare('SELECT users.*, trainers.bio
-                              FROM trainers JOIN users ON users.id = trainers.user_id
-                              WHERE trainers.user_id = ? AND users.deleted = 0');
+        $stmt = $db->prepare(
+            'SELECT users.*, trainers.bio
+                FROM trainers JOIN users ON users.id = trainers.user_id
+                    WHERE trainers.user_id = ? AND users.deleted = 0'
+        );
         $stmt->execute([$userId]);
+
         $row = $stmt->fetch();
         if (!$row) return null;
         return self::fromRow($row);
     }
 
     static function getByInstanceId(PDO $db, int $instanceId): ?self {
-        $stmt = $db->prepare('SELECT users.*, trainers.bio FROM class_instances
-            JOIN trainers ON trainers.user_id = class_instances.trainer_id
-            JOIN users ON users.id = trainers.user_id
-            WHERE class_instances.id = ?');
+        $stmt = $db->prepare(
+            'SELECT users.*, trainers.bio FROM class_instances
+                JOIN trainers ON trainers.user_id = class_instances.trainer_id
+                JOIN users ON users.id = trainers.user_id
+                    WHERE class_instances.id = ?');
         $stmt->execute([$instanceId]);
         $row = $stmt->fetch();
         return $row ? self::fromRow($row) : null;

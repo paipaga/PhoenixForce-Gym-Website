@@ -23,7 +23,7 @@
 
     $userId = $_SESSION['user_id'] ?? null;
     $isAdmin = $_SESSION['is_admin'] ?? false;
-    $isOwnTrainer = !$isAdmin && $userId && $class->trainer_id === $userId;
+    $isOwnTrainer = $userId && $class->trainer_id === $userId;
 
     $reviews = Review::getByClass($db, $class->id);
     $userReview = ($userId && !$isAdmin && !$isOwnTrainer) ? Review::getUserReview($db, $class->id, $userId) : null;

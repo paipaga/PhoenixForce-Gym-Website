@@ -15,13 +15,13 @@ class Review {
         string $username, string $userName,
         int $rating, string $comment, string $createdAt
     ) {
-        $this->id        = $id;
-        $this->classId   = $classId;
-        $this->userId    = $userId;
-        $this->username  = $username;
-        $this->userName  = $userName;
-        $this->rating    = $rating;
-        $this->comment   = $comment;
+        $this->id = $id;
+        $this->classId = $classId;
+        $this->userId = $userId;
+        $this->username = $username;
+        $this->userName = $userName;
+        $this->rating = $rating;
+        $this->comment = $comment;
         $this->createdAt = $createdAt;
     }
 
@@ -41,10 +41,10 @@ class Review {
     static function getByClass(PDO $db, string $classId): array {
         $stmt = $db->prepare(
             'SELECT r.*, u.username, u.name AS user_name
-             FROM reviews r
-             JOIN users u ON u.id = r.user_id
-             WHERE r.class_id = ?
-             ORDER BY r.created_at DESC'
+                FROM reviews r
+                JOIN users u ON u.id = r.user_id
+                    WHERE r.class_id = ?
+                ORDER BY r.created_at DESC'
         );
         $stmt->execute([$classId]);
         $reviews = [];
@@ -57,9 +57,9 @@ class Review {
     static function getUserReview(PDO $db, string $classId, string $userId): ?self {
         $stmt = $db->prepare(
             'SELECT r.*, u.username, u.name AS user_name
-             FROM reviews r
-             JOIN users u ON u.id = r.user_id
-             WHERE r.class_id = ? AND r.user_id = ?'
+                FROM reviews r
+                JOIN users u ON u.id = r.user_id
+                    WHERE r.class_id = ? AND r.user_id = ?'
         );
         $stmt->execute([$classId, $userId]);
         $row = $stmt->fetch();
@@ -70,7 +70,7 @@ class Review {
         try {
             $stmt = $db->prepare(
                 'INSERT INTO reviews (class_id, user_id, rating, comment, created_at)
-                 VALUES (?, ?, ?, ?, ?)'
+                    VALUES (?, ?, ?, ?, ?)'
             );
             $stmt->execute([$classId, $userId, $rating, $comment, date('Y-m-d H:i:s')]);
             return true;

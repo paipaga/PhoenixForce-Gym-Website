@@ -97,6 +97,17 @@ class User {
     }
 
     static function delete(PDO $db, string $id): void {
+        $today = date('Y-m-d');
+        $now = date('H:i');
+        $db->prepare(
+            'DELETE FROM enrollments
+                WHERE user_id = ?
+                AND instance_id IN (
+                    SELECT id FROM class_instances
+                        WHERE instance_date > ? 
+                        OR (instance_date = ? AND start_time > ?))'
+            )->execute([$id, $today, $today, $now]);
+            
         $db->prepare('UPDATE users SET deleted = 1 WHERE id = ?')->execute([$id]);
     }
 

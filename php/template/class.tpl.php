@@ -73,7 +73,9 @@
                     <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="item">
                         <i class="ti ti-pencil"></i> Edit Class
                     </a>
-                    <form method="post" action="../actions/action_delete_class.php" id="delete-form">
+                    <form method="post" action="../api/api_classes.php" id="delete-form"
+                            data-popup=".delete.popUp">
+                        <input type="hidden" name="_method" value="DELETE">
                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                         <input type="hidden" name="class_id" value="<?= $class->id ?>">
                         <button type="button" class="item danger" id="delete-toggle">
@@ -171,15 +173,17 @@
 
 <?php function output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer) { ?>
     <?php if ($isEnrolled) { ?>
-        <form action="../actions/action_unenroll.php" method="post"
-            class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
+        <form action="../api/api_enrollment.php" method="post"
+                class="enroll-form" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="_method" value="DELETE">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary">Unenroll</button>
         </form>
     <?php } elseif (!$isOwnTrainer) { ?>
-        <form action="../actions/action_enroll.php" method="post"
-            class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
+        <form action="../api/api_enrollment.php" method="post"
+                class="enroll-form" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="_method" value="POST">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary"<?php if ($slot->spotsLeft == 0) echo ' disabled'; ?>>
@@ -229,7 +233,7 @@
                 $enrolledIds = array_column($attendees, 'id');
                 $enrollable = [];
                 foreach (User::getAll($db) as $user) {
-                    if (in_array($u->id, $enrolledIds)) continue;
+                    if (in_array($user->id, $enrolledIds)) continue;
                     if ($user->id === $trainerId) continue;
                     if ($user->id === $userId) continue;
                     $enrollable[] = ['id' => $user->id, 'name' => $user->name];
@@ -275,7 +279,7 @@
         <?php } ?>
 
         <?php if ($canReview) { ?>
-            <form method="post" action="../api/api_class_reviews.php">
+            <form method="post" action="../api/api_reviews.php">
                 <input type="hidden" name="_method" value="POST">
                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                 <input type="hidden" name="class_id" value="<?= $class->id ?>">
@@ -316,7 +320,7 @@
                             <div class="meta">
                                 <span class="date"><?= date('d M Y · H:i', strtotime($review->createdAt)) ?></span>
                                 <?php if ($isAdmin) { ?>
-                                    <form method="post" action="../api/api_class_reviews.php" class="delete-review-form" data-popup=".delete-review.popUp">
+                                    <form method="post" action="../api/api_reviews.php" class="delete-review-form" data-popup=".delete-review.popUp">
                                         <input type="hidden" name="_method" value="DELETE">
                                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                                         <input type="hidden" name="review_id" value="<?= $review->id ?>">

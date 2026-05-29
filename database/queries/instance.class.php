@@ -35,8 +35,8 @@ class ClassInstance {
                 ) AS max_enrolled
                 FROM class_instances ci
                 WHERE ci.class_id = ?
-                  AND (ci.instance_date > ?
-                      OR (ci.instance_date = ? AND ci.start_time > ?))'
+                    AND (ci.instance_date > ?
+                    OR (ci.instance_date = ? AND ci.start_time > ?))'
             );
         $stmt->execute([$classId, $today, $today, $now]);
         return $stmt->fetch();
@@ -44,7 +44,7 @@ class ClassInstance {
 
     static function generateForAll(PDO $db): void {
         $days = ['monday' => 1, 'tuesday' => 2, 'wednesday' => 3, 'thursday' => 4,
-                 'friday' => 5, 'saturday' => 6, 'sunday' => 7];
+                    'friday' => 5, 'saturday' => 6, 'sunday' => 7];
 
         $today = date('Y-m-d');
         $now = date('H:i');
@@ -90,34 +90,34 @@ class ClassInstance {
 
     static function deleteFutureByClass(PDO $db, string $classId): void {
         $today = date('Y-m-d');
-        $now   = date('H:i');
+        $now = date('H:i');
         $db->prepare(
             'DELETE FROM class_instances
-             WHERE class_id = ?
-               AND (instance_date > ?
-                   OR (instance_date = ? AND start_time > ?))'
+                WHERE class_id = ?
+                AND (instance_date > ?
+                    OR (instance_date = ? AND start_time > ?))'
         )->execute([$classId, $today, $today, $now]);
     }
 
     static function deleteFutureBySlot(PDO $db, string $classId, string $weekday, string $startTime): void {
         $dayMap = ['sunday'=>0,'monday'=>1,'tuesday'=>2,'wednesday'=>3,'thursday'=>4,'friday'=>5,'saturday'=>6];
         $dayNum = $dayMap[$weekday] ?? -1;
-        $today  = date('Y-m-d');
-        $now    = date('H:i');
+        $today = date('Y-m-d');
+        $now = date('H:i');
         $db->prepare(
             'DELETE FROM class_instances
-             WHERE class_id = ?
-               AND start_time = ?
-               AND CAST(strftime(\'%w\', instance_date) AS INTEGER) = ?
-               AND (instance_date > ?
-                   OR (instance_date = ? AND start_time > ?))'
+                WHERE class_id = ?
+                    AND start_time = ?
+                    AND CAST(strftime(\'%w\', instance_date) AS INTEGER) = ?
+                    AND (instance_date > ?
+                    OR (instance_date = ? AND start_time > ?))'
         )->execute([$classId, $startTime, $dayNum, $today, $today, $now]);
     }
 
     static function getById(PDO $db, int $id): ?self {
         $stmt = $db->prepare(
             'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
-             FROM class_instances WHERE id = ?'
+                FROM class_instances WHERE id = ?'
         );
         $stmt->execute([$id]);
         $row = $stmt->fetch();
@@ -137,8 +137,8 @@ class ClassInstance {
             'SELECT u.id, u.username, u.name
                 FROM enrollments e
                 JOIN users u ON u.id = e.user_id
-                WHERE e.instance_id = ?
-                ORDER BY e.enrolled_at'
+                    WHERE e.instance_id = ?
+                    ORDER BY e.enrolled_at'
         );
         $stmt->execute([$instanceId]);
         return $stmt->fetchAll();
@@ -146,8 +146,8 @@ class ClassInstance {
 
     static function getPastByClass(PDO $db, string $classId): array {
         $today = date('Y-m-d');
-        $now   = date('H:i');
-        $stmt  = $db->prepare(
+        $now = date('H:i');
+        $stmt = $db->prepare(
             'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
                 FROM class_instances
                 WHERE class_id = ?
@@ -165,13 +165,13 @@ class ClassInstance {
         $today = date('Y-m-d');
         $now = date('H:i');
         $db->prepare(
-                'UPDATE class_instances
+            'UPDATE class_instances
                 SET available_spots = ? - (
                     SELECT COUNT(*) FROM enrollments WHERE instance_id = class_instances.id
                 )
                 WHERE class_id = ?
-                  AND (instance_date > ?
-                      OR (instance_date = ? AND start_time > ?))'
+                AND (instance_date > ?
+                    OR (instance_date = ? AND start_time > ?))'
         )->execute([$capacity, $classId, $today, $today, $now]);
     }
 }
