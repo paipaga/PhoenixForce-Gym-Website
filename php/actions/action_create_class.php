@@ -78,7 +78,7 @@
             $stmt = ClassInstance::getMaxEnrolledByInstance($db, $classId);
             $maxEnrolled = (int) ($stmt['max_enrolled'] ?? 0);
             if ($capacity < $maxEnrolled) {
-                echo json_encode(['success' => false, 'error' => 'capacity_too_low', 'enrolled' => $maxEnrolled, 'message' => "Cannot reduce capacity — {$maxEnrolled} member(s) are already enrolled in a session of this class."]);
+                echo json_encode(['success' => false, 'error' => 'capacity_too_low', 'enrolled' => $maxEnrolled, 'message' => "Cannot reduce capacity - {$maxEnrolled} member(s) are already enrolled in a session of this class."]);
                 exit;
             }
         }

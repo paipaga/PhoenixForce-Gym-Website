@@ -171,15 +171,17 @@
 
 <?php function output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer) { ?>
     <?php if ($isEnrolled) { ?>
-        <form action="../actions/action_unenroll.php" method="post"
-            class="enroll-form" data-action="disenroll" data-capacity="<?= $class->capacity ?>">
+        <form action="../api/api_enrollment.php" method="post"
+                class="enroll-form" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="_method" value="DELETE">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary">Unenroll</button>
         </form>
     <?php } elseif (!$isOwnTrainer) { ?>
-        <form action="../actions/action_enroll.php" method="post"
-            class="enroll-form" data-action="enroll" data-capacity="<?= $class->capacity ?>">
+        <form action="../api/api_enrollment.php" method="post"
+                class="enroll-form" data-capacity="<?= $class->capacity ?>">
+            <input type="hidden" name="_method" value="POST">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <input type="hidden" name="instance_id" value="<?= $slot->id ?>">
             <button type="submit" class="btn secondary"<?php if ($slot->spotsLeft == 0) echo ' disabled'; ?>>
@@ -227,7 +229,7 @@
                 $enrolledIds = array_column($attendees, 'id');
                 $enrollable = [];
                 foreach (User::getAll($db) as $user) {
-                    if (in_array($u->id, $enrolledIds)) continue;
+                    if (in_array($user->id, $enrolledIds)) continue;
                     if ($user->id === $trainerId) continue;
                     if ($user->id === $userId) continue;
                     $enrollable[] = ['id' => $user->id, 'name' => $user->name];

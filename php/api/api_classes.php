@@ -52,5 +52,13 @@
                     ], $classes),
                 ]);
             }
+            
+        default:
+            jsonResponse([
+                'success' => false,
+                'error' => 'method_not_allowed',
+                'message' => 'Something went wrong. Please try again.',
+            ], 405);
+            break;
     }
 ?>

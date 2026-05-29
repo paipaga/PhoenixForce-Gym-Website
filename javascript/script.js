@@ -583,16 +583,15 @@ initEquipmentPage();
 
 function refreshSlot(instanceId, lesson) {
     const detailsOpen = lesson.querySelector('details')?.open ?? false;
-    fetchHtml('../api/api_class_slot.php?instance_id=' + encodeURIComponent(instanceId))
-        .then(html => {
-            if (!html || !lesson) return;
-            const tmp = document.createElement('div');
-            tmp.innerHTML = html;
-            const newLesson = tmp.firstElementChild;
-            lesson.replaceWith(newLesson);
-            if (detailsOpen) newLesson.querySelector('details')?.setAttribute('open', '');
-        })
-        .catch(() => showWarning('Failed to refresh lesson.'));
+    const parent = lesson.parentElement;
+    const index = Array.from(parent.children).indexOf(lesson);
+    fetchAndReplace(
+        '../api/api_enrollment.php?instance_id=' + encodeURIComponent(instanceId),
+        lesson,
+        () => {
+            if (detailsOpen) parent.children[index]?.querySelector('details')?.setAttribute('open', '');
+        }
+    );
 }
 
 function initEnrollForm() {
@@ -604,17 +603,7 @@ function initEnrollForm() {
         const lesson = form.closest('.lesson');
         const instanceId = form.querySelector('[name="instance_id"]').value;
 
-        fetch(form.action, { method: 'POST', body: new FormData(form) })
-            .then(r => r.json())
-            .then(data => {
-                if (!data.success) {
-                    if (data.error === 'unauthorized') { window.location.href = 'login.php'; return; }
-                    showWarning(data.message ?? 'Something went wrong. Please try again.');
-                    return;
-                }
-                refreshSlot(instanceId, lesson);
-            })
-            .catch(() => showWarning('Failed to update enrollment.'));
+        sendAjax(form, () => refreshSlot(instanceId, lesson));
     });
 }
 
@@ -676,9 +665,10 @@ function initAttendeePanels() {
         const instanceId = btn.dataset.instanceId;
         const fd = new FormData();
         fd.append('csrf', getCsrfToken());
+        fd.append('_method', 'DELETE');
         fd.append('user_id', btn.dataset.userId);
         fd.append('instance_id', instanceId);
-        adminEnrollAction('../actions/action_unenroll.php', fd, instanceId, btn.closest('.lesson'), 'Failed to remove enrollment.');
+        adminEnrollAction(fd, instanceId, btn.closest('.lesson'));
     });
 }
 
@@ -708,24 +698,22 @@ function openAddPanel(btn, panel) {
     });
 }
 
-function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
-    fetch(url, { method: 'POST', body: fd })
-        .then(r => r.json())
-        .then(data => {
-            if (!data.success) { showWarning(data.message ?? errorMsg); return; }
-            closeAllAttendeePanels();
-            refreshSlot(instanceId, lesson);
-        })
-        .catch(() => showWarning(errorMsg));
+function adminEnrollAction(fd, instanceId, lesson) {
+    reallySendAjax('../api/api_enrollment.php', fd).then(data => {
+        if (!data) return;
+        closeAllAttendeePanels();
+        refreshSlot(instanceId, lesson);
+    });
 }
 
 function adminEnrollUser(addBtn, user) {
     const instanceId = addBtn.dataset.instanceId;
     const fd = new FormData();
     fd.append('csrf', getCsrfToken());
+    fd.append('_method', 'POST');
     fd.append('user_id', user.id);
     fd.append('instance_id', instanceId);
-    adminEnrollAction('../actions/action_enroll.php', fd, instanceId, addBtn.closest('.lesson'), 'Failed to enroll user.');
+    adminEnrollAction(fd, instanceId, addBtn.closest('.lesson'));
 }
 
 /*---------------Messages---------------*/
