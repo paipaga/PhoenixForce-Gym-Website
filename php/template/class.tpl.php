@@ -226,11 +226,11 @@
             <?php if ($isAdmin) {
                 $enrolledIds = array_column($attendees, 'id');
                 $enrollable = [];
-                foreach (User::getAll($db) as $u) {
+                foreach (User::getAll($db) as $user) {
                     if (in_array($u->id, $enrolledIds)) continue;
-                    if ($u->id === $trainerId) continue;
-                    if ($u->id === $userId) continue;
-                    $enrollable[] = ['id' => $u->id, 'name' => $u->name];
+                    if ($user->id === $trainerId) continue;
+                    if ($user->id === $userId) continue;
+                    $enrollable[] = ['id' => $user->id, 'name' => $user->name];
                 }
             ?>
                 <div class="attendee-card add">

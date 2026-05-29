@@ -14,13 +14,6 @@ function showWarning(message) {
     warningTimer = setTimeout(() => warning.remove(), 5000);
 }
 
-async function fetchHtml(url) {
-    const r = await fetch(url);
-    if (r.status === 401) { window.location.href = 'login.php'; return null; }
-    if (!r.ok) throw new Error(r.status);
-    return r.text();
-}
-
 function createPopup(popupEl, { cancelSel, confirmSel, onClose, onConfirm } = {}) {
     const open = () => popupEl.classList.add('open');
     const close = () => { popupEl.classList.remove('open'); onClose?.(); };
@@ -61,19 +54,86 @@ function setupImagePreview(input, container, { onLoad, mode = 'avatar' } = {}) {
     });
 }
 
-/*---------------Shared Error Messages---------------*/
+/*---------------AJAX Utilities---------------*/
 
-const USER_FORM_ERRORS = {
-    invalid_username: 'Username can only contain lowercase letters, numbers, and underscores.',
-    invalid_password: 'Password cannot contain spaces.',
-    invalid_name: 'Name can only contain letters, spaces, hyphens, and apostrophes.',
-    invalid_email: 'Please enter a valid email address.',
-    invalid_birthday: 'Please enter a valid date of birth.',
-    invalid_phone: 'Please enter a valid phone number.',
-    username_taken: 'That username is already taken.',
-    email_taken: 'That email is already in use by another account.',
-    invalid_csrf: 'Session expired. Please refresh the page and try again.',
-};
+function awaitConfirm(popup) {
+    return new Promise(resolve => {
+        let settled = false;
+
+        const done = val => { if (!settled) { 
+            settled = true; 
+            resolve(val); 
+        } };
+
+        const { open } = createPopup(popup, {
+            cancelSel: '#cancel',
+            confirmSel: '#confirm',
+            onClose: () => done(false),
+            onConfirm: close => { done(true); close(); },
+        });
+        open();
+    });
+}
+
+async function sendAjax(form, onSuccess) {
+    const popupSel = form.dataset.popup;
+    if (popupSel) {
+        const popup = document.querySelector(popupSel);
+        if (popup && !await awaitConfirm(popup)) return;
+    }
+    const data = await reallySendAjax(form.action, new FormData(form));
+    if (data) onSuccess?.(data);
+}
+
+async function reallySendAjax(url, formData) {
+    try {
+        const res = await fetch(url, { method: 'POST', body: formData });
+        const data = await res.json();
+
+        if (res.status === 401 && data?.error !== 'invalid_credentials') {
+            window.location.href = 'login.php';
+            return null;
+        }
+
+        if (!data.success) { 
+            showWarning(data.message ?? 'Something went wrong. Please try again.'); 
+            return null; 
+        }
+
+        return data;
+
+    } catch {
+        showWarning('Something went wrong. Please try again.');
+        return null;
+    }
+}
+
+async function fetchAndReplace(url, targetEl, onReplaced) {
+    try {
+        const res = await fetch(url, { 
+            headers: { 
+                'Accept': 'text/html' 
+            } 
+        });
+
+        if (res.status === 401) {
+            window.location.href = 'login.php';
+            return;
+        }
+
+        if (!res.ok) {
+            showWarning('Failed to refresh content.');
+            return;
+        }
+
+        const html = await res.text();
+        targetEl.outerHTML = html;
+        onReplaced?.();
+
+    } catch {
+        showWarning('Failed to refresh content.');
+    }
+}
 
 /*---------------Global UI---------------*/
 
@@ -94,7 +154,6 @@ document.addEventListener('click', e => {
     input.type = isHidden ? 'text' : 'password';
     btn.querySelector('.eye-icon').style.display = isHidden ? 'none' : '';
     btn.querySelector('.eye-off-icon').style.display = isHidden ? '' : 'none';
-    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
 });
 
 document.addEventListener('submit', e => {
@@ -109,6 +168,47 @@ document.addEventListener('submit', e => {
         })
         .catch(() => showWarning('Failed to log out. Please try again.'));
 });
+
+
+/*---------------Delete Pop-up---------------*/
+
+function initDeletePopup() {
+    const popup = document.querySelector('.delete.popUp, .recover.popUp');
+    const toggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
+    if (!popup || !toggle) return;
+
+    const deleteForm = document.querySelector('#delete-form');
+    if (deleteForm?.dataset.popup) return;
+
+    const { open } = createPopup(popup, {
+        cancelSel: '#cancel',
+        confirmSel: '#confirm',
+        onConfirm: close => {
+            fetch(deleteForm.action, { method: 'POST', body: new FormData(deleteForm) })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                        } else {
+                            const id = document.querySelector('#eq-delete-id')?.value;
+                            if (id) document.querySelector(`.class-card[data-id="${id}"]`)?.remove();
+                            close();
+                        }
+                    } else {
+                        close();
+                        showWarning(data.message ?? 'Something went wrong. Please try again.');
+                    }
+                })
+                .catch(() => showWarning('Something went wrong. Please try again.'));
+        },
+    });
+
+    toggle.addEventListener('click', open);
+}
+
+initDeletePopup();
+
 
 /*---------------Main Page---------------*/
 
@@ -153,13 +253,7 @@ function initClassesFilter() {
     form.addEventListener('change', function () {
         const params = new URLSearchParams(new FormData(this));
         history.replaceState(null, '', '?' + params.toString());
-
-        fetchHtml('../api/api_class_cards.php?' + params.toString())
-            .then(html => {
-                const grid = document.querySelector('#classes-grid');
-                if (html && grid) grid.outerHTML = html;
-            })
-            .catch(() => showWarning('Failed to load classes.'));
+        fetchAndReplace('../api/api_classes.php?' + params.toString(), document.querySelector('#classes-grid'));
     });
 }
 
@@ -173,19 +267,9 @@ function initLoginForm() {
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = data.redirect ?? 'main.php';
-                } else {
-                    const messages = {
-                        invalid_credentials: 'Invalid username or password.',
-                        invalid_csrf: USER_FORM_ERRORS.invalid_csrf,
-                    };
-                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
-                }
-            });
+        sendAjax(this, data => { 
+            window.location.href = data.redirect ?? 'main.php'; 
+        });
     });
 }
 
@@ -204,15 +288,23 @@ function initRegisterPage() {
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = data.redirect ?? 'main.php';
-                } else {
-                    showWarning(USER_FORM_ERRORS[data.error] ?? 'Something went wrong. Please try again.');
-                }
+        const username = this.querySelector('[name="username"]').value;
+        const password = this.querySelector('[name="password"]').value;
+
+        sendAjax(this, data => {
+            if (data.redirect) { 
+                window.location.href = data.redirect; 
+                return; 
+            }
+
+            const loginData = new FormData();
+            loginData.append('csrf', getCsrfToken());
+            loginData.append('username', username);
+            loginData.append('password', password);
+            reallySendAjax('../api/api_auth.php', loginData).then(d => {
+                if (d) window.location.href = d.redirect ?? 'main.php';
             });
+        });
     });
 }
 
@@ -221,6 +313,17 @@ initRegisterPage();
 /*---------------Profile Page---------------*/
 
 function initProfile() {
+    const deleteForm = document.querySelector('#delete-form');
+    if (deleteForm) {
+        const userId = deleteForm.querySelector('[name="user_id"]').value;
+        document.querySelector('#delete-toggle')?.addEventListener('click', e => {
+            e.preventDefault();
+            sendAjax(deleteForm, () =>
+                fetchAndReplace('../api/api_user.php?user_id=' + encodeURIComponent(userId), document.querySelector('main'), initProfile)
+            );
+        });
+    }
+
     const editToggle = document.querySelector('#edit-toggle');
     if (!editToggle) return;
 
@@ -261,37 +364,24 @@ function initProfile() {
 
     const profileForm = profileEdit.querySelector('form');
     const userId = profileForm.querySelector('[name="user_id"]').value;
+    const sessionUserId = document.querySelector('.account-card')?.dataset.userId ?? '';
 
     profileForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    fetch('../api/api_user.php?user_id=' + encodeURIComponent(userId))
-                        .then(r => { 
-                            if (r.status === 401) { 
-                                window.location.href = 'login.php'; 
-                                return null; 
-                            } 
-                            return r.json(); 
-                        })
-                        .then(json => {
-                            if (!json || !json.success) return;
-                            if (avatarPreviewUrl) {
-                                const headerAvatar = document.querySelector('.account-card img');
-                                if (headerAvatar) headerAvatar.src = avatarPreviewUrl;
-                            }
-                            document.querySelector('main').outerHTML = json.data.html;
-                            initProfile();
-                        })
-                        .catch(() => showWarning('Failed to reload profile.'));
-                } else {
-                    if (data.error === 'unauthorized') { window.location.href = 'main.php'; return; }
-                    showWarning(USER_FORM_ERRORS[data.error] ?? 'Something went wrong. Please try again.');
+        sendAjax(this, () => {
+            fetchAndReplace('../api/api_user.php?user_id=' + encodeURIComponent(userId), document.querySelector('main'), () => {
+                if (avatarPreviewUrl) {
+                    document.querySelector('.profile .info-box img')?.setAttribute('src', avatarPreviewUrl);
+                    if (userId === sessionUserId) {
+                        const headerAvatar = document.querySelector('.account-card img');
+                        if (headerAvatar) headerAvatar.src = avatarPreviewUrl;
+                    }
                 }
+                initProfile();
             });
+        });
     });
+
 }
 
 initProfile();
@@ -363,18 +453,7 @@ function initCreateClass() {
                 if (data.success) {
                     window.location.href = 'class.php?class_id=' + data.class_id;
                 } else {
-                    const messages = {
-                        name_taken: 'A class with that name already exists.',
-                        invalid_name: 'Class name can only contain letters, numbers, spaces, and basic punctuation.',
-                        invalid_summary: 'Please provide a summary.',
-                        invalid_capacity: 'Capacity must be a positive number.',
-                        invalid_duration: 'Duration must be a positive number.',
-                        invalid_difficulty: 'Please select a valid difficulty level.',
-                        unauthorized: 'You do not have permission to do this.',
-                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
-                        capacity_too_low: `Cannot reduce capacity — ${data.enrolled ?? 'some'} member(s) are already enrolled in a session of this class.`,
-                    };
-                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
+                    showWarning(data.message ?? 'Something went wrong. Please try again.');
                 }
             });
     });
@@ -382,79 +461,16 @@ function initCreateClass() {
 
 initCreateClass();
 
-/*---------------Delete Pop-up---------------*/
-
-function initDeletePopup() {
-    const popup = document.querySelector('.delete.popUp, .recover.popUp');
-    const toggle = document.querySelector('#delete-toggle') ?? document.querySelector('.popUp-toggle');
-    if (!popup || !toggle) return;
-
-    const deleteForm = document.querySelector('#delete-form');
-
-    const { open } = createPopup(popup, {
-        cancelSel: '#cancel',
-        confirmSel: '#confirm',
-        onConfirm: close => {
-            fetch(deleteForm.action, { method: 'POST', body: new FormData(deleteForm) })
-                .then(r => r.json())
-                .then(data => {
-                    if (data.success) {
-                        if (data.redirect) {
-                            window.location.href = data.redirect;
-                        } else {
-                            const id = document.querySelector('#eq-delete-id')?.value;
-                            if (id) document.querySelector(`.class-card[data-id="${id}"]`)?.remove();
-                            close();
-                        }
-                    } else {
-                        close();
-                        const messages = {
-                            trainer_has_classes: 'This trainer still has classes assigned. Remove or reassign their classes before deleting.',
-                            cannot_delete_admin: 'Admin accounts cannot be deleted.',
-                            not_found: 'The item could not be found.',
-                            unauthorized: 'You do not have permission to do this.',
-                            invalid_csrf: 'Session expired. Please refresh the page and try again.',
-                            db_error: 'A database error occurred. Please try again.',
-                        };
-                        showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
-                    }
-                })
-                .catch(() => showWarning('Something went wrong. Please try again.'));
-        },
-    });
-
-    toggle.addEventListener('click', open);
-}
-
-initDeletePopup();
-
 /*---------------Reviews---------------*/
 
 function reviewsFetch(form) {
-    const reviews = document.querySelector('.reviews');
-    const formData = new FormData(form);
-    const classId = formData.get('class_id');
-
-    fetch(form.action, { method: 'POST', body: formData })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                fetch('../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId))
-                    .then(res => res.json())
-                    .then(json => { 
-                        if (json.success && reviews) reviews.outerHTML = json.data.html; 
-                    })
-                    .catch(() => showWarning('Failed to update reviews.'));
-            } else {
-                const messages = {
-                    unauthorized: 'You must be logged in to do this.',
-                    invalid_csrf: 'Session expired. Please refresh the page and try again.',
-                    invalid_input: 'Please fill in all required fields correctly.',
-                    method_not_allowed: 'Invalid request.',
-                };
-                showWarning(messages[data.error] ?? 'Failed to update reviews.');
-            }
-        });
+    const classId = new FormData(form).get('class_id');
+    sendAjax(form, () =>
+        fetchAndReplace(
+            '../api/api_class_reviews.php?class_id=' + encodeURIComponent(classId),
+            document.querySelector('.reviews')
+        )
+    );
 }
 
 document.addEventListener('submit', e => {
@@ -541,13 +557,7 @@ function initEquipmentCard(card) {
                         })
                         .catch(() => showWarning('Failed to refresh equipment.'));
                 } else {
-                    const messages = {
-                        unauthorized: 'You do not have permission to do this.',
-                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
-                        invalid: 'Please fill in all required fields correctly.',
-                        not_found: 'Equipment not found.',
-                    };
-                    showWarning(messages[data.error] ?? 'Failed to save changes.');
+                    showWarning(data.message ?? 'Failed to save changes.');
                 }
             })
             .catch(() => showWarning('Failed to save changes.'));
@@ -599,12 +609,7 @@ function initAddEquipmentCard(addCard) {
                         })
                         .catch(() => showWarning('Failed to create equipment.'));
                 } else {
-                    const messages = {
-                        unauthorized: 'You do not have permission to do this.',
-                        invalid_csrf: 'Session expired. Please refresh the page and try again.',
-                        invalid: 'Please fill in all required fields correctly.',
-                    };
-                    showWarning(messages[data.error] ?? 'Failed to create equipment.');
+                    showWarning(data.message ?? 'Failed to create equipment.');
                 }
             });
     });
@@ -647,13 +652,7 @@ function initEnrollForm() {
             .then(data => {
                 if (!data.success) {
                     if (data.error === 'unauthorized') { window.location.href = 'login.php'; return; }
-                    const messages = {
-                        trainer_own_class: 'You cannot enroll in a class you train.',
-                        class_full: 'This class is full.',
-                        already_enrolled: 'You are already enrolled in this class.',
-                        db_error: 'Something went wrong. Please try again.',
-                    };
-                    showWarning(messages[data.error] ?? 'Something went wrong. Please try again.');
+                    showWarning(data.message ?? 'Something went wrong. Please try again.');
                     return;
                 }
                 refreshSlot(instanceId, lesson);
@@ -753,18 +752,10 @@ function openAddPanel(btn, panel) {
 }
 
 function adminEnrollAction(url, fd, instanceId, lesson, errorMsg) {
-    const messages = {
-        invalid_csrf: 'Session expired. Please refresh the page and try again.',
-        unauthorized: 'You do not have permission to do this.',
-        trainer_own_class: 'This user is the trainer for this class.',
-        class_full: 'This slot is full — no spots remaining.',
-        already_enrolled: 'This user is already enrolled in this slot.',
-        db_error: 'A database error occurred. Please try again.',
-    };
     fetch(url, { method: 'POST', body: fd })
         .then(r => r.json())
         .then(data => {
-            if (!data.success) { showWarning(messages[data.error] ?? errorMsg); return; }
+            if (!data.success) { showWarning(data.message ?? errorMsg); return; }
             closeAllAttendeePanels();
             refreshSlot(instanceId, lesson);
         })
@@ -863,13 +854,7 @@ function initMessages() {
             .then(r => r.json())
             .then(data => {
                 if (!data.success) {
-                    const errors = {
-                        unauthorized:    'You are not allowed to send messages here.',
-                        invalid_csrf:    'Session expired. Please refresh the page.',
-                        invalid_input:   'Message cannot be empty.',
-                        invalid_method:  'Something went wrong. Please try again.',
-                    };
-                    showWarning(errors[data.error] ?? 'Failed to send message.');
+                    showWarning(data.message ?? 'Failed to send message.');
                     return;
                 }
 

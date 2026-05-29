@@ -12,7 +12,7 @@
                 <?php output_profile_info($user, $db, $isAdmin); ?>
 
                 <?php if ($isOwner || ($isAdmin && !$user->isAdmin)) { ?>
-                    <?php output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
+                    <?php if (!$user->isDeleted()) output_profile_edit($user, $categories, $db, $isAdmin, $isOwner); ?>
                     <?php output_kebab_menu($user, $isAdmin, $isOwner); ?>
                 <?php } ?>
             </div>
@@ -24,7 +24,7 @@
         </section>
 
         <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-            <div class="<?= $user->isDeleted() ? 'recover' : 'delete' ?> popUp">
+            <div id="user-action-popup" class="<?= $user->isDeleted() ? 'recover' : 'delete' ?> popUp">
                 <div class="body">
                     <?php if ($user->isDeleted()) { ?>
                         <h2>Recover Account</h2>
@@ -82,10 +82,11 @@
 <?php function output_profile_edit($user, $categories, $db, $isAdmin, $isOwner) { ?>
     <div class="edit">
         <form class="col2" action="../api/api_user.php"
-              method="post" enctype="multipart/form-data">
+                method="post" enctype="multipart/form-data">
 
-            <input type="hidden" name="post_action" value="update">
+            <input type="hidden" name="_method" value="PUT">
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+
             <div class="avatar group col2">
                 <label for="profilepic">
                     <span class="placeholder">📷 Change photo</span>
@@ -122,7 +123,7 @@
                 <label for="password">New Password <span>(leave blank to keep current)</span></label>
                 <div class="password-wrapper">
                     <input type="password" id="password" name="password" placeholder="••••••••">
-                    <button type="button" class="toggle-password" aria-label="Show password">
+                    <button type="button" class="toggle-password">
                         <i class="ti ti-eye eye-icon"></i>
                         <i class="ti ti-eye-off eye-off-icon" style="display:none"></i>
                     </button>
@@ -147,7 +148,7 @@
 
             <?php
                 $isTrainer = $user instanceof Trainer;
-                $selectedNames = $isTrainer ? array_map(fn($s) => $s->name, $user->getSpecializations($db)) : [];
+                $selectedNames = $isTrainer ? array_map(fn($spec) => $spec->name, $user->getSpecializations($db)) : [];
             ?>
             <div id="trainer-fields" <?= !$isTrainer ? 'style="display:none"' : '' ?>>
                 <div class="group col2">
@@ -267,15 +268,17 @@
             <i class="ti ti-x"></i>
         </button>
         <div class="dropdown menu">
-            <button type="button" class="item" id="edit-toggle">
-                <i class="ti ti-pencil"></i> <span>Edit Profile</span>
-            </button>
+            <?php if (!$user->isDeleted()) { ?>
+                <button type="button" class="item" id="edit-toggle">
+                    <i class="ti ti-pencil"></i> <span>Edit Profile</span>
+                </button>
+            <?php } ?>
             <?php if (!$isOwner && $isAdmin && !$user->isAdmin) { ?>
-                <form method="post" action="../api/api_user.php" id="delete-form">
-                    <input type="hidden" name="post_action" value="<?= $user->isDeleted() ? 'recover' : 'delete' ?>">
+                <form method="post" action="../api/api_user.php" id="delete-form" data-popup="#user-action-popup">
+                    <input type="hidden" name="_method" value="<?= $user->isDeleted() ? 'PUT' : 'DELETE' ?>">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="user_id" value="<?= $user->id ?>">
-                    <button type="button" class="item <?= $user->isDeleted() ? 'safe' : 'danger' ?>" id="delete-toggle">
+                    <button type="submit" class="item <?= $user->isDeleted() ? 'success' : 'danger' ?>" id="delete-toggle">
                         <i class="ti ti-<?= $user->isDeleted() ? 'restore' : 'trash' ?>"></i> <?= $user->isDeleted() ? 'Recover Profile' : 'Delete Profile' ?>
                     </button>
                 </form>

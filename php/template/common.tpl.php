@@ -51,7 +51,7 @@
 				<?php } else {?>
                     <li>
                         <form action="../api/api_auth.php" method="post">
-                            <input type="hidden" name="post_action" value="logout">
+                            <input type="hidden" name="_method" value="DELETE">
                             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                             <button type="submit" class="logout mobile">Logout</button>
                         </form>
@@ -66,7 +66,7 @@
 						alt="My Profile">
 				</a>
 				<form action="../api/api_auth.php" method="post">
-                    <input type="hidden" name="post_action" value="logout">
+                    <input type="hidden" name="_method" value="DELETE">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <button type="submit" class="logout">Logout</button>
                 </form>

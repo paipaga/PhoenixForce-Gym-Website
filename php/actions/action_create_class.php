@@ -5,17 +5,17 @@
     require_once('../../database/queries/instance.class.php');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        echo json_encode(['success' => false, 'error' => 'invalid_method']);
+        echo json_encode(['success' => false, 'error' => 'invalid_method', 'message' => 'Something went wrong. Please try again.']);
         exit;
     }
 
     if (!isset($_SESSION['user_id']) || !$_SESSION['is_admin']) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You do not have permission to do this.']);
         exit;
     }
 
     if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
-        echo json_encode(['success' => false, 'error' => 'invalid_csrf']);
+        echo json_encode(['success' => false, 'error' => 'invalid_csrf', 'message' => 'Session expired. Please refresh the page and try again.']);
         exit;
     }
 
@@ -26,14 +26,14 @@
 
     $name = trim($_POST['name'] ?? '');
     if (!preg_match("/^[\p{L}\p{N}\s'\-\(\)&!]+$/u", $name)) {
-        echo json_encode(['success' => false, 'error' => 'invalid_name']);
+        echo json_encode(['success' => false, 'error' => 'invalid_name', 'message' => 'Class name can only contain letters, numbers, spaces, and basic punctuation.']);
         exit;
     }
     $name = ucwords(strtolower($name));
 
     $summary = trim($_POST['summary'] ?? '');
     if ($summary === '') {
-        echo json_encode(['success' => false, 'error' => 'invalid_summary']);
+        echo json_encode(['success' => false, 'error' => 'invalid_summary', 'message' => 'Please provide a summary.']);
         exit;
     }
 
@@ -41,20 +41,20 @@
 
     $capacity = (int) ($_POST['capacity'] ?? 0);
     if ($capacity <= 0) {
-        echo json_encode(['success' => false, 'error' => 'invalid_capacity']);
+        echo json_encode(['success' => false, 'error' => 'invalid_capacity', 'message' => 'Capacity must be a positive number.']);
         exit;
     }
 
     $duration = (int) ($_POST['duration'] ?? 0);
     if ($duration <= 0) {
-        echo json_encode(['success' => false, 'error' => 'invalid_duration']);
+        echo json_encode(['success' => false, 'error' => 'invalid_duration', 'message' => 'Duration must be a positive number.']);
         exit;
     }
 
     $validDifficulties = ['beginner', 'intermediate', 'advanced'];
     $difficulty = $_POST['difficulty'] ?? '';
     if (!in_array($difficulty, $validDifficulties)) {
-        echo json_encode(['success' => false, 'error' => 'invalid_difficulty']);
+        echo json_encode(['success' => false, 'error' => 'invalid_difficulty', 'message' => 'Please select a valid difficulty level.']);
         exit;
     }
 
@@ -78,7 +78,7 @@
             $stmt = ClassInstance::getMaxEnrolledByInstance($db, $classId);
             $maxEnrolled = (int) ($stmt['max_enrolled'] ?? 0);
             if ($capacity < $maxEnrolled) {
-                echo json_encode(['success' => false, 'error' => 'capacity_too_low', 'enrolled' => $maxEnrolled]);
+                echo json_encode(['success' => false, 'error' => 'capacity_too_low', 'enrolled' => $maxEnrolled, 'message' => "Cannot reduce capacity — {$maxEnrolled} member(s) are already enrolled in a session of this class."]);
                 exit;
             }
         }
@@ -149,8 +149,8 @@
 
         echo json_encode(['success' => true, 'class_id' => $classId]);
     } catch (PDOException $e) {
-        $error = str_contains($e->getMessage(), 'classes.name') ? 'name_taken' : 'db_error';
-        echo json_encode(['success' => false, 'error' => $error]);
+        $isNameTaken = str_contains($e->getMessage(), 'classes.name');
+        echo json_encode(['success' => false, 'error' => $isNameTaken ? 'name_taken' : 'db_error', 'message' => $isNameTaken ? 'A class with that name already exists.' : 'A database error occurred. Please try again.']);
     }
     exit;
 ?>

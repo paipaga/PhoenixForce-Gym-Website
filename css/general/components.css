@@ -67,6 +67,12 @@
     border-color: var(--color-danger-muted);
 }
 
+.btn.success {
+    background-color: var(--color-bg-begginer);
+    color: var(--color-begginer);
+    border-color: var(--color-begginer);
+}
+
 .btn:hover {
     color: var(--color-text-primary);
 }
@@ -89,6 +95,10 @@
     color: var(--color-danger);
 }
 
+.btn.success:hover {
+    background-color: #163d24;
+    color: #6ee89a;
+}
 /*Return Button*/
 
 .return-btn {
@@ -689,7 +699,7 @@
     background: var(--color-border);
 }
 
-.dropdown.menu .item.safe {
+.dropdown.menu .item.success {
     color: var(--color-begginer)
 }
 
@@ -842,21 +852,6 @@
     color: var(--color-advanced);
 }
 
-.recover.popUp .body h2 {
-    color: var(--color-begginer);
-}
-
-.btn.success {
-    background-color: var(--color-bg-begginer);
-    color: var(--color-begginer);
-    border-color: var(--color-begginer);
-}
-
-.btn.success:hover {
-    background-color: #163d24;
-    color: #6ee89a;
-}
-
 .popUp .body p strong {
     color: var(--color-text-primary);
 }
@@ -865,6 +860,10 @@
     display: flex;
     justify-content: flex-end;
     gap: 1rem;
+}
+
+.recover.popUp .body h2 {
+    color: var(--color-begginer);
 }
 
 /*Kebab Menu*/

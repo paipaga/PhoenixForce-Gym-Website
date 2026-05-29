@@ -4,7 +4,7 @@
     require_once('../../database/queries/message.class.php');
 
     if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
         exit;
     }
 
@@ -12,14 +12,14 @@
     $withId = $_GET['with'] ?? '';
 
     if (!$withId) {
-        echo json_encode(['success' => false, 'error' => 'invalid_input']);
+        echo json_encode(['success' => false, 'error' => 'invalid_input', 'message' => 'Something went wrong. Please try again.']);
         exit;
     }
 
     $db = getDatabaseConnection();
 
     if (Trainer::getByUserId($db, $sessionUserId) === null) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized']);
+        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
         exit;
     }
 

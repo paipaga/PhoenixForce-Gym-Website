@@ -10,8 +10,8 @@
 <?php } ?>
 
 <?php function output_register_form($isAdmin) { ?>
-    <form class="register col2" action="<?= $isAdmin ? '../api/api_user.php' : '../api/api_auth.php' ?>" method="post" enctype="multipart/form-data">
-		<input type="hidden" name="post_action" value="<?= $isAdmin ? 'create' : 'register' ?>">
+    <form class="register col2" action="../api/api_user.php" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_method" value="POST">
 		<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
 		<div class="avatar group col2">
 			<label for="profilepic">
@@ -50,7 +50,7 @@
 			<label for="password">Password</label>
 			<div class="password-wrapper">
 				<input type="password" id="password" name="password" placeholder="••••••••" required>
-				<button type="button" class="toggle-password" aria-label="Show password">
+				<button type="button" class="toggle-password">
 					<i class="ti ti-eye eye-icon"></i>
 					<i class="ti ti-eye-off eye-off-icon" style="display:none"></i>
 				</button>
