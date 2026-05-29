@@ -89,7 +89,7 @@
 <?php } ?>
 
 <?php function output_class_details($class, $db) { ?>
-    <div class="details">
+    <section class="details">
         <div class="info-box duration">
             <h2>Duration</h2>
             <p><span><?= $class->duration ?></span> minutes</p>
@@ -107,18 +107,18 @@
 
         <div class="info-box categories">
             <h2>Categories</h2>
-            <div class="tags">
+            <ul class="tags">
                 <?php foreach ($class->getCategories($db) as $category) { ?>
-                    <span class="badge intermediate"><?= htmlspecialchars(ucfirst($category->name)) ?></span>
+                    <li class="badge intermediate"><?= htmlspecialchars(ucfirst($category->name)) ?></li>
                 <?php } ?>
-            </div>
+            </ul>
         </div>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_trainer($class, $isAdmin, $db) { ?>
-    <div class="trainer">
-        <section class="trainer-card info-box">
+    <section class="trainer">
+        <div class="trainer-card info-box">
             <?php if ($isAdmin && $class->getTrainer($db)->isAdmin) { ?>
                 <i class="ti ti-crown admin-crown"></i>
             <?php } ?>
@@ -127,13 +127,13 @@
             </a>
             <h2><?= htmlspecialchars($class->getTrainer($db)->name) ?></h2>
             <p class="description"><?= htmlspecialchars($class->getTrainer($db)->bio) ?></p>
-        </section>
-    </div>
+        </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_schedule($class, $userId, $isAdmin, $isOwnTrainer, $db) { ?>
-    <div class="schedule">
-        <div>
+    <section class="schedule">
+        <ul>
             <?php
                 $canSeeAttendees = $isAdmin || $isOwnTrainer;
                 $enrolled = $userId ? $class->getEnrolled($db, $userId) : [];
@@ -145,8 +145,8 @@
                     }
                 }
             ?>
-        </div>
-    </div>
+        </ul>
+    </section>
 <?php } ?>
 
 <?php function output_slot($slot, $class, $userId, $isAdmin, $isOwnTrainer, $isEnrolled, $canSeeAttendees, $currentUser, $db) {
@@ -154,21 +154,21 @@
     elseif ($slot->spotsLeft < $class->capacity / 2) { $badge = 'intermediate'; $label = $slot->spotsLeft . ' spots'; }
     else { $badge = 'beginner'; $label = $slot->spotsLeft . ' spots'; }
 ?>
-    <section class="lesson" data-capacity="<?= $class->capacity ?>"
-      <?php if ($currentUser) { ?> data-user-id="<?= $currentUser->id ?>" 
-      data-user-name="<?= htmlspecialchars($currentUser->name) ?>"<?php } ?>>
-        <div class="body">
-            <div>
-                <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
-                <span class="time"><?= htmlspecialchars($slot->startTime) ?></span>
-            </div>
-            <div>
-                <span class="badge <?= $badge ?>"><?= $label ?></span>
-                <?php output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer); ?>
-            </div>
+    <li class="lesson" data-capacity="<?= $class->capacity ?>"
+    <?php if ($currentUser) { ?> data-user-id="<?= $currentUser->id ?>" 
+    data-user-name="<?= htmlspecialchars($currentUser->name) ?>"<?php } ?>>
+    <div class="body">
+        <div>
+            <h2><?= date('l · d M', strtotime($slot->instanceDate)) ?></h2>
+            <span class="time"><?= htmlspecialchars($slot->startTime) ?></span>
         </div>
-        <?php if ($canSeeAttendees) output_slot_attendees($slot, $class, $userId, $isAdmin, $db); ?>
-    </section>
+        <div>
+            <span class="badge <?= $badge ?>"><?= $label ?></span>
+            <?php output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer); ?>
+        </div>
+    </div>
+    <?php if ($canSeeAttendees) output_slot_attendees($slot, $class, $userId, $isAdmin, $db); ?>
+    </li>
 <?php } ?>
 
 <?php function output_enroll_form($slot, $class, $isEnrolled, $isOwnTrainer) { ?>
@@ -209,9 +209,9 @@
                 }
             ?>
         </summary>
-        <div class="attendees">
+        <ul class="attendees">
             <?php foreach ($attendees as $attendee) { ?>
-                <div class="attendee-card"<?php if ($isAdmin && $attendee['id'] === $userId) echo ' data-self'; ?>>
+                <li class="attendee-card"<?php if ($isAdmin && $attendee['id'] === $userId) echo ' data-self'; ?>>
                     <button class="toggle" title="<?= htmlspecialchars($attendee['name']) ?>">
                         <img src="<?= getAvatar($attendee['id']) ?>" alt="<?= htmlspecialchars($attendee['name']) ?>">
                     </button>
@@ -227,7 +227,7 @@
                             <i class="ti ti-user"></i> See profile
                         </a>
                     </div>
-                </div>
+                </li>
             <?php } ?>
             <?php if ($isAdmin) {
                 $enrolledIds = array_column($attendees, 'id');
@@ -239,7 +239,7 @@
                     $enrollable[] = ['id' => $user->id, 'name' => $user->name];
                 }
             ?>
-                <div class="attendee-card add">
+                <li class="attendee-card add">
                     <button <?php if ($slot->spotsLeft == 0 || count($enrollable) == 0) echo 'hidden '; ?>data-add-toggle
                         data-instance-id="<?= $slot->id ?>"
                         data-users="<?= htmlspecialchars(json_encode($enrollable), ENT_QUOTES) ?>">
@@ -251,20 +251,20 @@
                         </select>
                         <button class="btn secondary confirm" type="button">Add</button>
                     </div>
-                </div>
+                </li>
             <?php } ?>
-        </div>
+        </ul>
     </details>
 <?php } ?>
 
 <?php function output_class_about($class) { ?>
-    <div class="about">
+    <section class="about">
         <p><?= htmlspecialchars($class->descriptionLong) ?></p>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_reviews($class, $reviews, $userReview, $canReview, $isAdmin) { ?>
-    <div class="reviews">
+    <section class="reviews">
         <?php if (!empty($reviews)) {
             $avg = round(array_sum(array_map(fn($review) => $review->rating, $reviews)) / count($reviews), 1);
         ?>
@@ -306,9 +306,10 @@
         <?php if (empty($reviews)) { ?>
             <p class="empty">No reviews yet<?= $canReview ? ' - be the first!' : '.' ?></p>
         <?php } else { ?>
-            <div class="list">
+            <ul class="list">
                 <?php foreach ($reviews as $review) { ?>
-                    <div class="review-card">
+                <li>
+                    <article class="review-card">
                         <header>
                             <div class="author">
                                 <a href="profile.php?user_id=<?= urlencode($review->userId) ?>" class="avatar">
@@ -333,11 +334,12 @@
                             </div>
                         </header>
                         <p class="comment"><?= htmlspecialchars($review->comment) ?></p>
-                    </div>
+                    </article>
+                </li>
                 <?php } ?>
-            </div>
+            </ul>
         <?php } ?>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_history($class, $pastInstances, $canSeeAttendees, $isAdmin, $userId, $db) { ?>
@@ -357,7 +359,7 @@
     $totalAttendees = array_sum(array_map(fn($instance) => count(ClassInstance::getEnrolledUsers($db, $instance->id)), $pastInstances));
     $avgAttendees = round($totalAttendees / $total, 1);
 ?>
-    <div class="history-stats">
+    <section class="history-stats">
         <div class="info-box">
             <h2>Sessions</h2>
             <p><span><?= $total ?></span> total</p>
@@ -366,27 +368,27 @@
             <h2>Avg. Attendance</h2>
             <p><span><?= $avgAttendees ?></span> people</p>
         </div>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_history_sessions($pastInstances, $class, $canSeeAttendees, $isAdmin, $userId, $db) { ?>
-    <div class="history-sessions">
+    <section class="history-sessions">
         <?php if (empty($pastInstances)) { ?>
             <p class="empty">No past sessions yet.</p>
         <?php } else { ?>
-            <div>
+            <ul>
                 <?php foreach ($pastInstances as $instance) {
                     output_history_session($instance, $class, $canSeeAttendees, $isAdmin, $userId, $db);
                 } ?>
-            </div>
+            </ul>
         <?php } ?>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_history_session($instance, $class, $canSeeAttendees, $isAdmin, $userId, $db) {
     $trainer = $instance->getTrainer($db);
 ?>
-    <section class="past-session">
+    <li class="past-session">
         <div class="body">
             <div>
                 <h2><?= date('l · d M Y', strtotime($instance->instanceDate)) ?></h2>
@@ -404,5 +406,5 @@
         </div>
 
         <?php if ($canSeeAttendees) output_slot_attendees($instance, $class, $userId, false, $db, true); ?>
-    </section>
+    </li>
 <?php } ?>

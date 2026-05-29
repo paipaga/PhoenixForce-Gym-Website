@@ -274,7 +274,7 @@ main > header {
     gap: 1rem;
 }
 
-.sessions .history-sessions>div {
+.sessions .history-sessions>ul {
     border-radius: 1rem;
 }
 
@@ -517,7 +517,7 @@ main > header {
     margin-bottom: 0.3rem;
 }
 
-.profile .info-box .section {
+.profile .info-box section {
     width: 100%;
     padding: 0.8rem 0;
     display: flex;
@@ -526,7 +526,7 @@ main > header {
     gap: 0.3rem;
 }
 
-.profile .info-box .section p {
+.profile .info-box section p {
     display: flex;
     align-items: center;
     gap: 0.3rem;

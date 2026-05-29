@@ -82,7 +82,7 @@
     color: var(--color-primary);
 }
 
-.sessions .history-sessions > div {
+.sessions .history-sessions > ul {
     background-color: var(--color-bg-card);
 }
 

@@ -33,7 +33,7 @@
     $imgPath = $isEdit ? '../../database/images/classes/' . $class->id . '.jpg' : '';
     $hasImage = $isEdit && file_exists($imgPath);
 ?>
-    <div class="thumb">
+    <section class="thumb">
         <label for="classpic"
             <?php if ($hasImage) { ?>
                 style="background-image: url('<?= getClassImage($class->id) ?>'); background-size: cover; background-position: center;"
@@ -43,13 +43,13 @@
             </span>
         </label>
         <input type="file" id="classpic" name="classpic" accept="image/*" style="display:none">
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_info($trainers, $allCategories, $class, $classCategories, $defaultTrainerId) {
     $isEdit = $class !== null;
 ?>
-    <div class="info">
+    <section class="info">
         <div class="group">
             <label for="name">Class Name</label>
             <input type="text" id="name" name="name"
@@ -92,8 +92,8 @@
             </select>
         </div>
 
-        <div class="group">
-            <label>Categories</label>
+        <fieldset class="group">
+            <legend>Categories</legend>
             <div class="categories-list">
                 <?php foreach ($allCategories as $category) { ?>
                     <label>
@@ -104,7 +104,7 @@
                     </label>
                 <?php } ?>
             </div>
-        </div>
+        </fieldset>
 
         <div class="group">
             <label for="summary">Short Description</label>
@@ -118,21 +118,21 @@
             <textarea id="description" name="description"
                     placeholder="Full class description..."><?= $isEdit ? htmlspecialchars($class->descriptionLong) : '' ?></textarea>
         </div>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_class_schedule($schedules) { ?>
-    <div class="schedule">
+    <section class="schedule">
         <header>
             <h2>Weekly Schedule</h2>
             <button type="button" class="btn secondary" id="add-schedule">+ Add slot</button>
         </header>
 
-        <div class="list">
+        <ul class="list">
             <?php
             $slots = (!empty($schedules)) ? $schedules : [['weekday' => 'monday', 'start_time' => '09:00']];
             foreach ($slots as $i => $slot) { ?>
-                <div class="entry">
+                <li class="entry">
                     <select name="schedules[<?= $i ?>][weekday]" required>
                         <?php foreach (['monday','tuesday','wednesday','thursday','friday','saturday','sunday'] as $day) { ?>
                             <option value="<?= $day ?>" <?= ($slot['weekday'] ?? '') === $day ? 'selected' : '' ?>>
@@ -144,8 +144,8 @@
                            value="<?= htmlspecialchars(substr($slot['start_time'] ?? '09:00', 0, 5)) ?>" required>
                     <button type="button" class="btn secondary remove-schedule"
                         <?= count($slots) === 1 ? 'disabled' : '' ?>>✕</button>
-                </div>
+                </li>
             <?php } ?>
-        </div>
-    </div>
+        </ul>
+    </section>
 <?php } ?>

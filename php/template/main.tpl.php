@@ -7,7 +7,7 @@
 <?php } ?>
 
 <?php function output_hero() { ?>
-    <div class="hero">
+    <section class="hero">
         <h1>Gain your wings to success</h1>
 
         <div class="wrapper">
@@ -23,11 +23,11 @@
         </div>
 
         <a href="<?= isset($_SESSION['user_id']) ? 'classes.php' : 'register.php' ?>" class="btn terciary">Join Now</a>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_zones($zones) { ?>
-    <div class="training-zones">
+    <section class="training-zones">
         <h1>PHOENIXFORCE Training Zones</h1>
         <div class="wrapper">
             <button class="slider-btn prev"><</button>
@@ -38,7 +38,7 @@
             </section>
             <button class="slider-btn next">></button>
         </div>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_zone_card($zone) { ?>
@@ -54,7 +54,7 @@
 <?php } ?>
 
 <?php function output_room() { ?>
-    <div class="gym-room">
+    <section class="gym-room">
         <h1>Our spaces</h1>
         <p>PHOENIXFORCE give you the tools to success!</p>
         <ul>
@@ -63,5 +63,5 @@
             <li id="free-weight"><img src="../../database/images/equipment/free-weight.jpg" alt="picture"></li>
             <li id="carpet"><img src="../../database/images/equipment/carpet.jpg" alt="picture"></li>
         </ul>
-    </div>
+    </section>
 <?php } ?>
