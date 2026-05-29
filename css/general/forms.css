@@ -38,6 +38,21 @@ form .group {
     gap: 0.3em;
 }
 
+form fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+form fieldset legend {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    padding: 0;
+    margin-bottom: 0.3em;
+}
+
 form .group label {
     color: var(--color-text-secondary);
     font-family: var(--font-body);

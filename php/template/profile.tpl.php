@@ -50,39 +50,39 @@
 <?php } ?>
 
 <?php function output_profile_info($user, $db, $isAdmin) { ?>
-    <div class="info-box <?= ($isAdmin && $user->isDeleted()) ? 'deleted' : '' ?>">
+    <article class="info-box <?= ($isAdmin && $user->isDeleted()) ? 'deleted' : '' ?>">
         <?php if ($isAdmin && $user->isAdmin) { ?>
             <i class="ti ti-crown admin-crown"></i>
         <?php } ?>
         <img src="<?= getAvatar($user->id) ?>" alt="<?= htmlspecialchars($user->name) ?>">
-        <div class="info">
+        <section class="info">
             <h2 data-profile-field="name"><?= htmlspecialchars($user->name) ?></h2>
 
-            <div class="section">
+            <section>
                 <p><i class="ti ti-hash"></i> <span data-profile-field="username"><?= htmlspecialchars($user->username) ?></span></p>
                 <p><i class="ti ti-mail"></i> <span data-profile-field="email"><?= htmlspecialchars($user->email) ?></span></p>
                 <p><i class="ti ti-phone"></i> <span data-profile-field="phone"><?= htmlspecialchars($user->phone) ?></span></p>
-            </div>
+            </section>
 
             <?php if ($user instanceof Trainer) { ?>
-                <div class="section">
-                    <div class="specializations" data-profile-field="specializations">
+                <section>
+                    <ul class="specializations" data-profile-field="specializations">
                         <?php foreach ($user->getSpecializations($db) as $spec) { ?>
-                            <p class="badge intermediate"><?= htmlspecialchars(ucfirst($spec->name)) ?></p>
+                            <li class="badge intermediate"><?= htmlspecialchars(ucfirst($spec->name)) ?></li>
                         <?php } ?>
-                    </div>
-                </div>
+                    </ul>
+                </section>
 
-                <div class="section bio">
+                <section class="bio">
                     <p data-profile-field="bio"><?= htmlspecialchars($user->bio) ?></p>
-                </div>
+                </section>
             <?php } ?>
-        </div>
-    </div>
+        </section>
+    </article>
 <?php } ?>
 
 <?php function output_profile_edit($user, $categories, $db, $isAdmin, $isOwner) { ?>
-    <div class="edit">
+    <section class="edit">
         <form class="col2" action="../api/api_user.php"
                 method="post" enctype="multipart/form-data">
 
@@ -158,8 +158,8 @@
                     <textarea id="bio" name="bio"><?= $isTrainer ? htmlspecialchars($user->bio) : '' ?></textarea>
                 </div>
 
-                <div class="group col2">
-                    <label>Specializations</label>
+                <fieldset class="group col2">
+                    <legend>Specializations</legend>
                     <div class="specializations">
                         <?php foreach ($categories as $category) { ?>
                             <label>
@@ -171,17 +171,17 @@
                             </label>
                         <?php } ?>
                     </div>
-                </div>
+                </fieldset>
             </div>
 
             <input type="hidden" name="user_id" value="<?= $user->id ?>">
             <button type="submit" class="btn primary col2">Save Changes</button>
         </form>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_trainer_classes($classes, $trainerId = '', $canCreate = false, $db) { ?>
-    <div class="classes">
+    <section class="classes">
         <h1>Classes</h1>
         <?php if (empty($classes) && !$canCreate) { ?>
             <p>This trainer has no classes yet.</p>
@@ -214,7 +214,7 @@
                 <?php } ?>
             </section>
         <?php } ?>
-    </div>
+    </section>
 <?php } ?>
 
 <?php function output_messages($trainer, $messages, $conversations, $sessionUserId, $isOwner, $db) { ?>

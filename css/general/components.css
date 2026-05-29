@@ -276,7 +276,7 @@
     margin-bottom: 1rem;
 }
 
-.schedule > div {
+.schedule > ul {
     background-color: var(--color-bg-card);
     border-radius: 1rem;
 }

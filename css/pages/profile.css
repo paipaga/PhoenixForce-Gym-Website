@@ -6,20 +6,20 @@
     font-size: 1.8em;
 }
 
-.profile .info-box .section {
+.profile .info-box section {
     border-top: 1px solid var(--color-border);
 }
 
-.profile .info-box .section p {
+.profile .info-box section p {
     font-size: 0.9em;
 }
 
-.profile .info-box .section p i {
+.profile .info-box section p i {
     font-size: 1em;
     color: var(--color-text-muted);
 }
 
-.profile .info-box .section.bio p {
+.profile .info-box section.bio p {
     font-size: 0.9em;
     color: var(--color-text-muted);
 }
