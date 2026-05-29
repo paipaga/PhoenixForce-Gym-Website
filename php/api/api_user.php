@@ -4,6 +4,7 @@
     require_once('../../database/queries/trainer.class.php');
     require_once('../../database/queries/class.class.php');
     require_once('../../database/queries/category.class.php');
+    require_once('../../database/queries/message.class.php');
     require_once('../template/profile.tpl.php');
     require_once('../utils/json.php');
 
@@ -408,10 +409,26 @@
 
             $classes = $user instanceof Trainer ? ClassModel::getByTrainer($db, $user->id) : [];
             $categories = Category::getAll($db);
+            $sessionUserId = $_SESSION['user_id'] ?? '';
+
+            $messages = [];
+            $conversations = [];
+            if ($isOwner) {
+                $partnerIds = Message::getConversations($db, $user->id);
+                $activeWith = $_GET['with'] ?? ($partnerIds[0] ?? null);
+                foreach ($partnerIds as $pid) {
+                    $conversations[] = ['member_id' => $pid, 'active' => $activeWith];
+                }
+                if ($activeWith) {
+                    $messages = Message::getThread($db, $user->id, $activeWith);
+                }
+            } elseif ($user instanceof Trainer) {
+                $messages = Message::getThread($db, $sessionUserId, $user->id);
+            }
 
             if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'text/html')) {
                 header('Content-Type: text/html');
-                output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db);
+                output_profile($user, $classes, $isOwner, $isAdmin, $categories, $db, $messages, $conversations, $sessionUserId);
                 
             } else {
                 jsonResponse([
