@@ -265,7 +265,7 @@
                 </form>
             <?php } ?>
         <?php } ?>
-</article>
+    </article>
 <?php } ?>
 
 <?php function output_kebab_menu($user, $isAdmin, $isOwner) { ?>

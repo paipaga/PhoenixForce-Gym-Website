@@ -245,6 +245,87 @@ main > header {
     align-self: flex-end;
 }
 
+.class .history {
+    align-items: stretch;
+    display: grid;
+    margin-top: 1rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "history-h1 history-h1"
+        "sessions sessions";
+    gap: 1rem 2rem;
+}
+
+.class .history .history-h1 {
+    grid-area: history-h1;
+    margin: 0.5em 0 0 0.7em;
+}
+
+.class .history .sessions {
+    grid-area: sessions;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sessions .history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.sessions .history-sessions>div {
+    border-radius: 1rem;
+}
+
+.sessions .history-sessions .empty {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-radius: 1rem; 
+}
+
+.sessions .past-session {
+    display: flex;
+    flex-direction: column;
+    margin: 0 1rem;
+    padding: 1.5rem 0;
+    gap: 0.6rem;
+}
+
+.sessions .past-session:last-child {
+    border-bottom: none;
+}
+
+.sessions .past-session .body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.2em;
+}
+
+.sessions .past-session .trainer-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sessions .past-session .trainer-row a img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.sessions .past-session .attendees {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
 /*Hero layout*/
 
 .hero {

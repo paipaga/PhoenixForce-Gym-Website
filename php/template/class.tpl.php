@@ -196,15 +196,17 @@
     $trainerId = $class->getTrainer($db)->id;
 ?>
     <details>
-        <summary><?php
-            $count = count($attendees);
-            if ($isPast) {
-                $capacity = $count + $slot->spotsLeft;
-                echo "$count/$capacity attended";
-            } else {
-                echo "$count enrolled";
-            }
-        ?></summary>
+        <summary>
+            <?php
+                $count = count($attendees);
+                if ($isPast) {
+                    $capacity = $count + $slot->spotsLeft;
+                    echo "$count/$capacity attended";
+                } else {
+                    echo "$count enrolled";
+                }
+            ?>
+        </summary>
         <div class="attendees">
             <?php foreach ($attendees as $attendee) { ?>
                 <div class="attendee-card"<?php if ($isAdmin && $attendee['id'] === $userId) echo ' data-self'; ?>>
