@@ -20,7 +20,7 @@ class ClassSchedule {
 
     static function deleteSlot(PDO $db, string $classId, string $weekday, string $startTime): void {
         $db->prepare('DELETE FROM class_schedule WHERE class_id = ? AND weekday = ? AND start_time = ?')
-           ->execute([$classId, $weekday, $startTime]);
+            ->execute([$classId, $weekday, $startTime]);
     }
 
     static function addSlot(PDO $db, string $classId, string $weekday, string $startTime): void {
@@ -39,11 +39,11 @@ class ClassSchedule {
 
         $stmt = $db->prepare(
             'SELECT id, instance_date, available_spots, start_time, trainer_id, duration
-             FROM class_instances
-             WHERE class_id = :class_id
-               AND (instance_date > :today
+                FROM class_instances
+                WHERE class_id = :class_id
+                AND (instance_date > :today
                    OR (instance_date = :today AND start_time > :now))
-             ORDER BY instance_date ASC, start_time ASC'
+                ORDER BY instance_date ASC, start_time ASC'
         );
         $stmt->execute([':class_id' => $classId, ':today' => $today, ':now' => $now]);
 
@@ -53,6 +53,7 @@ class ClassSchedule {
             if (!isset($schedules[$startTime])) {
                 $schedules[$startTime] = new self(0, '', $startTime);
             }
+            
             $schedules[$startTime]->instances[] = new ClassInstance(
                 (int) $row['id'],
                 $row['instance_date'],

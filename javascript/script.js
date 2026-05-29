@@ -406,15 +406,9 @@ function initCreateClass() {
             seen.add(key);
         }
 
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = 'class.php?class_id=' + data.class_id;
-                } else {
-                    showWarning(data.message ?? 'Something went wrong. Please try again.');
-                }
-            });
+        sendAjax(this, data => {
+            window.location.href = 'class.php?class_id=' + data.class_id;
+        });
     });
 }
 
@@ -540,6 +534,19 @@ function initEquipmentPage() {
 initEquipmentPage();
 
 /*---------------Class Page---------------*/
+
+function initClassDelete() {
+    const deleteForm = document.querySelector('#delete-form');
+    if (!deleteForm?.querySelector('[name="class_id"]')) return;
+
+    document.querySelector('#delete-toggle')?.addEventListener('click', () => {
+        sendAjax(deleteForm, data => {
+            window.location.href = data.redirect ?? 'classes.php';
+        });
+    });
+}
+
+initClassDelete();
 
 function refreshSlot(instanceId, lesson) {
     const detailsOpen = lesson.querySelector('details')?.open ?? false;

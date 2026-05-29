@@ -135,9 +135,9 @@ class ClassModel {
 
     private static function buildScheduleFilter(string $day, string $time): array {
         $timeRanges = [
-            'morning'   => ['06:00', '12:00'],
+            'morning' => ['06:00', '12:00'],
             'afternoon' => ['12:00', '18:00'],
-            'evening'   => ['18:00', '22:00'],
+            'evening' => ['18:00', '22:00'],
         ];
 
         $inner = ['cs.class_id = classes.id'];
@@ -194,6 +194,20 @@ class ClassModel {
         $stmt->execute([$id, $data['name'], $data['trainer_id'], (int) $data['duration'],
                         (int) $data['capacity'], $data['summary'], $data['description'], $data['difficulty']]);
         return $id;
+    }
+
+    static function isUserEnrolledInFuture(PDO $db, string $userId, string $classId): bool {
+        $today = date('Y-m-d');
+        $now = date('H:i');
+        $stmt = $db->prepare(
+            'SELECT 1 FROM enrollments e
+                JOIN class_instances ci ON e.instance_id = ci.id
+                WHERE ci.class_id = ? AND e.user_id = ?
+                    AND (ci.instance_date > ?
+                    OR (ci.instance_date = ? AND ci.start_time > ?))'
+        );
+        $stmt->execute([$classId, $userId, $today, $today, $now]);
+        return $stmt->fetchColumn() !== false;
     }
 
     static function getByTrainer(PDO $db, string $trainerId): array {

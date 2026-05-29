@@ -6,12 +6,15 @@
     <main>
         <a href="<?= $isEdit ? 'class.php?class_id=' . urlencode($class->id) : 'classes.php' ?>" class="return-btn">&larr;</a>
 
-        <form class="create-class" action="../actions/action_create_class.php"
-              method="post" enctype="multipart/form-data">
+        <form class="create-class" action="../api/api_classes.php"
+                    method="post" enctype="multipart/form-data">
 
             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
             <?php if ($isEdit) { ?>
+                <input type="hidden" name="_method" value="PUT">
                 <input type="hidden" name="class_id" value="<?= $class->id ?>">
+            <?php } else { ?>
+                <input type="hidden" name="_method" value="POST">
             <?php } ?>
 
             <?php output_class_thumbnail($class); ?>
@@ -50,8 +53,8 @@
         <div class="group">
             <label for="name">Class Name</label>
             <input type="text" id="name" name="name"
-                   value="<?= $isEdit ? htmlspecialchars($class->name) : '' ?>"
-                   placeholder="Class Name" required>
+                    value="<?= $isEdit ? htmlspecialchars($class->name) : '' ?>"
+                    placeholder="Class Name" required>
         </div>
 
         <div class="group">
@@ -113,7 +116,7 @@
         <div class="group">
             <label for="description">Full Description</label>
             <textarea id="description" name="description"
-                      placeholder="Full class description..."><?= $isEdit ? htmlspecialchars($class->descriptionLong) : '' ?></textarea>
+                    placeholder="Full class description..."><?= $isEdit ? htmlspecialchars($class->descriptionLong) : '' ?></textarea>
         </div>
     </div>
 <?php } ?>

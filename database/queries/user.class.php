@@ -98,7 +98,7 @@ class User {
 
     static function delete(PDO $db, string $id): void {
         $today = date('Y-m-d');
-        $now   = date('H:i');
+        $now = date('H:i');
         $db->prepare(
             'DELETE FROM enrollments
                 WHERE user_id = ?

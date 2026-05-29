@@ -73,7 +73,9 @@
                     <a href="create_class.php?class_id=<?= urlencode($class->id) ?>" class="item">
                         <i class="ti ti-pencil"></i> Edit Class
                     </a>
-                    <form method="post" action="../actions/action_delete_class.php" id="delete-form">
+                    <form method="post" action="../api/api_classes.php" id="delete-form"
+                            data-popup=".delete.popUp">
+                        <input type="hidden" name="_method" value="DELETE">
                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                         <input type="hidden" name="class_id" value="<?= $class->id ?>">
                         <button type="button" class="item danger" id="delete-toggle">
