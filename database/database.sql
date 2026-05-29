@@ -142,6 +142,8 @@ CREATE TABLE messages (
     receiver_id TEXT NOT NULL,
     content TEXT NOT NULL,
     created_at DATETIME NOT NULL,
+    sender_deleted INT NOT NULL DEFAULT 0,
+    receiver_deleted INT NOT NULL DEFAULT 0,
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
 );

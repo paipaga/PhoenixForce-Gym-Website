@@ -491,6 +491,80 @@ main > header {
     margin: 0;
 }
 
+.profile .messages > h1 {
+    padding: 0.3em 0.5em;
+}
+
+.profile .messages .conversations {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.profile .messages .conversation-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 2rem;
+}
+
+.profile .messages .conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile .messages .conversation-item img {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile .messages .thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    max-height: 20rem;
+    overflow-y: auto;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.profile .messages .bubble {
+    max-width: 50%;
+    padding: 1rem;
+    border-radius: 1rem; 
+}
+
+.profile .messages .bubble.mine {
+    align-self: flex-end;
+}
+
+.profile .messages .bubble p {
+    margin-bottom: 0.5em;
+}
+
+.profile .messages .no-messages {
+    margin-bottom: 1rem;
+}
+
+.profile .messages .message-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.profile .messages .message-form textarea {
+    height: 3lh;
+    flex: 1;
+    resize: none;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+}
+
 /* Create Class Layout */
 
 .create-class {

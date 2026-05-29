@@ -25,14 +25,16 @@ class Message {
         );
     }
 
-    static function getThread(PDO $db, string $userA, string $userB): array {
+    static function getThread(PDO $db, string $viewer, string $partner): array {
         $stmt = $db->prepare(
             'SELECT * FROM messages
-             WHERE (sender_id = ? AND receiver_id = ?)
-                OR (sender_id = ? AND receiver_id = ?)
+             WHERE ((sender_id = ? AND receiver_id = ?)
+                 OR (sender_id = ? AND receiver_id = ?))
+               AND NOT (sender_id = ? AND sender_deleted = 1)
+               AND NOT (receiver_id = ? AND receiver_deleted = 1)
              ORDER BY created_at ASC'
         );
-        $stmt->execute([$userA, $userB, $userB, $userA]);
+        $stmt->execute([$viewer, $partner, $partner, $viewer, $viewer, $viewer]);
         $messages = [];
         while ($row = $stmt->fetch()) {
             $messages[] = self::fromRow($row);
@@ -40,21 +42,35 @@ class Message {
         return $messages;
     }
 
-    static function getConversations(PDO $db, string $trainerId): array {
+    static function getConversations(PDO $db, string $userId): array {
         $stmt = $db->prepare(
             'SELECT DISTINCT CASE
                 WHEN sender_id = ? THEN receiver_id
                 ELSE sender_id
-             END AS member_id
+             END AS partner_id
              FROM messages
-             WHERE sender_id = ? OR receiver_id = ?'
+             WHERE (sender_id = ? OR receiver_id = ?)
+               AND NOT (sender_id = ? AND sender_deleted = 1)
+               AND NOT (receiver_id = ? AND receiver_deleted = 1)'
         );
-        $stmt->execute([$trainerId, $trainerId, $trainerId]);
+        $stmt->execute([$userId, $userId, $userId, $userId, $userId]);
         $ids = [];
         while ($row = $stmt->fetch()) {
-            $ids[] = $row['member_id'];
+            $ids[] = $row['partner_id'];
         }
         return $ids;
+    }
+
+    static function hideConversation(PDO $db, string $userId, string $partnerId): void {
+        $db->prepare(
+            'UPDATE messages SET sender_deleted = 1
+             WHERE sender_id = ? AND receiver_id = ?'
+        )->execute([$userId, $partnerId]);
+
+        $db->prepare(
+            'UPDATE messages SET receiver_deleted = 1
+             WHERE receiver_id = ? AND sender_id = ?'
+        )->execute([$userId, $partnerId]);
     }
 
     static function send(PDO $db, string $sender_id, string $receiver_id, string $content): void {
