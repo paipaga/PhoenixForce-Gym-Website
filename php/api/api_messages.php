@@ -4,7 +4,11 @@
     require_once('../../database/queries/message.class.php');
 
     if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
+        echo json_encode([
+            'success' => false,
+            'error' => 'unauthorized',
+            'message' => 'You are not allowed to send messages here.'
+        ]);
         exit;
     }
 
@@ -12,14 +16,24 @@
     $withId = $_GET['with'] ?? '';
 
     if (!$withId) {
-        echo json_encode(['success' => false, 'error' => 'invalid_input', 'message' => 'Something went wrong. Please try again.']);
+        echo json_encode([
+            'success' => false,
+            'error' => 'invalid_input',
+            'message' => 'Something went wrong. Please try again.'
+        ]);
         exit;
     }
 
     $db = getDatabaseConnection();
 
-    if (Trainer::getByUserId($db, $sessionUserId) === null) {
-        echo json_encode(['success' => false, 'error' => 'unauthorized', 'message' => 'You are not allowed to send messages here.']);
+    $isTrainer = Trainer::getByUserId($db, $sessionUserId);
+
+    if ($isTrainer === null) {
+        echo json_encode([
+            'success' => false,
+            'error' => 'unauthorized',
+            'message' => 'You are not allowed to send messages here.'
+        ]);
         exit;
     }
 
@@ -27,10 +41,10 @@
 
     echo json_encode([
         'success'  => true,
-        'messages' => array_map(fn($m) => [
-            'sender_id'  => $m->sender_id,
-            'content'    => $m->content,
-            'created_at' => $m->created_at,
+        'messages' => array_map(fn($msg) => [
+            'sender_id' => $msg->sender_id,
+            'content' => $msg->content,
+            'created_at' => $msg->created_at,
         ], $messages),
     ]);
     exit;

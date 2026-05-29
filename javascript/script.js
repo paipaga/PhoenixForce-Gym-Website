@@ -792,6 +792,25 @@ function initMessages() {
     const textarea = form?.querySelector('textarea[name="content"]');
     const sessionUserId = document.querySelector('.account-card')?.dataset.userId ?? '';
 
+    messagesSection.querySelectorAll('.conversation-delete').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const fd = new FormData();
+            fd.append('csrf', this.dataset.csrf);
+            fd.append('partner_id', this.dataset.partnerId);
+
+            fetch('../actions/action_hide_conversation.php', { method: 'POST', body: fd })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.success) { showWarning('Failed to delete conversation.'); return; }
+                    const wrapper = this.closest('.conversation-wrapper');
+                    const wasActive = wrapper.classList.contains('active');
+                    wrapper.remove();
+                    if (wasActive) messagesSection.querySelector('.thread')?.remove();
+                })
+                .catch(() => showWarning('Failed to delete conversation.'));
+        });
+    });
+
     messagesSection.querySelectorAll('.conversation-item').forEach(pill => {
         pill.addEventListener('click', function (e) {
             e.preventDefault();
@@ -805,8 +824,8 @@ function initMessages() {
                 .then(data => {
                     if (!data.success) { showWarning('Failed to load conversation.'); return; }
 
-                    messagesSection.querySelectorAll('.conversation-item').forEach(p => p.classList.remove('active'));
-                    this.classList.add('active');
+                    messagesSection.querySelectorAll('.conversation-wrapper').forEach(w => w.classList.remove('active'));
+                    this.closest('.conversation-wrapper').classList.add('active');
 
                     let thread = messagesSection.querySelector('.thread');
                     const noMsg = messagesSection.querySelector('.no-messages');
