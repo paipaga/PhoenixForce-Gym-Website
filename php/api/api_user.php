@@ -361,11 +361,6 @@
 
                 User::delete($db, $targetId);
 
-                foreach (['jpg', 'png', 'avif'] as $ext) {
-                    $imgPath = __DIR__ . '/../../database/images/users/' . $targetId . '.' . $ext;
-                    if (file_exists($imgPath)) unlink($imgPath);
-                }
-
                 jsonResponse([
                     'success' => true,
                 ]);

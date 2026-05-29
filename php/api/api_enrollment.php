@@ -28,6 +28,7 @@
                     'error' => 'invalid_csrf',
                     'message' => 'Session expired. Please refresh the page and try again.',
                 ], 403);
+                break;
             }
 
             try {
@@ -47,6 +48,7 @@
                         'error' => 'trainer_own_class',
                         'message' => $msg,
                     ], 409);
+                    break;
                 }
 
                 $alreadyEnrolled = in_array($instanceId, Enrollment::getUserInstanceIds($db, $targetUserId));
@@ -57,6 +59,7 @@
                         'error' => 'already_enrolled',
                         'message' => $msg,
                     ], 409);
+                    break;
                 }
 
                 $enrolled = Enrollment::enroll($db, $targetUserId, $instanceId);
@@ -68,10 +71,14 @@
                         'error' => 'class_full',
                         'message' => $msg,
                     ], 409);
+                    break;
                 }
 
                 $spots = ClassInstance::getSpotsLeft($db, $instanceId);
-                jsonResponse(['success' => true, 'available_spots' => $spots]);
+                jsonResponse([
+                    'success' => true,
+                    'available_spots' => $spots
+                ]);
 
             } catch (PDOException $e) {
                 jsonResponse([
@@ -80,6 +87,7 @@
                     'message' => 'Something went wrong. Please try again.',
                 ], 500);
             }
+            break;
 
         case 'DELETE':
             if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
@@ -88,6 +96,7 @@
                     'error' => 'invalid_csrf',
                     'message' => 'Session expired. Please refresh the page and try again.',
                 ], 403);
+                break;
             }
 
             try {
@@ -110,6 +119,7 @@
                     'message' => 'A database error occurred. Please try again.',
                 ], 500);
             }
+            break;
 
         case 'GET':
             $instanceId = (int)($_GET['instance_id'] ?? 0);
@@ -119,6 +129,7 @@
                     'error' => 'bad_request',
                     'message' => 'Missing instance_id.',
                 ], 400);
+                break;
             }
 
             $db = getDatabaseConnection();
@@ -132,6 +143,7 @@
                     'error' => 'not_found',
                     'message' => 'Slot not found.',
                 ], 404);
+                break;
             }
 
             $userId = $_SESSION['user_id'];
@@ -160,6 +172,7 @@
                 ]);
             }
             break;
+            
 
         default:
             jsonResponse([

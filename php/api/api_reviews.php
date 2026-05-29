@@ -63,6 +63,7 @@
                     'error' => 'unauthorized',
                     'message' => 'You must be logged in to do this.',
                 ], 403);
+                break;
             }
 
             $reviewId = (int) ($_POST['review_id'] ?? 0);
@@ -73,6 +74,7 @@
                     'error' => 'invalid_input',
                     'message' => 'Please fill in all required fields correctly.',
                 ], 400);
+                break;
             }
 
             $db = getDatabaseConnection();

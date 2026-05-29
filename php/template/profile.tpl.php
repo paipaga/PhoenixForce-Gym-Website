@@ -248,16 +248,15 @@
                     </div>
                 <?php } ?>
             </section>
-        <?php } elseif (!$isOwner || !empty($conversations)) { ?>
+        <?php } else { ?>
             <p class="no-messages">No messages yet.</p>
         <?php } ?>
 
         <?php if ($sessionUserId && ($sessionUserId !== $trainer->id || !empty($conversations))) { ?>
-            <?php $receiverId = $isOwner
-                ? ($conversations[0]['active'] ?? '')
-                : $trainer->id; ?>
+            <?php $receiverId = $isOwner ? ($conversations[0]['active'] ?? '') : $trainer->id; ?>
             <?php if ($receiverId) { ?>
-                <form class="message-form" method="post" action="../actions/action_send_message.php">
+                <form class="message-form" method="post" action="../api/api_messages.php">
+                    <input type="hidden" name="_method" value = "POST">
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="receiver_id" value="<?= htmlspecialchars($receiverId) ?>">
                     <textarea name="content" placeholder="Write a message…" required></textarea>

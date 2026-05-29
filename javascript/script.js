@@ -685,91 +685,59 @@ function adminEnrollUser(addBtn, user) {
 
 /*---------------Messages---------------*/
 
-function escapeHtml(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function buildBubble(msg, sessionUserId) {
-    const div = document.createElement('div');
-    div.className = 'bubble ' + (msg.sender_id === sessionUserId ? 'mine' : 'theirs');
-    div.innerHTML = `<p>${escapeHtml(msg.content)}</p><time>${escapeHtml(msg.created_at)}</time>`;
-    return div;
-}
-
 function initMessages() {
     const messagesSection = document.querySelector('.messages');
     if (!messagesSection) return;
 
     const form = messagesSection.querySelector('.message-form');
-    const textarea = form?.querySelector('textarea[name="content"]');
-    const sessionUserId = document.querySelector('.account-card')?.dataset.userId ?? '';
+
+    const reloadMessages = (withId) => {
+        const params = new URLSearchParams(location.search);
+        params.set('with', withId);
+        fetchAndReplace('../api/api_messages.php?' + params.toString(), messagesSection, initMessages);
+    };
 
     messagesSection.querySelectorAll('.conversation-delete').forEach(btn => {
         btn.addEventListener('click', function () {
             const fd = new FormData();
             fd.append('csrf', this.dataset.csrf);
+            fd.append('_method', 'PUT');
             fd.append('partner_id', this.dataset.partnerId);
 
-            fetch('../actions/action_hide_conversation.php', { method: 'POST', body: fd })
-                .then(r => r.json())
-                .then(data => {
-                    if (!data.success) { showWarning('Failed to delete conversation.'); return; }
-                    const wrapper = this.closest('.conversation-wrapper');
-                    const wasActive = wrapper.classList.contains('active');
-                    wrapper.remove();
-                    if (wasActive) messagesSection.querySelector('.thread')?.remove();
-                })
-                .catch(() => showWarning('Failed to delete conversation.'));
+            reallySendAjax('../api/api_messages.php', fd).then(data => {
+                if (!data) return;
+                const wrapper = this.closest('.conversation-wrapper');
+                const wasActive = wrapper.classList.contains('active');
+                wrapper.remove();
+
+                if (!wasActive) return;
+
+                const nextItem = messagesSection.querySelector('.conversation-item');
+                if (nextItem) {
+                    const url = new URL(nextItem.href);
+                    history.replaceState(null, '', url.pathname + url.search);
+                    reloadMessages(url.searchParams.get('with'));
+                } else {
+                    messagesSection.querySelector('.thread')?.remove();
+                    messagesSection.querySelector('.message-form')?.remove();
+                    messagesSection.querySelector('.conversations')?.remove();
+                    if (!messagesSection.querySelector('.no-messages')) {
+                        const p = document.createElement('p');
+                        p.className = 'no-messages';
+                        p.textContent = 'No messages yet.';
+                        messagesSection.appendChild(p);
+                    }
+                }
+            });
         });
     });
 
     messagesSection.querySelectorAll('.conversation-item').forEach(pill => {
         pill.addEventListener('click', function (e) {
             e.preventDefault();
-
             const url = new URL(this.href);
-            const withId = url.searchParams.get('with');
-            if (!withId) return;
-
-            fetch('../api/api_messages.php?with=' + encodeURIComponent(withId))
-                .then(r => r.json())
-                .then(data => {
-                    if (!data.success) { showWarning('Failed to load conversation.'); return; }
-
-                    messagesSection.querySelectorAll('.conversation-wrapper').forEach(w => w.classList.remove('active'));
-                    this.closest('.conversation-wrapper').classList.add('active');
-
-                    let thread = messagesSection.querySelector('.thread');
-                    const noMsg = messagesSection.querySelector('.no-messages');
-
-                    if (data.messages.length === 0) {
-                        if (thread) { thread.remove(); thread = null; }
-                        if (!noMsg) {
-                            const p = document.createElement('p');
-                            p.className = 'no-messages';
-                            p.textContent = 'No messages yet.';
-                            form ? form.before(p) : messagesSection.appendChild(p);
-                        }
-                    } else {
-                        if (noMsg) noMsg.remove();
-                        if (!thread) {
-                            thread = document.createElement('div');
-                            thread.className = 'thread';
-                            form ? form.before(thread) : messagesSection.appendChild(thread);
-                        }
-                        thread.innerHTML = '';
-                        data.messages.forEach(msg => thread.appendChild(buildBubble(msg, sessionUserId)));
-                        thread.scrollTop = thread.scrollHeight;
-                    }
-
-                    if (form) {
-                        form.querySelector('[name="receiver_id"]').value = withId;
-                        if (textarea) textarea.value = '';
-                    }
-
-                    history.replaceState(null, '', url.pathname + url.search);
-                })
-                .catch(() => showWarning('Failed to load conversation.'));
+            history.replaceState(null, '', url.pathname + url.search);
+            reloadMessages(url.searchParams.get('with'));
         });
     });
 
@@ -778,36 +746,14 @@ function initMessages() {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const content = textarea.value.trim();
-        if (!content) return;
+        const textarea = form.querySelector('textarea[name="content"]');
+        if (!textarea.value.trim()) return;
 
-        fetch(this.action, { method: 'POST', body: new FormData(this) })
-            .then(r => r.json())
-            .then(data => {
-                if (!data.success) {
-                    showWarning(data.message ?? 'Failed to send message.');
-                    return;
-                }
-
-                let thread = messagesSection.querySelector('.thread');
-                if (!thread) {
-                    const noMsg = messagesSection.querySelector('.no-messages');
-                    if (noMsg) noMsg.remove();
-                    thread = document.createElement('div');
-                    thread.className = 'thread';
-                    form.before(thread);
-                }
-
-                const bubble = buildBubble({ sender_id: data.sender_id, content: data.content, created_at: data.created_at }, sessionUserId);
-                thread.appendChild(bubble);
-                thread.scrollTop = thread.scrollHeight;
-
-                textarea.value = '';
-            })
-            .catch(() => showWarning('Failed to send message.'));
+        const receiverId = form.querySelector('[name="receiver_id"]').value;
+        sendAjax(this, () => reloadMessages(receiverId));
     });
 
-    const thread = messagesSection?.querySelector('.thread');
+    const thread = messagesSection.querySelector('.thread');
     if (thread) thread.scrollTop = thread.scrollHeight;
 }
 
