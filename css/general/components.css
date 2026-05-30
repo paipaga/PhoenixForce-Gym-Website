@@ -264,6 +264,61 @@
     content: " left";
 }
 
+/*Class Card Edit Form*/
+
+.class-card .view {
+    display: contents;
+}
+
+.class-card .picture label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    height: 10em;
+    border-radius: 0.5em;
+    background-size: cover;
+    background-position: center;
+    border: 2px dashed var(--color-border-input);
+    background-color: var(--color-bg-card);
+    cursor: pointer;
+    color: var(--color-text-muted);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.class-card .picture label:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-alt);
+}
+
+.class-card .picture label.has-preview .placeholder {
+    display: none;
+}
+
+.class-card .edit {
+    display: none;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.6em;
+}
+
+.class-card .edit footer {
+    margin-top: auto;
+}
+
+.class-card.editing .thumbnail {
+    display: none;
+}
+
+.class-card.editing .view {
+    display: none;
+}
+
+.class-card.editing .edit {
+    display: flex;
+}
+
 /*Class Weekly Schedule*/
 
 .schedule {
@@ -503,35 +558,6 @@
     transition: border-color 0.3s ease, color 0.3s ease;
 }
 
-/* Add Equipment Card */
-
-.add-equipment-card:hover {
-    border-color: transparent;
-}
-
-.add-equipment-card .add-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-    min-height: 26em;
-}
-
-.add-equipment-card .add-placeholder .circle {
-    width: 200px;
-    height: 200px;
-    margin-bottom: 1em;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.add-equipment-card.editing .body {
-    display: flex;
-}
-
 /*User Card*/
 
 .user-card {
@@ -702,22 +728,46 @@
 
 /*Add equipment card*/
 
+.add-equipment-card:hover {
+    border-color: transparent;
+}
+
+.add-equipment-card .add-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    min-height: 26em;
+}
+
+.add-equipment-card .add-placeholder .circle {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1em;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-equipment-card.editing .body {
+    display: flex;
+}
+
 .add-equipment-card {
     background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
 }
 
 .add-equipment-card:hover {
-    border-color: transparent;
+    border: 1px solid var(--color-border);
 }
 
 .add-equipment-card .add-placeholder {
     cursor: pointer;
     transition: transform 0.2s ease;
     color: var(--color-text-primary);
-}
-
-.add-equipment-card .add-placeholder:hover {
-    transform: translateY(-5px);
 }
 
 .add-equipment-card .add-placeholder:hover .circle {
@@ -729,7 +779,7 @@
     color: var(--color-text-muted);
     border: 2px dashed var(--color-border-input);
     font-size: 3rem;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .add-equipment-card .body {
@@ -884,6 +934,9 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
+    max-width: none;
+    margin: 0;
+    padding: 0;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(4px);
     align-items: center;

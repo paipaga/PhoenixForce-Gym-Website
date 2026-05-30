@@ -82,15 +82,9 @@
 <?php function output_equipment_card($item, $isAdmin) { ?>
     <article class="class-card <?= $item->quantity === 0 ? 'out-of-stock' : '' ?>" data-id="<?= $item->id ?>">
         <div class="thumbnail">
-            <?php $img = getEquipmentImage($item->id); ?>
-            <?php if ($img): ?>
-                <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($item->name) ?>">
-            <?php else: ?>
-                <i class="ti ti-dumbbell"></i>
-            <?php endif; ?>
+            <img src="<?= getEquipmentImage($item->id); ?>" alt="<?= htmlspecialchars($item->name) ?>">
         </div>
         <div class="body">
-
             <div class="view">
                 <h3 class="title"><?= htmlspecialchars($item->name) ?></h3>
                 <p class="description"><?= htmlspecialchars($item->description) ?></p>
@@ -121,11 +115,9 @@
                     <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                     <input type="hidden" name="id" value="<?= $item->id ?>">
                     <div class="picture">
-                        <?php $img = getEquipmentImage($item->id); ?>
-                        <label for="picture-<?= $item->id ?>" class="<?= $img ? 'has-preview' : '' ?>"
-                            <?php if ($img): ?>
-                                style="background-image: url('<?= htmlspecialchars($img) ?>');"
-                            <?php endif; ?>>
+                        <?php $img = getEquipmentImage($item->id); $hasPreview = !str_contains($img, 'default/'); ?>
+                        <label for="picture-<?= $item->id ?>" class="<?= $hasPreview ? 'has-preview' : '' ?>"
+                                <?= $hasPreview ? "style=\"background-image: url('{$img}');\"" : '' ?>>
                             <span class="placeholder">
                                 <i class="ti ti-photo" aria-hidden="true"></i> Upload equipment image
                             </span>

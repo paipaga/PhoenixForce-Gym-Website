@@ -7,8 +7,9 @@
 
     $db = getDatabaseConnection();
     $zones = Gym_zone::getAll($db);
+    $isAdmin = $_SESSION['is_admin'] ?? false;
 
     start_html('PhoenixForce', 'main');
-    output_main($zones);
+    output_main($zones, $isAdmin);
     end_html();
 ?>

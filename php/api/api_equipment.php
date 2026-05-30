@@ -38,6 +38,7 @@
                 ], 400);
                 break;
             }
+            $name = ucwords(strtolower($name));
 
             $desc = trim($_POST['description'] ?? '');
             $quantity = (int) ($_POST['quantity'] ?? 1);
@@ -79,13 +80,14 @@
                 ]);
 
             } catch (PDOException $e) {
+                $isNameTaken = str_contains($e->getMessage(), 'equipment.name');
                 jsonResponse([
                     'success' => false,
-                    'error' => 'db_error',
-                    'message' => 'A database error occurred. Please try again.',
-                ], 500);
+                    'error' => $isNameTaken ? 'name_taken' : 'db_error',
+                    'message' => $isNameTaken ? 'An equipment with that name already exists.' : 'A database error occurred. Please try again.',
+                ], $isNameTaken ? 409 : 500);
             }
-            break;   
+            break;
 
         case 'PUT':
             if (!($_SESSION['is_admin'] ?? false)) {
@@ -117,6 +119,7 @@
                 ], 400);
                 break;
             }
+            $name = ucwords(strtolower($name));
 
             $desc = trim($_POST['description'] ?? '');
             $quantity = (int) ($_POST['quantity'] ?? 0);
@@ -165,11 +168,12 @@
                 jsonResponse(['success' => true]);
 
             } catch (PDOException $e) {
+                $isNameTaken = str_contains($e->getMessage(), 'equipment.name');
                 jsonResponse([
                     'success' => false,
-                    'error' => 'db_error',
-                    'message' => 'A database error occurred. Please try again.',
-                ], 500);
+                    'error' => $isNameTaken ? 'name_taken' : 'db_error',
+                    'message' => $isNameTaken ? 'An equipment with that name already exists.' : 'A database error occurred. Please try again.',
+                ], $isNameTaken ? 409 : 500);
             }
             break;
 

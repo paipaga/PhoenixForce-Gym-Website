@@ -203,6 +203,106 @@ function initRoomSlideshow() {
 initZoneSlider();
 initRoomSlideshow();
 
+/*---------------Main Page Admin Zones---------------*/
+
+function initZoneCard(card) {
+    card.querySelector('.edit-btn')?.addEventListener('click', () => {
+        const kebab = card.querySelector('.kebab');
+        kebab.querySelector('.toggle').classList.remove('open');
+        kebab.querySelector('.menu').classList.remove('open');
+        card.classList.add('editing');
+    });
+
+    card.querySelector('.delete-btn')?.addEventListener('click', () => {
+        const kebab = card.querySelector('.kebab');
+        kebab.querySelector('.toggle').classList.remove('open');
+        kebab.querySelector('.menu').classList.remove('open');
+        const deleteForm = document.querySelector('#zone-delete-form');
+        deleteForm.querySelector('[name="id"]').value = card.dataset.id;
+        sendAjax(deleteForm, () => card.remove());
+    });
+
+    card.querySelector('.cancel-btn')?.addEventListener('click', () => {
+        card.classList.remove('editing');
+    });
+
+    const editForm = card.querySelector('.edit:not(.create)');
+    if (!editForm) return;
+
+    const fileInput = editForm.querySelector('[name="picture"]');
+    const thumbLabel = editForm.querySelector('.picture label');
+    if (fileInput && thumbLabel) {
+        setupImagePreview(fileInput, thumbLabel, { mode: 'equipment' });
+    }
+
+    editForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = card.dataset.id;
+        sendAjax(this, () => {
+            fetchAndReplace(
+                '../api/api_zone.php?id=' + encodeURIComponent(id),
+                card,
+                () => {
+                    const newCard = document.querySelector('.training-zones .class-card[data-id="' + id + '"]');
+                    if (newCard) initZoneCard(newCard);
+                }
+            );
+        });
+    });
+}
+
+function initAddZoneCard(addCard) {
+    addCard.querySelector('.add-placeholder').addEventListener('click', () => {
+        addCard.classList.add('editing');
+    });
+
+    const createForm = addCard.querySelector('.create');
+    const fileInput = createForm.querySelector('[name="picture"]');
+    const thumbLabel = createForm.querySelector('.picture label');
+
+    const resetForm = () => {
+        createForm.reset();
+        if (thumbLabel) {
+            thumbLabel.style.backgroundImage = '';
+            thumbLabel.classList.remove('has-preview');
+        }
+    };
+
+    addCard.querySelector('.cancel-btn').addEventListener('click', () => {
+        addCard.classList.remove('editing');
+        resetForm();
+    });
+
+    if (fileInput && thumbLabel) {
+        setupImagePreview(fileInput, thumbLabel, { mode: 'equipment' });
+    }
+
+    createForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendAjax(this, data => {
+            const placeholder = document.createElement('div');
+            addCard.parentNode.insertBefore(placeholder, addCard);
+            addCard.classList.remove('editing');
+            resetForm();
+            fetchAndReplace(
+                '../api/api_zone.php?id=' + encodeURIComponent(data.id),
+                placeholder,
+                () => {
+                    const newCard = document.querySelector('.training-zones .class-card[data-id="' + data.id + '"]');
+                    if (newCard) initZoneCard(newCard);
+                }
+            );
+        });
+    });
+}
+
+function initZones() {
+    document.querySelectorAll('.training-zones .class-card:not(.add-zone-card)').forEach(initZoneCard);
+    document.querySelectorAll('.add-zone-card').forEach(initAddZoneCard);
+}
+
+initZones();
+
 /*---------------Classes Page---------------*/
 
 function initClassesFilter() {
@@ -527,7 +627,7 @@ function initAddEquipmentCard(addCard) {
 }
 
 function initEquipmentPage() {
-    document.querySelectorAll('.class-card:not(.add-equipment-card)').forEach(initEquipmentCard);
+    document.querySelectorAll('.equipment .class-card:not(.add-equipment-card)').forEach(initEquipmentCard);
     document.querySelectorAll('.add-equipment-card').forEach(initAddEquipmentCard);
 }
 

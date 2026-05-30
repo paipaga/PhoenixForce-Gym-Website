@@ -14,19 +14,6 @@
     color: var(--color-primary);
 }
 
-.equipment .class-card .picture label {
-    border: 2px dashed var(--color-border-input);
-    background-color: var(--color-bg-card);
-    cursor: pointer;
-    color: var(--color-text-muted);
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.equipment .class-card .picture label:hover {
-    border-color: var(--color-primary);
-    background-color: var(--color-bg-alt);
-}
-
 .equipment .class-card.out-of-stock {
     border-color: var(--color-advanced) !important;
 }

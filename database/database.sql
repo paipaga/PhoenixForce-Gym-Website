@@ -129,7 +129,7 @@ CREATE TABLE gym_zones (
 CREATE TABLE equipment (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     zone_id INTEGER NOT NULL,
-    name VARCHAR NOT NULL,
+    name VARCHAR NOT NULL UNIQUE,
     description TEXT,
     quantity INT NOT NULL DEFAULT 1,
     FOREIGN KEY (zone_id) REFERENCES gym_zones(id)

@@ -68,10 +68,10 @@
         } ?>
         <?php if ($isAdmin) {
             $filterParams = array_filter([
-                'trainer'  => $filterTrainer  !== 'all' ? $filterTrainer  : null,
+                'trainer' => $filterTrainer !== 'all' ? $filterTrainer : null,
                 'category' => $filterCategory !== 'all' ? $filterCategory : null,
-                'day'      => $filterDay      !== 'all' ? $filterDay      : null,
-                'time'     => $filterTime     !== 'all' ? $filterTime     : null,
+                'day' => $filterDay !== 'all' ? $filterDay : null,
+                'time' => $filterTime !== 'all' ? $filterTime : null,
             ]);
             $createUrl = 'create_class.php' . ($filterParams ? '?' . http_build_query($filterParams) : '');
         ?>

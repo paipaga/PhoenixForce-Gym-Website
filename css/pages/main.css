@@ -53,6 +53,75 @@
     margin-bottom: 1em;
 }
 
+/*Zone Card*/
+
+.training-zones .class-card .view > footer {
+    justify-content: flex-end;
+}
+
+/*Add Zone Card*/
+
+.add-zone-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+}
+
+.add-zone-card:hover {
+    border-color: transparent;
+}
+
+.add-zone-card .add-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    min-height: 26em;
+    cursor: pointer;
+    color: var(--color-text-primary);
+}
+
+.add-zone-card .add-placeholder .circle {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 0.75em;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    border: 2px dashed var(--color-border-input);
+    font-size: 3rem;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.add-zone-card .add-placeholder:hover .circle {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.add-zone-card .add-placeholder h3 {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+/*Add Zone Card*/
+
+.add-zone-card .body {
+    display: none;
+}
+
+.add-zone-card.editing .add-placeholder {
+    display: none;
+}
+
+.add-zone-card.editing .body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.2em;
+}
+
 .training-zones .card-grid .class-card .body .info li:first-child::before {
     content: '';
     margin-right: 0;
