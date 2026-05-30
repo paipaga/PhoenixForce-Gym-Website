@@ -58,10 +58,10 @@
         <h1>Our spaces</h1>
         <p>PHOENIXFORCE give you the tools to success!</p>
         <ul>
-            <li id="cardio"><img src="../../database/images/equipment/cardio.jpg" alt="picture"></li>
-            <li id="muscle"><img src="../../database/images/equipment/muscle.jpg" alt="picture"></li>
-            <li id="free-weight"><img src="../../database/images/equipment/free-weight.jpg" alt="picture"></li>
-            <li id="carpet"><img src="../../database/images/equipment/carpet.jpg" alt="picture"></li>
+            <li id="cardio"><img src="../../database/images/room/cardio.jpg" alt="picture"></li>
+            <li id="muscle"><img src="../../database/images/room/muscle.jpg" alt="picture"></li>
+            <li id="free-weight"><img src="../../database/images/room/free-weight.jpg" alt="picture"></li>
+            <li id="carpet"><img src="../../database/images/room/carpet.jpg" alt="picture"></li>
         </ul>
     </section>
 <?php } ?>

@@ -19,6 +19,7 @@
         <title><?= $head_name ?></title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
         <link rel="stylesheet" href="../../css/style.css">
+        <link rel="icon" type="image/x-icon" href="../../database/images/default/logo.jpg">
         <script src="../../javascript/script.js" defer></script>
     </head>
 <?php } ?>
