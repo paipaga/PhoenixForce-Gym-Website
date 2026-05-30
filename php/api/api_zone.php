@@ -22,7 +22,7 @@
             if (!($_SESSION['is_admin'] ?? false)) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'forbidden',
+                    'error' => 'unauthorized',
                     'message' => 'You do not have permission to do this.',
                 ], 403);
                 break;
@@ -82,7 +82,7 @@
             if (!($_SESSION['is_admin'] ?? false)) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'forbidden',
+                    'error' => 'unauthorized',
                     'message' => 'You do not have permission to do this.',
                 ], 403);
                 break;
@@ -155,7 +155,7 @@
             if (!($_SESSION['is_admin'] ?? false)) {
                 jsonResponse([
                     'success' => false,
-                    'error' => 'forbidden',
+                    'error' => 'unauthorized',
                     'message' => 'You do not have permission to do this.',
                 ], 403);
                 break;
