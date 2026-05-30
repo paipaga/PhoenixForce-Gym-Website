@@ -71,6 +71,12 @@ class Message {
             'UPDATE messages SET receiver_deleted = 1
                 WHERE receiver_id = ? AND sender_id = ?'
         )->execute([$userId, $partnerId]);
+
+        $db->prepare(
+            'DELETE FROM messages
+                WHERE sender_deleted = 1 AND receiver_deleted = 1
+                AND ((sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?))'
+        )->execute([$userId, $partnerId, $partnerId, $userId]);
     }
 
     static function send(PDO $db, string $sender_id, string $receiver_id, string $content): void {

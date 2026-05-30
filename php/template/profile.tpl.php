@@ -262,7 +262,7 @@
                 <?php foreach ($messages as $msg) { ?>
                     <div class="bubble <?= $msg->sender_id === $sessionUserId ? 'mine' : 'theirs' ?>">
                         <p><?= htmlspecialchars($msg->content) ?></p>
-                        <time><?= htmlspecialchars($msg->created_at) ?></time>
+                        <time><?= date('d/m/y H:i', strtotime($msg->created_at)) ?></time>
                     </div>
                 <?php } ?>
             </section>
