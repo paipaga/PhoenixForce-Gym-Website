@@ -700,40 +700,44 @@
     font-size: 0.95rem;
 }
 
-/*Dropdown Menu*/
+/*Add equipment card*/
 
-.dropdown.menu {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border-input);
-    border-radius: 0.5rem;
-    overflow: hidden;
+.add-equipment-card {
+    background-color: var(--color-bg-card);
 }
 
-.dropdown.menu .item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.65rem 1rem;
-    background: none;
-    border: none;
-    color: var(--color-text-primary);
-    font-size: 0.9em;
-    text-decoration: none;
+.add-equipment-card:hover {
+    border-color: transparent;
+}
+
+.add-equipment-card .add-placeholder {
     cursor: pointer;
-    white-space: nowrap;
+    transition: transform 0.2s ease;
+    color: var(--color-text-primary);
 }
 
-.dropdown.menu .item:hover {
-    background: var(--color-border);
+.add-equipment-card .add-placeholder:hover {
+    transform: translateY(-5px);
 }
 
-.dropdown.menu .item.success {
-    color: var(--color-begginer)
+.add-equipment-card .add-placeholder:hover .circle {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
-.dropdown.menu .item.danger {
-    color: var(--color-danger);
+.add-equipment-card .add-placeholder .circle {
+    color: var(--color-text-muted);
+    border: 2px dashed var(--color-border-input);
+    font-size: 3rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.add-equipment-card .body {
+    display: none;
+}
+
+.add-equipment-card.editing .add-placeholder {
+    display: none;
 }
 
 /*Attendee Card*/
@@ -793,21 +797,15 @@
 .attendee-card.add [data-add-toggle] {
     width: 32px;
     height: 32px;
-
     border-radius: 50%;
     border: 2px dashed var(--color-border);
-
     background: none;
     color: var(--color-text-secondary);
-
     cursor: pointer;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 1rem;
-
     transition: border-color 0.15s, color 0.15s;
 }
 
@@ -824,7 +822,6 @@
     bottom: calc(100% + 0.4rem);
     left: 50%;
     transform: translateX(-50%);
-
     width: 15rem;
     z-index: 20;
 }
@@ -832,19 +829,52 @@
 .attendee-card.add .menu .select {
     width: 100%;
     padding: 0.35rem 0.5rem;
-
     border: 1px solid var(--color-border-input);
     border-radius: 0.35rem;
-
     background: var(--color-bg-card);
     color: var(--color-text-primary);
-
     font-size: 0.85rem;
     cursor: pointer;
 }
 
 .attendee-card.add .menu .confirm {
     width: 100%;
+}
+
+/*Dropdown Menu*/
+
+.dropdown.menu {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.dropdown.menu .item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: none;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: 0.9em;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.dropdown.menu .item:hover {
+    background: var(--color-border);
+}
+
+.dropdown.menu .item.success {
+    color: var(--color-begginer)
+}
+
+.dropdown.menu .item.danger {
+    color: var(--color-danger);
 }
 
 /*PopUp Component*/

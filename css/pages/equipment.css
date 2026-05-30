@@ -1,36 +1,20 @@
-main > section > header {
+.equipment > section > header {
     border-top: 1px solid var(--color-border);
 }
 
-main > section > header h2 {
+.equipment > section > header h2 {
     font-size: 2em;
 }
 
-.class-card h3 {
+.equipment .class-card h3 {
     font-size: 1.5em;
 }
 
-.view {
-    display: contents;
-}
-
-.quantity {
+.equipment .class-card .quantity {
     color: var(--color-primary);
 }
 
-.class-card.editing .thumbnail {
-    display: none;
-}
-
-.class-card.editing .view {
-    display: none;
-}
-
-.class-card.editing .edit {
-    display: flex;
-}
-
-.class-card .picture label {
+.equipment .class-card .picture label {
     border: 2px dashed var(--color-border-input);
     background-color: var(--color-bg-card);
     cursor: pointer;
@@ -38,74 +22,23 @@ main > section > header h2 {
     transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.class-card .picture label:hover {
+.equipment .class-card .picture label:hover {
     border-color: var(--color-primary);
     background-color: var(--color-bg-alt);
 }
 
-.class-card .picture label.has-preview .placeholder {
-    display: none;
-}
-
-.out-of-stock {
-    position: relative;
+.equipment .class-card.out-of-stock {
     border-color: var(--color-advanced) !important;
 }
 
-.out-of-stock::after {
+.equipment .class-card.out-of-stock::after {
     content: '';
-    position: absolute;
     inset: 0;
     background: var(--color-bg-advanced);
-    border-radius: 1em;
     pointer-events: none;
     opacity: 0.4;
 }
 
-.class-card.editing.out-of-stock {
+.equipment .class-card.editing.out-of-stock {
     border-color: transparent !important;
-}
-
-.class-card.editing.out-of-stock::after {
-    display: none;
-}
-
-/* Add equipment card */
-
-.add-equipment-card {
-    background-color: var(--color-bg-card);
-}
-
-.add-equipment-card:hover {
-    border-color: transparent;
-}
-
-.add-equipment-card .add-placeholder {
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    color: var(--color-text-primary);
-}
-
-.add-equipment-card .add-placeholder:hover {
-    transform: translateY(-5px);
-}
-
-.add-equipment-card .add-placeholder:hover .circle {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
-
-.add-equipment-card .add-placeholder .circle {
-    color: var(--color-text-muted);
-    border: 2px dashed var(--color-border-input);
-    font-size: 3rem;
-    transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.add-equipment-card .body {
-    display: none;
-}
-
-.add-equipment-card.editing .add-placeholder {
-    display: none;
 }

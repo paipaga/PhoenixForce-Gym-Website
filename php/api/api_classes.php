@@ -143,6 +143,7 @@
 
                     ClassModel::update($db, $classId, $fields);
                     ClassInstance::updateCapacity($db, $classId, $capacity);
+                    ClassInstance::updateTrainer($db, $classId, $trainerId);
 
                 } else {
                     $classId = ClassModel::add($db, $fields);

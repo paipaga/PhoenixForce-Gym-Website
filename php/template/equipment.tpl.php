@@ -16,7 +16,7 @@
             <input type="hidden" name="id" id="eq-delete-id" value="">
         </form>
     <?php } ?>
-    <main>
+    <main class="equipment">
         <header>
             <h1>Equipment</h1>
             <p>Discover the equipment available in each of our training zones.</p>

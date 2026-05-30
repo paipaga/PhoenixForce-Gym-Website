@@ -161,6 +161,18 @@ class ClassInstance {
         );
     }
 
+    static function updateTrainer(PDO $db, string $classId, string $trainerId): void {
+        $today = date('Y-m-d');
+        $now = date('H:i');
+        $db->prepare(
+            'UPDATE class_instances
+                SET trainer_id = ?
+                WHERE class_id = ?
+                AND (instance_date > ?
+                    OR (instance_date = ? AND start_time > ?))'
+        )->execute([$trainerId, $classId, $today, $today, $now]);
+    }
+
     static function updateCapacity(PDO $db, string $classId, int $capacity) {
         $today = date('Y-m-d');
         $now = date('H:i');
