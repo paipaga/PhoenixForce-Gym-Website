@@ -423,6 +423,34 @@ main > header {
     min-height: 16rem;
 }
 
+/*GymRoom Layout*/
+
+.gym-room ul {
+    position: relative;
+    height: 40vw;
+    padding: 0;
+    margin: 2rem auto;
+    max-width: 70vw;
+}
+
+.gym-room ul li {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.gym-room ul li img {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.gym-room ul li.active {
+    opacity: 1;
+}
+
 /*Equipment layout*/
 
 .equipment > section > header {
@@ -486,32 +514,6 @@ main > header {
 
 .equipment .edit footer {
     margin-top: auto;
-}
-
-.equipment .gym-room ul {
-    position: relative;
-    height: 40vw;
-    padding: 0;
-    margin: 2rem auto;
-    max-width: 70vw;
-}
-
-.equipment .gym-room ul li {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-}
-
-.equipment .gym-room ul li img {
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-}
-
-.equipment .gym-room ul li.active {
-    opacity: 1;
 }
 
 /*Profile Layout*/
