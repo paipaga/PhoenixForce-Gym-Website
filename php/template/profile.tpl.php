@@ -20,7 +20,7 @@
             <?php if ($user instanceof Trainer) { ?>
                 <?php output_trainer_classes($classes, $user->id, $isAdmin, $db); ?>
             <?php } ?>
-            <?php if ($user instanceof Trainer || ($isOwner && !empty($conversations))) { ?>
+            <?php if ($user instanceof Trainer || $isOwner) { ?>
                 <?php output_messages($user, $messages, $conversations, $sessionUserId, $isOwner, $db); ?>
             <?php } ?>
         </section>
