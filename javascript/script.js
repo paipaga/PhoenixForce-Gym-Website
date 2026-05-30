@@ -895,14 +895,14 @@ initClassHistoryToggle();
 /*---------------Category Management---------------*/
 
 function initCategoryManagement() {
-    document.querySelectorAll('.category-edit-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const fieldset = btn.closest('fieldset');
-            const isEditing = fieldset.classList.toggle('category-editing');
-            btn.classList.toggle('active', isEditing);
-            btn.querySelector('i').className = isEditing ? 'ti ti-x' : 'ti ti-pencil';
-            btn.querySelector('span').textContent = isEditing ? 'Done' : 'Edit';
-        });
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('.category-edit-toggle');
+        if (!btn) return;
+        const fieldset = btn.closest('fieldset');
+        const isEditing = fieldset.classList.toggle('category-editing');
+        btn.classList.toggle('active', isEditing);
+        btn.querySelector('i').className = isEditing ? 'ti ti-x' : 'ti ti-pencil';
+        btn.querySelector('span').textContent = isEditing ? 'Done' : 'Edit';
     });
 
     document.addEventListener('click', async e => {
@@ -925,34 +925,35 @@ function initCategoryManagement() {
         });
     });
 
-    document.querySelectorAll('.add-cat-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const addDiv = btn.closest('.add-category');
-            const input = addDiv.querySelector('.new-cat-name');
-            const name = input.value.trim().toLowerCase();
-            if (!name) return;
+    document.addEventListener('click', async e => {
+        const btn = e.target.closest('.add-cat-btn');
+        if (!btn) return;
 
-            const fd = new FormData();
-            fd.append('csrf', getCsrfToken());
-            fd.append('_method', 'POST');
-            fd.append('name', name);
+        const addDiv = btn.closest('.add-category');
+        const input = addDiv.querySelector('.new-cat-name');
+        const name = input.value.trim().toLowerCase();
+        if (!name) return;
 
-            const data = await reallySendAjax('../api/api_category.php', fd);
-            if (!data) return;
+        const fd = new FormData();
+        fd.append('csrf', getCsrfToken());
+        fd.append('_method', 'POST');
+        fd.append('name', name);
 
-            input.value = '';
+        const data = await reallySendAjax('../api/api_category.php', fd);
+        if (!data) return;
 
-            document.querySelectorAll('.category-checkboxes').forEach(container => {
-                const inputName = container.dataset.inputName;
-                const label = document.createElement('label');
-                label.innerHTML = `
+        input.value = '';
+
+        document.querySelectorAll('.category-checkboxes').forEach(container => {
+            const inputName = container.dataset.inputName;
+            const label = document.createElement('label');
+            label.innerHTML = `
                     <input type="checkbox" name="${inputName}" value="${data.name}" checked>
                     ${data.name.charAt(0).toUpperCase() + data.name.slice(1)}
                     <button type="button" class="category-delete" data-category="${data.name}" title="Delete category">&times;</button>
                 `;
                 container.appendChild(label);
             });
-        });
     });
 }
 
