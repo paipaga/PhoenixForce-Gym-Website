@@ -27,7 +27,11 @@
 - [X] Oversee and ensure the smooth operation of the entire system.
 
 **Extra:**
-- [ ] Something extra (e.g., personal training bookings, membership plans, waitlist, ...).
+- [X] REST API (_method override due to limitations).
+- [X] Message chat for scheduling private lessons.
+- [X] Instances of a class generating automatically weekly.
+- [X] User soft-delete (to preserve past instances information).
+- [X] Trainers and admins can see past class instances for each class.
 
 ## Running
 
