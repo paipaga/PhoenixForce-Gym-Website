@@ -199,7 +199,9 @@
                     if (file_exists($imgPath)) unlink($imgPath);
                 }
 
-                jsonResponse(['success' => true]);
+                jsonResponse([
+                    'success' => true
+                ]);
 
             } catch (PDOException $e) {
                 jsonResponse([
