@@ -46,7 +46,7 @@
     font-size: 0.95rem;
 }
 
-/*History view — hide everything in description except thumbnail*/
+/*History view*/
 
 .class > .description.collapsed {
     display: block;
@@ -56,7 +56,7 @@
     display: none;
 }
 
-/*History Link (on class page schedule)*/
+/*History link*/
 
 .class .description .history-link {
     font-size: 0.85rem;
@@ -72,7 +72,7 @@
     color: var(--color-text-primary);
 }
 
-/*Past Sessions History Section*/
+/*Past sessions*/
 
 .class .history[hidden] {
     display: none;

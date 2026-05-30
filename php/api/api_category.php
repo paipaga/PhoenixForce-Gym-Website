@@ -12,19 +12,19 @@
         ], 401);
     }
 
-    if (!($_SESSION['is_admin'] ?? false)) {
-        jsonResponse([
-            'success' => false,
-            'error' => 'unauthorized',
-            'message' => 'You do not have permission to do this.',
-        ], 403);
-    }
-
     $method = $_POST['_method'] ?? $_SERVER['REQUEST_METHOD'];
 
     switch ($method) {
 
         case 'POST':
+            if (!($_SESSION['is_admin'] ?? false)) {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'unauthorized',
+                    'message' => 'You do not have permission to do this.',
+                ], 403);
+            }
+            
             if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
                 jsonResponse([
                     'success' => false,
@@ -48,7 +48,7 @@
                 Category::create($db, $name);
                 jsonResponse(['success' => true, 'name' => $name]);
             } catch (PDOException $e) {
-                $isTaken = str_contains($e->getMessage(), 'UNIQUE') || str_contains($e->getMessage(), 'categories.name');
+                $isTaken = str_contains($e->getMessage(), 'categories.name');
                 jsonResponse([
                     'success' => false,
                     'error' => $isTaken ? 'name_taken' : 'db_error',
@@ -58,6 +58,14 @@
             break;
 
         case 'DELETE':
+            if (!($_SESSION['is_admin'] ?? false)) {
+                jsonResponse([
+                    'success' => false,
+                    'error' => 'unauthorized',
+                    'message' => 'You do not have permission to do this.',
+                ], 403);
+            }
+
             if (!isset($_SESSION['csrf']) || $_SESSION['csrf'] !== ($_POST['csrf'] ?? '')) {
                 jsonResponse([
                     'success' => false,

@@ -958,4 +958,3 @@ function initCategoryManagement() {
 }
 
 initCategoryManagement();
-
