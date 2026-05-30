@@ -36,5 +36,13 @@ class Category {
         $stmt->execute([$userId]);
         return array_map(fn($row) => new self($row['category_name']), $stmt->fetchAll());
     }
+
+    static function create(PDO $db, string $name): void {
+        $db->prepare('INSERT INTO categories (name) VALUES (?)')->execute([$name]);
+    }
+
+    static function delete(PDO $db, string $name): void {
+        $db->prepare('DELETE FROM categories WHERE name = ?')->execute([$name]);
+    }
 }
 ?>

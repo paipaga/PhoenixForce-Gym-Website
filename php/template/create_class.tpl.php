@@ -93,16 +93,28 @@
         </div>
 
         <fieldset class="group">
-            <legend>Categories</legend>
-            <div class="categories-list">
+            <legend>
+                Categories
+                <button type="button" class="category-edit-toggle">
+                    <i class="ti ti-pencil"></i><span>Edit</span>
+                </button>
+            </legend>
+            <div class="categories-list category-checkboxes" data-input-name="categories[]">
                 <?php foreach ($allCategories as $category) { ?>
                     <label>
                         <input type="checkbox" name="categories[]"
                                value="<?= htmlspecialchars($category->name) ?>"
                                <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
                         <?= htmlspecialchars(ucfirst($category->name)) ?>
+                        <button type="button" class="category-delete"
+                                data-category="<?= htmlspecialchars($category->name) ?>"
+                                title="Delete category">&times;</button>
                     </label>
                 <?php } ?>
+            </div>
+            <div class="add-category">
+                <input type="text" class="new-cat-name" placeholder="New category…" maxlength="30">
+                <button type="button" class="btn secondary add-cat-btn">+ Add</button>
             </div>
         </fieldset>
 

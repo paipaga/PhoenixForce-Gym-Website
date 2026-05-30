@@ -159,8 +159,15 @@
                 </div>
 
                 <fieldset class="group col2">
-                    <legend>Specializations</legend>
-                    <div class="specializations">
+                    <legend>
+                        Specializations
+                        <?php if ($isAdmin) { ?>
+                            <button type="button" class="category-edit-toggle">
+                                <i class="ti ti-pencil"></i><span>Edit</span>
+                            </button>
+                        <?php } ?>
+                    </legend>
+                    <div class="specializations category-checkboxes" data-input-name="specializations[]">
                         <?php foreach ($categories as $category) { ?>
                             <label>
                                 <input type="checkbox" name="specializations[]"
@@ -168,9 +175,20 @@
                                     <?= in_array($category->name, $selectedNames) ? 'checked' : '' ?>
                                 >
                                 <?= htmlspecialchars(ucfirst($category->name)) ?>
+                                <?php if ($isAdmin) { ?>
+                                    <button type="button" class="category-delete"
+                                            data-category="<?= htmlspecialchars($category->name) ?>"
+                                            title="Delete category">&times;</button>
+                                <?php } ?>
                             </label>
                         <?php } ?>
                     </div>
+                    <?php if ($isAdmin) { ?>
+                        <div class="add-category">
+                            <input type="text" class="new-cat-name" placeholder="New category…" maxlength="30">
+                            <button type="button" class="btn secondary add-cat-btn">+ Add</button>
+                        </div>
+                    <?php } ?>
                 </fieldset>
             </div>
 
