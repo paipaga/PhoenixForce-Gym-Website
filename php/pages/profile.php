@@ -7,12 +7,13 @@
     require_once('../template/common.tpl.php');
     require_once('../template/profile.tpl.php');
 
-    $db = getDatabaseConnection();
-
     if (!isset($_GET['user_id']) || !isset($_SESSION['user_id'])) {
         header('Location: login.php');
         exit;
     }
+
+    $db = getDatabaseConnection();
+    ClassInstance::generateForAll($db);
 
     $isAdmin = $_SESSION['is_admin'];
     $sessionUserId = $_SESSION['user_id'];

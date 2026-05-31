@@ -397,7 +397,7 @@
             <div class="trainer-row">
                 <a href="profile.php?user_id=<?= urlencode($instance->trainerId) ?>">
                     <img src="<?= getAvatar($instance->trainerId) ?>"
-                         alt="<?= htmlspecialchars($trainer->name) ?>">
+                            alt="<?= htmlspecialchars($trainer->name) ?>">
                 </a>
                 <span><?= htmlspecialchars($trainer->name) ?></span>
                 <span class="sep">·</span>

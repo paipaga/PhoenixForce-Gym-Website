@@ -106,9 +106,7 @@
                                value="<?= htmlspecialchars($category->name) ?>"
                                <?= in_array($category->name, $classCategories) ? 'checked' : '' ?>>
                         <?= htmlspecialchars(ucfirst($category->name)) ?>
-                        <button type="button" class="category-delete"
-                                data-category="<?= htmlspecialchars($category->name) ?>"
-                                title="Delete category">&times;</button>
+                        <button type="button" class="category-delete" data-category="<?= htmlspecialchars($category->name) ?>">&times;</button>
                     </label>
                 <?php } ?>
             </div>

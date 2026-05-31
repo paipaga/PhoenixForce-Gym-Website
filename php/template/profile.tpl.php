@@ -176,9 +176,7 @@
                                 >
                                 <?= htmlspecialchars(ucfirst($category->name)) ?>
                                 <?php if ($isAdmin) { ?>
-                                    <button type="button" class="category-delete"
-                                            data-category="<?= htmlspecialchars($category->name) ?>"
-                                            title="Delete category">&times;</button>
+                                    <button type="button" class="category-delete" data-category="<?= htmlspecialchars($category->name) ?>">&times;</button>
                                 <?php } ?>
                             </label>
                         <?php } ?>
@@ -249,7 +247,7 @@
                             <img src="<?= getAvatar($member->id) ?>" alt="<?= htmlspecialchars($member->name) ?>">
                             <span><?= htmlspecialchars($member->name) ?></span>
                         </a>
-                        <button type="button" class="conversation-delete" data-partner-id="<?= htmlspecialchars($conversation['member_id']) ?>" data-csrf="<?= $_SESSION['csrf'] ?>" aria-label="Delete conversation">
+                        <button type="button" class="conversation-delete" data-partner-id="<?= htmlspecialchars($conversation['member_id']) ?>" data-csrf="<?= $_SESSION['csrf'] ?>">
                             <i class="ti ti-x"></i>
                         </button>
                     </div>

@@ -27,5 +27,4 @@
             $_SESSION['is_admin'] = $user->isAdmin;
         }
     }
-
 ?>

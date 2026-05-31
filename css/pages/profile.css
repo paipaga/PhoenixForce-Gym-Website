@@ -1,3 +1,5 @@
+/*General*/
+
 .profile .info-box span {
     color: var(--color-text-secondary)
 }
@@ -24,7 +26,7 @@
     color: var(--color-text-muted);
 }
 
-/* Edit Panel */
+/*Edit Panel*/
 
 .profile .edit {
     display: none;
@@ -38,13 +40,13 @@
     display: block;
 }
 
-/* Classes Section */
+/*Classes Section*/
 
 .profile .classes > h1 {
     font-size: 1.8em;
 }
 
-/* Messages Section */
+/*Messages Section*/
 
 .profile .messages > h1 {
     font-size: 1.8em;

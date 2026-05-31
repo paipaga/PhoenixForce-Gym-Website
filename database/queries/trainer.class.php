@@ -102,6 +102,29 @@ class Trainer extends User {
         $stmt->execute([$bio, $userId]);
     }
 
+    static function hasScheduleConflict(PDO $db, string $trainerId, string $excludeClassId, array $slots, int $duration): bool {
+        foreach ($slots as $slot) {
+            $weekday = $slot['weekday'];
+            $startTime = $slot['start_time'];
+            $startMinutes = (int) substr($startTime, 0, 2) * 60 + (int) substr($startTime, 3, 2);
+            $endMinutes = $startMinutes + $duration;
+
+            $stmt = $db->prepare(
+                'SELECT 1 FROM class_schedule cs
+                 JOIN classes c ON c.id = cs.class_id
+                 WHERE c.trainer_id = ?
+                   AND cs.class_id != ?
+                   AND cs.weekday = ?
+                   AND (CAST(substr(cs.start_time, 1, 2) AS INTEGER) * 60 + CAST(substr(cs.start_time, 4, 2) AS INTEGER)) < CAST(? AS INTEGER)
+                   AND CAST(? AS INTEGER) < (CAST(substr(cs.start_time, 1, 2) AS INTEGER) * 60 + CAST(substr(cs.start_time, 4, 2) AS INTEGER) + c.duration)
+                 LIMIT 1'
+            );
+            $stmt->execute([$trainerId, $excludeClassId, $weekday, $endMinutes, $startMinutes]);
+            if ($stmt->fetchColumn() !== false) return true;
+        }
+        return false;
+    }
+
     static function updateSpecializations(PDO $db, string $userId, array $specializations): void {
         try {
             $db->beginTransaction();

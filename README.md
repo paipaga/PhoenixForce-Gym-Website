@@ -42,6 +42,6 @@
 
 ## Credentials
 
-- admin/p4s5w0rd
-- member/1234
-- trainer/1234
+- **Administrator:** admin/p4s5w0rd
+- **Example Trainer:** carlos.mendes/1234
+- **Example Member:** sofia.costa/1234

@@ -1,4 +1,4 @@
-/* Class image upload */
+/*Class image upload*/
 
 .create-class .thumb label {
     border: 2px dashed var(--color-border-input);
@@ -17,14 +17,14 @@
     font-size: 1.4em;
 }
 
-/* Class details section */
+/*Class details section*/
 
 .create-class .info {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
 }
 
-/* Schedule builder section */
+/*Schedule builder section*/
 
 .create-class .schedule {
     background-color: var(--color-bg-card);

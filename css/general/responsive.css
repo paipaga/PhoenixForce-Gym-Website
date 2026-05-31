@@ -165,6 +165,20 @@
         display: flex;
         flex-direction: column;
     }
+
+    .schedule .lesson .attendees {
+        position: relative;
+    }
+
+    .attendee-card.add {
+        position: static;
+    }
+
+    .attendee-card.add .menu {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 15rem;
+    }
 }
 
 @media (max-width: 40em) {

@@ -141,12 +141,89 @@
                         break;
                     }
 
+                    $currentClass = ClassModel::getById($db, $classId);
+                    $trainerChanged = ($trainerId !== $currentClass->trainer_id);
+
+                    $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                    $newSlots = [];
+                    foreach ($schedules as $slot) {
+                        $weekday = $slot['weekday'] ?? '';
+                        $startTime = $slot['start_time'] ?? '';
+                        if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
+                        $newSlots[] = $weekday . '|' . $startTime;
+                    }
+                    $newSlots = array_values(array_unique($newSlots));
+
+                    $oldRaw = ClassSchedule::getRawByClass($db, $classId);
+                    $oldSlots = array_values(array_unique(array_map(fn($r) => $r['weekday'] . '|' . $r['start_time'], $oldRaw)));
+
+                    $addedSlots = array_values(array_diff($newSlots, $oldSlots));
+                    $removedSlots = array_values(array_diff($oldSlots, $newSlots));
+
+                    $slotsForConflict = $trainerChanged ? $newSlots : $addedSlots;
+                    $slotObjects = array_map(fn($s) => ['weekday' => explode('|', $s)[0], 'start_time' => explode('|', $s)[1]], $slotsForConflict);
+
+                    if (!empty($slotObjects) && Trainer::hasScheduleConflict($db, $trainerId, $classId, $slotObjects, $duration)) {
+                        jsonResponse([
+                            'success' => false,
+                            'error' => 'trainer_schedule_conflict',
+                            'message' => 'The selected trainer already has another class scheduled at one of these time slots.',
+                        ], 409);
+                        break;
+                    }
+
                     ClassModel::update($db, $classId, $fields);
                     ClassInstance::updateCapacity($db, $classId, $capacity);
                     ClassInstance::updateTrainer($db, $classId, $trainerId);
 
+                    foreach ($removedSlots as $slot) {
+                        [$weekday, $startTime] = explode('|', $slot);
+                        ClassInstance::deleteFutureBySlot($db, $classId, $weekday, $startTime);
+                        ClassSchedule::deleteSlot($db, $classId, $weekday, $startTime);
+                    }
+                    foreach ($addedSlots as $slot) {
+                        [$weekday, $startTime] = explode('|', $slot);
+                        ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
+                    }
+
                 } else {
+                    $validDaysPost = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                    $parsedPostSlots = [];
+                    $seenPostSlots = [];
+                    foreach ($schedules as $s) {
+                        $wd = $s['weekday'] ?? '';
+                        $st = $s['start_time'] ?? '';
+                        if (!in_array($wd, $validDaysPost) || !preg_match('/^\d{2}:\d{2}$/', $st)) continue;
+                        $key = $wd . '|' . $st;
+                        if (!isset($seenPostSlots[$key])) {
+                            $seenPostSlots[$key] = true;
+                            $parsedPostSlots[] = ['weekday' => $wd, 'start_time' => $st];
+                        }
+                    }
+
+                    if (!empty($parsedPostSlots) && Trainer::hasScheduleConflict($db, $trainerId, '', $parsedPostSlots, $duration)) {
+                        jsonResponse([
+                            'success' => false,
+                            'error' => 'trainer_schedule_conflict',
+                            'message' => 'The selected trainer already has another class scheduled at one of these time slots.',
+                        ], 409);
+                        break;
+                    }
+
                     $classId = ClassModel::add($db, $fields);
+
+                    $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                    $newSlots = [];
+                    foreach ($schedules as $slot) {
+                        $weekday = $slot['weekday'] ?? '';
+                        $startTime = $slot['start_time'] ?? '';
+                        if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
+                        $newSlots[] = $weekday . '|' . $startTime;
+                    }
+                    foreach (array_values(array_unique($newSlots)) as $slot) {
+                        [$weekday, $startTime] = explode('|', $slot);
+                        ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
+                    }
                 }
 
                 if (isset($_FILES['classpic']) && $_FILES['classpic']['error'] === 0) {
@@ -158,36 +235,6 @@
                         $basePath = '../../database/images/classes/';
                         if (!is_dir($basePath)) mkdir($basePath, 0777, true);
                         imagejpeg($img, $basePath . $classId . '.jpg');
-                    }
-                }
-
-                $validDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-                $newSlots = [];
-                foreach ($schedules as $slot) {
-                    $weekday = $slot['weekday'] ?? '';
-                    $startTime = $slot['start_time'] ?? '';
-                    if (!in_array($weekday, $validDays) || !preg_match('/^\d{2}:\d{2}$/', $startTime)) continue;
-                    $newSlots[] = $weekday . '|' . $startTime;
-                }
-                $newSlots = array_values(array_unique($newSlots));
-
-                if ($method === 'PUT') {
-                    $oldRaw = ClassSchedule::getRawByClass($db, $classId);
-                    $oldSlots = array_values(array_unique(array_map(fn($r) => $r['weekday'] . '|' . $r['start_time'], $oldRaw)));
-
-                    foreach (array_diff($oldSlots, $newSlots) as $slot) {
-                        [$weekday, $startTime] = explode('|', $slot);
-                        ClassInstance::deleteFutureBySlot($db, $classId, $weekday, $startTime);
-                        ClassSchedule::deleteSlot($db, $classId, $weekday, $startTime);
-                    }
-                    foreach (array_diff($newSlots, $oldSlots) as $slot) {
-                        [$weekday, $startTime] = explode('|', $slot);
-                        ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
-                    }
-                } else {
-                    foreach ($newSlots as $slot) {
-                        [$weekday, $startTime] = explode('|', $slot);
-                        ClassSchedule::addSlot($db, $classId, $weekday, $startTime);
                     }
                 }
 
